@@ -30,22 +30,20 @@ html[data-open]{overflow:hidden}
 #navpanel.nlarge a:is(:hover,[aria-current]){color:#876328}
 .nlarge a span{transition:transform .32s var(--ease)}
 .nlarge a:hover span{transform:translateX(5px)}
-/* стрелка-лепесток из макета: при открытии и наведении разворачивается снизу вправо */
-#navpanel.nlarge .topic:not(.ncta) a::after{content:"";flex:none;width:20px;height:20px;border-radius:0;background:currentColor;opacity:.42;mask:url(/icons/vec/arrow-quiet-accent.svg) center/contain no-repeat;animation:nturn .6s .12s var(--ease) backwards;transition:opacity .2s}
-#navpanel.nlarge .topic:not(.ncta) a:is(:hover,:focus-visible,[aria-current])::after{opacity:1}
-#navpanel.nlarge .topic:not(.ncta) a:hover::after{animation:nturn2 .5s var(--ease)}
+/* стрелка-лепесток из макета: одна, стоит после названия текущей страницы и указывает на него */
+#navpanel.nlarge a{justify-content:flex-start;gap:16px}
+#navpanel.nlarge a[aria-current]::after{width:22px;height:22px;border-radius:0;background:#b08a3e;mask:url(/icons/vec/arrow-quiet-accent.svg) center/contain no-repeat;transform:rotate(180deg);animation:nturn .6s .2s var(--ease) backwards}
 .nlarge .topic{animation:nrise .45s .06s var(--ease) backwards}
 .nlarge .topic:nth-child(3){animation-delay:.11s}
 .nlarge .topic:nth-child(4){animation-delay:.16s}
 .nlarge .topic:nth-child(5){animation-delay:.21s}
-@keyframes nturn{from{transform:rotate(90deg)}}
-@keyframes nturn2{from{transform:rotate(90deg)}}
+@keyframes nturn{from{opacity:0;transform:rotate(0)}}
 @keyframes nrise{from{opacity:0;transform:translateY(10px)}}
 #navpanel .ncta{padding-top:20px}
-#navpanel .ncta a{background:#5b5537;color:#fff8e8;justify-content:center;border-radius:5px;font:16px 'Golos Text',sans-serif;min-height:50px}
+#navpanel.nlarge .ncta a{background:#5b5537;color:#fff8e8;justify-content:center;border-radius:5px;font:16px 'Golos Text',sans-serif;min-height:50px}
 #navpanel.nlarge .ncta a:is(:hover,[aria-current]){background:#48432d;color:#fff8e8}
 #navpanel .ncta a:hover span{transform:none}
-#navpanel .ncta a::after{content:none}
+#navpanel.nlarge .ncta a[aria-current]::after{content:none}
 html:not([data-nav=A]) .site-header [data-fx-link=text]:hover{mask:none!important;animation:none!important}
 html:not([data-nav=A]) .site-header button{transition:color .18s,opacity .18s}
 html:not([data-nav=A]) .site-header button:hover{color:#f2dbab}

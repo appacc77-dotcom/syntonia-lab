@@ -3,9 +3,10 @@ import { HeaderBurgerMenu } from './HeaderBurgerMenu.jsx'
 import { HeaderLoginMenu } from './HeaderLoginMenu.jsx'
 import './SiteHeader.css'
 
-// При добавлении пункта проверьте, что ряд помещается на 1240 px (граница в SiteHeader.css).
+// При добавлении пункта проверьте, что ряд помещается на 1340 px (граница в SiteHeader.css).
 // Полный состав бургера — в navigation/hybrid.js.
 const NAV = [
+  ['Главная', '/'],
   ['Метод', '/method.html'],
   ['Мастера', '/masters.html'],
   ['Понять себя', '/quiz.html'],
