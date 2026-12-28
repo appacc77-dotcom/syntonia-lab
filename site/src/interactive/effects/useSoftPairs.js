@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { cardPreview } from './cardPreview.js'
 
 const selector = ids => ids.map(id => '[data-node="' + id + '"]').join(',')
-const PAIRS = selector([9048, 5044, 5175, 5424, 5673, 5791])
+const PAIRS = selector([9048, 5044, 5175, 5673, 5791])
 const LEFT = selector([969,974,975,1025,1064,1078,1090,1091,1187,1188,1277,9034,9039,9044,2821,3228,3229,3230,5157])
 const RIGHT = selector([1044,1052,1072,1263,9035,9040,9045,3214,3215,3218])
 const clamp = x => Math.max(0, Math.min(1, x))

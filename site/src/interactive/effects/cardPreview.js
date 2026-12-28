@@ -1,7 +1,8 @@
 import './cardPreview.css'
 
 // Не заменяем штатное листание и порядок элементов.
-const rows = [2820,3253,5178,5239,5300,5427,5488,5549,5676]
+// «Коды состояний» не участвуют в сборке: у иллюстраций есть fx-paint.
+const rows = [2820,3253,5178,5239,5300,5676]
 const selectors = rows.map(id => '[data-node="' + id + '"]').concat('.practice-track').join(',')
 const phases = {2: [180, 0], 3: [210, 90, 330], 4: [180, 270, 90, 360]}
 const profiles = {
