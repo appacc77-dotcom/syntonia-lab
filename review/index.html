@@ -24,6 +24,8 @@ const stop=()=>{cancelAnimationFrame(run);run=0;play.textContent='Показат
 range.oninput=()=>{stop();width=+range.value;draw()}
 play.onclick=()=>{if(run)return stop();play.textContent='Стоп';const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/14000),x=k<.5?k*2:2-k*2;width=Math.round(1440-1080*x);draw();if(k<1)run=requestAnimationFrame(step);else stop()};run=requestAnimationFrame(step)}
 function draw(){m1();m2();const W=stage.clientWidth,H=stage.clientHeight,s=Math.min(1,W/width);f.style.width=width+'px';f.style.height=H/s+'px';f.style.transform=`scale(${s})`;f.style.left=(W-width*s)/2+'px'
-try{f.contentDocument.documentElement.dataset.head=headVariant}catch{}}
-f.onload=draw;addEventListener('resize',draw);f.src='site/index.html';draw()
+send()}
+function send(){f.contentWindow.postMessage({head:headVariant},'*')}
+addEventListener('message',e=>{if(e.data==='head-ready')send()})
+f.onload=draw;addEventListener('resize',draw);f.src='site/index.html?h=1';draw()
 </script></body></html>
