@@ -2,11 +2,20 @@ import { useEffect } from 'react'
 import { cardPreview } from './cardPreview.js'
 
 const selector = ids => ids.map(id => '[data-node="' + id + '"]').join(',')
-const PAIRS = selector([9048, 5044, 5175, 5673, 5791])
+const PAIRS = selector([9048, 5044, 5175, 5424, 5673, 5791])
 const LEFT = selector([969,974,975,1025,1064,1078,1090,1091,1187,1188,1277,9034,9039,9044,2821,3228,3229,3230,5157])
 const RIGHT = selector([1044,1052,1072,1263,9035,9040,9045,3214,3215,3218])
 const clamp = x => Math.max(0, Math.min(1, x))
 const smooth = x => x * x * (3 - 2 * x)
+
+// Скорость ограничиваем только при появлении. Медленный скролл и обратный
+// ход следуют за страницей; при смене направления нет очереди анимаций.
+function follow(group, delta, dt) {
+  const step = delta * (1 - Math.exp(-dt / 105))
+  if (!group.card || delta <= 0) return step
+  const travelMs = group.circle ? 1020 : group.curved ? 960 : 860
+  return Math.min(step, dt / travelMs)
+}
 
 function textGroups(root) {
   const groups = []
@@ -65,7 +74,7 @@ export function useSoftPairs(root) {
         const delta = target - group.value
         if (Math.abs(delta) < .001) draw(group, target)
         else {
-          draw(group, group.value + delta * (1 - Math.exp(-dt / 105)))
+          draw(group, group.value + follow(group, delta, dt))
           frame ||= requestAnimationFrame(render)
         }
       }
@@ -115,8 +124,8 @@ export function useSoftPairs(root) {
           if (group.direction) group.box.dataset.softText = group.direction
           else group.box.dataset.softPair = ''
         }
-        // Карточки на орбите могут целиком уйти за экран. Наблюдаем за неподвижным рядом.
-        const target = group.circle ? group.anchor : group.box
+        // Все участники ленты стартуют вместе, независимо от начального смещения.
+        const target = group.card ? group.anchor : group.box
         if (!groups.has(target)) groups.set(target, [])
         groups.get(target).push(group)
         draw(group, values[i])
