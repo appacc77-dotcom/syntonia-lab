@@ -1,7 +1,7 @@
 /* Шапка сайта — единственное место, где задаётся её вид. Разметка: SiteHeader.jsx.
    Логотип | пункты, распределённые по свободной ширине | личная встреча, кабинет, меню.
    Бургер показывает только то, что не поместилось (см. navigation/hybrid.js).
-   От 1120 px помещается всё и бургера нет. Уже — пункты уходят в него по одному с конца. */
+   От 1120 px помещается всё и бургера нет. Уже 1120 уходит последний пункт, уже 1020 — все сразу. */
 .site-header-place {
   position: absolute;
   z-index: 50;
@@ -112,12 +112,6 @@
   .site-header-nav a:nth-child(n + 5) { display: none; }
 }
 @media (max-width: 1019px) {
-  .site-header-nav a:nth-child(n + 4) { display: none; }
-}
-@media (max-width: 899px) {
-  .site-header-nav a:nth-child(n + 3) { display: none; }
-}
-@media (max-width: 767px) {
   .site-header-nav { display: none; }
   .site-header-cta { margin-left: auto; }
 }

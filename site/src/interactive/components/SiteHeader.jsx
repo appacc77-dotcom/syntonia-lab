@@ -3,7 +3,7 @@ import { HeaderBurgerMenu } from './HeaderBurgerMenu.jsx'
 import { HeaderLoginMenu } from './HeaderLoginMenu.jsx'
 import './SiteHeader.css'
 
-// Порядок важен: при сжатии пункты уходят в меню с конца. Когда поместились все, бургера нет.
+// Порядок важен: при сжатии первым в меню уходит последний пункт, затем все остальные. Когда поместились все, бургера нет.
 const NAV = [
   ['Метод', '/method.html'],
   ['Мастера', '/masters.html'],
