@@ -1,0 +1,215 @@
+/* Базовые правила страницы: FigCraft-кодоген рассчитан на страницу шириной с макет (1440).
+   Всё остальное — Tailwind-утилиты из сгенерированного Main.jsx и @theme из theme.css. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  width: 100%;
+}
+
+#root {
+  width: 100%;
+}
+
+/* Ссылки: цвет и подчёркивание задают классы утилит (text-*, no-underline).
+   Глобальное unlayered-правило a{color:inherit} перебивало бы @layer utilities Tailwind,
+   поэтому здесь его нет — базовое поведение даёт preflight. */
+
+/* --- Семантика и доступность (см. site/scripts/apply-site-patches.mjs) --- */
+/* h1..h6 вместо <p>: Tailwind-preflight уже гасит margin и наследует размер/насыщенность,
+   а размеры/цвета берутся из тех же утилит, что были у <p>. Свои правила для тегов не нужны
+   (unlayered-правила перебили бы @layer utilities Tailwind). */
+
+/* Ссылка «к содержанию»: видна только при клавиатурном фокусе. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: #3a3323;
+  color: #fff;
+  font-family: 'Golos Text', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Видимый фокус для клавиатурной навигации. */
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--color-accent, #5a5a36);
+  outline-offset: 2px;
+}
+
+/* sr-only: скрытый от глаз, но доступный скринридерам текст (Tailwind-класс недоступен
+   в детях, если родитель не в утилитарном слое — задаём явно). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Плавная смена подписи счётчика слайдера форматов */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+}
+
+/* Слайдер форматов: уважаем prefers-reduced-motion — без анимаций переключения */
+@media (prefers-reduced-motion: reduce) {
+  .format-card,
+  .format-collapse,
+  .format-photo {
+    transition: none !important;
+  }
+}
+
+/* Выпадающее меню шапки: мягкое появление сверху (принцип из прежней версии сайта) */
+@keyframes motion-rise {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: none; }
+}
+.dropdown-rise { animation: motion-rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-rise { animation: none; }
+}
+
+/* banner-founder: на 1440 — точный кроп из макета; на широких экранах фото
+   растягивается на всю ширину и центрируется (иначе справа остаётся полоса). */
+.banner-founder-bg {
+  background-repeat: no-repeat;
+  background-position: -0.48px -65.89px;
+  background-size: 1440px 810px;
+}
+@media (min-width: 1441px) {
+  .banner-founder-bg {
+    background-position: center -65.89px;
+    background-size: cover;
+  }
+}
+
+/* --- Адаптив шапки: растягивается/сжимается под ширину экрана --- */
+/* На 1440 (эталон) ничего не меняется: правила ниже включаются только вне этой ширины. */
+
+/* широкие экраны: шапка уже растянута (calc(100% - 16px)), контенту даём разойтись */
+@media (min-width: 1440px) {
+  .site-header-nav,
+  .site-header-actions {
+    max-width: none;
+  }
+}
+
+/* уже 1440: ужимаем отступы и промежутки */
+@media (max-width: 1439px) {
+  .site-header-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 12px;
+  }
+  .site-header-nav {
+    gap: 16px;
+  }
+  .site-header-actions {
+    gap: 12px;
+  }
+}
+
+/* узкие ноутбуки: текстовые пункты навигации прячем — всё есть в бургере */
+@media (max-width: 1080px) {
+  .site-header .site-header-link {
+    display: none !important;
+  }
+  .site-header-nav {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+  }
+  .site-header-actions {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* планшеты: шапка ниже, логотип компактнее */
+@media (max-width: 1024px) {
+  .site-header,
+  .site-header-inner {
+    min-height: 76px;
+  }
+  .site-header-logo {
+    width: 144px;
+    height: 51px;
+  }
+  .site-header-logo > div {
+    width: 144px !important;
+    height: 51px !important;
+  }
+  .site-header-cta {
+    width: auto;
+    min-width: 180px;
+  }
+}
+
+/* телефоны: оставляем логотип + бургер */
+@media (max-width: 860px) {
+  .site-header .site-header-cta {
+    display: none !important;
+  }
+}
+@media (max-width: 640px) {
+  .site-header .site-header-person {
+    display: none !important;
+  }
+  .site-header-inner {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* Фоны, свёрстанные под 1440 px: на широких экранах растягиваем на всю ширину по центру
+   (иначе справа остаётся полоса). На 1440 включено только исходное поведение. */
+@media (min-width: 1441px) {
+  .wide-bg {
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+/* Плавное переключение слайдера практик: слои кроссфейдятся без сдвига карточек */
+@keyframes ps-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ps-fade-out { from { opacity: 1; } to { opacity: 0; } }
+.ps-fade-in { animation: ps-fade-in 500ms ease-out both; }
+.ps-fade-out { animation: ps-fade-out 500ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .ps-fade-in, .ps-fade-out { animation: none; }
+}
+

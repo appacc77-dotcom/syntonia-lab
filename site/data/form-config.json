@@ -1,0 +1,11 @@
+{
+ "_note": "Канал доставки заявок booking согласован с владельцем сайта 2026-11-19: mailto (fallbackEmail). Форма валидирует ввод, затем открывает почтовый клиент с готовым письмом; в интерфейсе есть ссылки «Открыть письмо / написать». Смена на POST-канал (Formspree/Getform, Telegram-бот через Worker, Apps Script, свой endpoint) — вписать endpoint; код отправки уже готов.",
+ "endpoint": null,
+ "method": "POST",
+ "format": "",
+ "successRoute": "/thanks-booking.html",
+ "unavailableText": "Форма временно недоступна — напишите нам, и мы свяжемся с вами.",
+ "formatNode": "8325",
+ "fallbackEmail": "hello@syntonia.com",
+ "channel": "mailto"
+}
