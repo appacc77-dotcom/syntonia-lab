@@ -1,6 +1,7 @@
 /* Шапка сайта — единственное место, где задаётся её вид. Разметка: SiteHeader.jsx.
    Высота, размер и место логотипа не зависят от ширины окна: при сжатии меняется только ширина шапки.
-   От 1340 px помещаются все пункты и бургера нет; уже — все пункты сразу уходят в бургер.
+   От 1340 px помещаются все пункты и бургера нет. Уже 1340 в бургер уходит «Библиотека», уже 1260 — «Практика»,
+   уже 1140 не помещается «Понять себя», и уходят все пункты сразу.
    Уже 660 px туда же уходит «Личная встреча». Уже 480 px (телефон) — только меньше поля. */
 .site-header-place {
   position: absolute;
@@ -109,6 +110,12 @@
   .site-header .site-header-burger { display: none; }
 }
 @media (max-width: 1339px) {
+  .site-header-nav a:nth-child(n + 6) { display: none; }
+}
+@media (max-width: 1259px) {
+  .site-header-nav a:nth-child(n + 5) { display: none; }
+}
+@media (max-width: 1139px) {
   .site-header-nav { display: none; }
   .site-header-cta { margin-left: auto; }
 }

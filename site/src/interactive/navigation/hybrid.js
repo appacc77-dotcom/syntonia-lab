@@ -45,7 +45,9 @@ const init=()=>{
   html.dataset.open=k;layer.hidden=false
   const big=k==='all',title=big?'Меню':'Личный кабинет'
   const head='<div class="nhead"><span>'+title+'</span><button id="nclose" aria-label="Закрыть меню"></button></div>'
-  const topic=(name,...ids)=>'<div class="topic"><h3>'+name+'</h3>'+ids.map(link).join('')+'</div>'
+  // в меню нет того, что сейчас видно в шапке; пустая группа не выводится
+  const seen=[...d.querySelectorAll('.site-header-nav a')].filter(a=>a.offsetWidth).map(a=>new URL(a.href).pathname.replace(/\/$/,'/index.html'))
+  const topic=(name,...ids)=>{const left=ids.filter(i=>!seen.includes(path(items[i][1]).pathname));return left.length?'<div class="topic"><h3>'+name+'</h3>'+left.map(link).join('')+'</div>':''}
   // «Личная встреча» попадает в меню, только когда её кнопки нет в шапке
   const cta=()=>$('.site-header-cta').offsetWidth?'':'<div class="topic ncta">'+link(5)+'</div>'
   const content=k==='profile'?'<p>Личный кабинет пока недоступен. Практики и книга открываются без входа.</p>'+link(4)+link(7):
