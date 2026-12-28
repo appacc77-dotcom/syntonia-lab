@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Варианты шапки</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#d9d5cb;color:#fffbed;font:14px/1.2 'Golos Text',system-ui,sans-serif}
+#stage{flex:1;min-height:0;overflow:hidden;position:relative}
+iframe{position:absolute;top:0;left:50%;border:0;background:#fff;transform-origin:0 0}
+#bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;background:#23241f;padding:10px 12px}
+#bar div{display:flex;gap:2px;background:#ffffff12;border-radius:8px;padding:3px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:6px;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
+button:hover{background:#ffffff14}button[aria-pressed=true]{background:#f3ebda;color:#27251f}
+label{display:flex;align-items:center;gap:10px}input{width:min(36vw,320px);accent-color:#d8bc83}output{min-width:58px;font-variant-numeric:tabular-nums}#play{border:1px solid #afa484}
+button:focus-visible{outline:2px solid #e7b67e}
+@media(max-width:560px){button{padding:0 9px;font-size:13px}}
+</style></head><body><div id="stage"><iframe title="Сайт" src="about:blank"></iframe></div>
+<div id="bar"><div id="v" role="group" aria-label="Вариант"></div><label>Ширина <input id="w" type="range" min="320" max="1920" step="10"><output></output></label><button id="play">Показать сжатие</button></div>
+<script>
+const f=document.querySelector('iframe'),stage=document.getElementById('stage');window.headVariant='1';let width=innerWidth<700?390:1440
+const make=(id,list,get,set)=>{const box=document.getElementById(id);for(const [k,t] of list){const b=document.createElement('button');b.textContent=t;b.onclick=()=>{set(k);draw()};b.dataset.k=k;box.append(b)}
+return()=>{for(const b of box.children)b.setAttribute('aria-pressed',b.dataset.k===String(get()))}}
+const m1=make('v',[['0','Сейчас'],['1','Вариант 1'],['2','Вариант 2'],['3','Вариант 3']],()=>headVariant,k=>headVariant=k)
+const range=document.getElementById('w'),out=document.querySelector('output'),play=document.getElementById('play');let run=0
+const m2=()=>{range.value=width;out.textContent=width+' px'}
+const stop=()=>{cancelAnimationFrame(run);run=0;play.textContent='Показать сжатие'}
+range.oninput=()=>{stop();width=+range.value;draw()}
+play.onclick=()=>{if(run)return stop();play.textContent='Стоп';const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/14000),x=k<.5?k*2:2-k*2;width=Math.round(1440-1080*x);draw();if(k<1)run=requestAnimationFrame(step);else stop()};run=requestAnimationFrame(step)}
+function draw(){m1();m2();const W=stage.clientWidth,H=stage.clientHeight,s=Math.min(1,W/width);f.style.width=width+'px';f.style.height=H/s+'px';f.style.transform=`scale(${s})`;f.style.left=(W-width*s)/2+'px'
+try{f.contentDocument.documentElement.dataset.head=headVariant}catch{}}
+f.onload=draw;addEventListener('resize',draw);f.src='site/index.html';draw()
+</script></body></html>
