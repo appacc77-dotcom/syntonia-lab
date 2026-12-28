@@ -1,0 +1,89 @@
+/* Шапка сайта — единственное место, где задаётся её вид. Разметка: SiteHeader.jsx.
+   «Личная встреча» слева, логотип по центру, кабинет и меню справа. */
+.site-header-place {
+  position: absolute;
+  z-index: 50;
+  top: 8px;
+  left: 8px;
+  width: calc(100% - 16px);
+}
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 92px;
+  padding: 16px 32px;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--color-bg-header);
+  backdrop-filter: blur(5px);
+}
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px #8a8560;
+  pointer-events: none;
+}
+/* боковые части равны, поэтому логотип стоит по центру */
+.site-header-side {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+}
+.site-header-tools {
+  justify-content: flex-end;
+  gap: 16px;
+}
+.site-header :is(.site-header-cta, .site-header-logo, .site-header-person, .site-header-burger) { flex: none; }
+.site-header .site-header-person { width: 45px; min-width: 45px; }
+.site-header-logo,
+.site-header-logo > div {
+  display: block;
+  width: 168px;
+  height: 60px;
+}
+.site-header-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 215px;
+  min-height: 45px;
+  padding: 8px 16px;
+  border-radius: var(--radius-s);
+  background: url(/assets/img-dcecf0bcc4-430x90.webp) center / cover;
+  color: var(--color-text-on-image);
+  font: 400 17px/29px 'Golos Text', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header-cta > i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 1439px) {
+  .site-header { padding-inline: 16px; }
+}
+@media (max-width: 1024px) {
+  .site-header { min-height: 76px; padding-block: 12px; }
+  .site-header-logo,
+  .site-header-logo > div { width: 144px; height: 51px; }
+}
+@media (max-width: 720px) {
+  .site-header-cta { width: auto; padding-inline: 14px; font-size: 14px; }
+  .site-header-cta > i { display: none; }
+}
+/* кнопке уже тесно: остаются логотип, кабинет и меню, запись доступна в меню */
+@media (max-width: 559px) {
+  .site-header { padding-inline: 12px; }
+  .site-header-side:has(.site-header-cta) { display: none; }
+}

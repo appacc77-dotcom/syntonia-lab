@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Section01 as Header } from '../../generated/pages/library-book-chapter/Section01.jsx'
+import { SiteHeader } from '../components/SiteHeader.jsx'
 import { Section05 as Footer } from '../../generated/pages/library-book-chapter/Section05.jsx'
 import { useHref } from '../links.jsx'
 import { parseBook, parseInline } from './markdown.js'
@@ -318,7 +318,7 @@ export function BookReaderPage() {
 
   return (
     <main id="main" className="reader">
-      <div className="reader-header"><Header /></div>
+      <SiteHeader className="reader-header" />
       <div className="reader-bar" ref={bar}>
         <div className="reader-tools">
           <a className="reader-back" href={href('/library.html')}><Arrow className="is-back" /><span>Вернуться к книге</span></a>
@@ -378,7 +378,7 @@ function redirectPage(route) {
     useEffect(() => { window.location.replace(to) }, [to])
     return (
       <main id="main" className="reader">
-        <div className="reader-header"><Header /></div>
+        <SiteHeader className="reader-header" />
         <article className="reader-page is-redirect">
           <h1>Коды построения реальности</h1>
           <p><a href={to}>Открыть эту главу в читалке</a></p>

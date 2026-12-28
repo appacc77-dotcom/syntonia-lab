@@ -72,17 +72,6 @@
     padding-right: 20px;
   }
 
-  /* --- Шапка: логотип + бургер на всех страницах --- */
-  main#main .site-header-nav {
-    display: none;
-  }
-  main#main .site-header-actions {
-    max-width: none;
-  }
-  main#main .site-header-tools {
-    display: none;
-  }
-
   /* --- Подвал --- */
   main#main footer .flex-row {
     flex-wrap: wrap;
@@ -365,14 +354,6 @@
   }
 
   /* --- Главы книги: панель «назад / глава / размер текста» --- */
-  main#main .site-header-inner > * {
-    position: relative !important;
-    left: auto !important;
-  }
-  main#main .site-header-actions {
-    flex: 1 1 auto !important;
-    width: auto !important;
-  }
   main#main .flex-row[class*='gap-[430px]'] {
     flex-direction: row;
     flex-wrap: wrap;

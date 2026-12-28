@@ -15,14 +15,12 @@ import { Section11 } from './sections/Section11.jsx'
 import { Section12 } from './sections/Section12.jsx'
 import { Section13 } from './sections/Section13.jsx'
 import { Section14 } from './sections/Section14.jsx'
-import { Section15 } from './sections/Section15.jsx'
+import { SiteHeader } from '../interactive/components/SiteHeader.jsx'
 
 export function Page() {
   return (
     <main id="main" className="relative min-h-[10548px] w-full flex flex-col items-start bg-[#FFFFFF] [overflow:hidden]" data-node="951">
-      <div className="z-50" style={{ position: 'absolute', left: '8px', top: '8px', width: 'calc(100% - 16px)' }}>
-        <Section15 />
-      </div>
+      <SiteHeader />
       <Section01 />
       <Section02 />
       <Section03 />

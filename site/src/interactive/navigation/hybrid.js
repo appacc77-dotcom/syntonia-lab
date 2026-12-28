@@ -24,7 +24,7 @@ const init=()=>{
  const layer=d.createElement('div')
  layer.id='navlayer';layer.hidden=true
  d.body.append(layer)
- const burger=()=>$('.site-header-burger'), trigger=k=>k==='about'?$('.site-header-nav button'):k==='profile'?$('.site-header-person'):burger()
+ const burger=()=>$('.site-header-burger'), trigger=k=>k==='profile'?$('.site-header-person'):burger()
  let active='',source
  function close(focus=false){
    if(source){source.setAttribute('aria-expanded','false');source.removeAttribute('aria-controls')}
@@ -43,12 +43,11 @@ const init=()=>{
   if(!source)return close()
   source.setAttribute('aria-expanded','true');source.setAttribute('aria-controls','navpanel')
   html.dataset.open=k;layer.hidden=false
-  const big=k==='all',title={about:'О проекте',all:'Меню',profile:'Личный кабинет'}[k]
+  const big=k==='all',title=big?'Меню':'Личный кабинет'
   const head='<div class="nhead"><span>'+title+'</span><button id="nclose" aria-label="Закрыть меню"></button></div>'
   const topic=(name,...ids)=>'<div class="topic">'+(name?'<h3>'+name+'</h3>':'')+ids.map(link).join('')+'</div>'
   const content=k==='profile'?'<p>Личный кабинет пока недоступен. Практики и книга открываются без входа.</p>'+link(4)+link(7):
-    big?topic('О проекте',0,1,2)+topic('Практика',3,4)+topic('Библиотека',6,7)+topic('',5):
-    [0,1,2].map(link).join('')
+    topic('О проекте',0,1,2)+topic('Практика',3,4)+topic('Библиотека',6,7)+topic('',5)
   layer.innerHTML='<div class="nshade"></div><nav id="navpanel" aria-label="'+title+'" class="'+(big?'nlarge':'nsmall')+'"><div class="nlinks">'+head+content+'</div></nav>'
   place()
   $('#nclose').onclick=()=>{close(true)}
@@ -69,7 +68,7 @@ const init=()=>{
   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
   const btn=e.target.closest('.site-header button')
   if(btn){
-    e.preventDefault();e.stopPropagation();toggle(btn===burger()?'all':btn===trigger('profile')?'profile':'about');return
+    e.preventDefault();e.stopPropagation();toggle(btn===burger()?'all':'profile');return
   }
   const a=e.target.closest('a[href]');if(!a)return
   const u=new URL(a.href);if(u.origin!==location.origin)return

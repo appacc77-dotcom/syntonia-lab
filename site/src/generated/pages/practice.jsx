@@ -1,4 +1,5 @@
 // [object Object] (Practice/practice-page): разделы — FigCraft inspect.code; ассеты — слепок.
+import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 import { Section01 } from './practice/Section01.jsx'
 import { Section02 } from './practice/Section02.jsx'
 import { Section03 } from './practice/Section03.jsx'
@@ -13,6 +14,7 @@ export function PracticePage() {
     // Высота страницы — по контенту: разделы можно скрывать флагами (см. SHOW_SOS_ALGORITHM
     // в practice/Section07.jsx), и страница не оставляет пустоту.
     <main id="main" className="relative w-full flex flex-col items-start bg-[#FFFFFF]" data-node="5008">
+      <SiteHeader />
       <Section01 />
       <Section02 />
       <Section03 />
