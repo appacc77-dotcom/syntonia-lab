@@ -1,4 +1,12 @@
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* Ряды и карточки кодов статичны. Не затрагиваем маски иллюстраций и кнопки. */
+  .fx main [data-node="5423"] > div:not([data-node="5424"]),
+  .fx main [data-node="5423"] > div:not([data-node="5424"]) > div {
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+  }
   .fx main [data-sample]:not(:focus-within) :is(.format-tab,.voice-card) {
     --p: clamp(0, (var(--travel) - var(--lag, 0)) / (1 - var(--lag, 0)), 1);
     --tail: calc((1 - var(--p)) * (1 - var(--p)) * (1 + 2 * var(--p)));

@@ -10,6 +10,11 @@
     filter: blur(calc(var(--left) * 3px));
   }
   .fx [data-soft-pair] > h2, .fx [data-soft-text="left"] { --distance: max(-7vw, -96px); }
+  /* «Коды состояний»: проявление на месте, без встречного движения. */
+  .fx main [data-node="5424"] > :is(h2,p) {
+    translate: none;
+    filter: none;
+  }
   @supports (animation-timeline: view()) and (mask-image: linear-gradient(black,transparent)) {
     .fx main {
       --travel: min(4vw, 48px);

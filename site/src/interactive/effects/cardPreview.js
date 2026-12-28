@@ -41,6 +41,8 @@ export function cardPreview(root) {
     }
   }
   for (const row of root.querySelectorAll(selectors)) {
+    // Даже принудительный режим сравнения не должен двигать «Коды состояний».
+    if (row.closest('[data-node="5422"]')) continue
     const cards = [...row.children].filter(el => el.dataset.node !== '2821')
     if (cards.length < 2) continue
     const key = row.matches('.practice-track') ? '.practice-track' : row.dataset.node
