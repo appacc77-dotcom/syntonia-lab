@@ -2,24 +2,23 @@
 const d=document, html=d.documentElement, $=s=>d.querySelector(s), base=new URL(import.meta.env.DEV ? '/' : '../', import.meta.url)
 const path=f=>new URL(f,base), here=location.pathname.replace(/\/$/,'/index.html')
 html.dataset.nav='B'
-const motion=d.createElement('style')
-d.head.append(motion)
-function motionMode(){
- motion.textContent=!matchMedia('(prefers-reduced-motion:reduce)').matches?'@view-transition { navigation: auto; }':''
+if(document.referrer && new URL(document.referrer).origin===location.origin &&
+   performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+ html.dataset.arrival='fade'
+ addEventListener('pagehide',()=>delete html.dataset.arrival,{once:true})
 }
-motionMode()
 const items=[
- ['Главная','index.html','assets/img-815aa456cd-d.webp'],
- ['Метод','method.html','assets/img-0d49458ee5-d.webp'],
- ['Мастера','masters.html','assets/img-962882f8c4-d.webp'],
- ['Понять себя','quiz.html','assets/img-815aa456cd-d.webp'],
- ['Пространство практики','practice.html','assets/img-ccc7781894-d.webp'],
- ['Личная встреча','booking.html','assets/img-acb8703354-d.webp'],
- ['Все материалы','library.html','assets/img-8abb88a1df-d.webp'],
- ['Читать книгу','library/book.html','assets/img-acb8703354-d.webp']]
-const link=(idx,large=false)=>{
+ ['Главная','index.html'],
+ ['Метод','method.html'],
+ ['Мастера','masters.html'],
+ ['Понять себя','quiz.html'],
+ ['Пространство практики','practice.html'],
+ ['Личная встреча','booking.html'],
+ ['Все материалы','library.html'],
+ ['Читать книгу','library/book.html']]
+const link=(idx)=>{
  const [name,file]=items[idx],url=path(file)
- return '<a data-pic="'+idx+'" href="'+url+'" '+(here===url.pathname?'aria-current="page"':'')+'><span>'+(large&&idx===6?'Библиотека':name)+'</span></a>'
+ return '<a data-pic="'+idx+'" href="'+url+'" '+(here===url.pathname?'aria-current="page"':'')+'><span>'+name+'</span></a>'
 }
 const init=()=>{
  const layer=d.createElement('div')
@@ -46,24 +45,14 @@ const init=()=>{
   html.dataset.open=k;layer.hidden=false
   const big=k==='all',title={about:'О проекте',all:'Меню',profile:'Личный кабинет'}[k]
   const head='<div class="nhead"><span>'+title+'</span><button id="nclose" aria-label="Закрыть меню"></button></div>'
-  const list=k==='about'?[0,1,2]:[0,1,2,3,4,6,7,5]
+  const topic=(name,...ids)=>'<div class="topic">'+(name?'<h3>'+name+'</h3>':'')+ids.map(link).join('')+'</div>'
   const content=k==='profile'?'<p>Личный кабинет пока недоступен. Практики и книга открываются без входа.</p>'+link(4)+link(7):
-  list.map(i=>link(i,big)).join('')
-  layer.innerHTML='<div class="nshade"></div><nav id="navpanel" aria-label="'+title+'" class="'+(big?'nlarge':'nsmall')+'">'+(big?'<div class="nphoto" aria-hidden="true"><img src="'+path('assets/img-0d49458ee5-d.webp')+'" alt=""><span>Syntonia</span></div>':'')+'<div class="nlinks">'+head+content+'</div></nav>'
+    big?topic('О проекте',0,1,2)+topic('Практика',3,4)+topic('Библиотека',6,7)+topic('',5):
+    [0,1,2].map(link).join('')
+  layer.innerHTML='<div class="nshade"></div><nav id="navpanel" aria-label="'+title+'" class="'+(big?'nlarge':'nsmall')+'"><div class="nlinks">'+head+content+'</div></nav>'
   place()
   $('#nclose').onclick=()=>{close(true)}
   $('.nshade').onclick=()=>{close(true)}
-  layer.onpointerover=layer.onfocusin=null
-  if(big){
-    let prev='assets/img-0d49458ee5-d.webp'
-    function pic(e){
-     const a=e.target.closest('[data-pic]');if(!a||innerWidth<761)return
-     const id=items[a.dataset.pic][2];if(id===prev)return
-     prev=id;const im=new Image();im.alt='';im.src=path(id)
-     im.decode().then(()=>{if(prev!==id||!$('.nphoto'))return;const box=$('.nphoto');box.append(im);setTimeout(()=>{if(box.lastElementChild===im)box.querySelectorAll('img').forEach(x=>{if(x!==im)x.remove()})},480)}).catch(()=>{})
-    }
-    layer.onpointerover=layer.onfocusin=pic
-  }
   $('#nclose').focus({preventScroll:true})
  }
  function toggle(k){if(active===k){close(true)}else show(k)}

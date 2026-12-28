@@ -21,13 +21,15 @@ html[data-open]{overflow:hidden}
 .nsmall h3{font:12px "Golos Text",sans-serif;color:#d6bd8a;letter-spacing:.07em;margin:2px 0 4px}
 .nsmall a{font-size:17px;min-height:42px}
 .nsmall a:hover,.nsmall a[aria-current]{color:#ebcb90}
-.nlarge{inset:0;display:grid;grid-template-columns:42% 1fr;background:#f9f5ec;color:#413729;animation:nunfold .5s var(--ease);overflow:auto}
-.nphoto{position:sticky;top:0;height:100dvh;overflow:hidden;background:#93734d}
-.nphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% center;animation:nappear .45s ease}
-.nphoto span{position:absolute;bottom:10%;left:10%;font:300 clamp(42px,6vw,104px) Literata,Georgia,serif;color:white;z-index:2;text-shadow:0 1px 15px #30231250}
-.nlarge .nlinks{padding:clamp(20px,5vh,70px) 6vw clamp(20px,5vh,70px);display:flex;flex-direction:column;justify-content:center}
-.nlarge .nhead{margin-bottom:clamp(8px,3vh,40px);color:#74644a}
-.nlarge a{font:300 clamp(23px,min(2.55vw,4.6vh),48px)/1.26 Literata,Georgia,serif;border-bottom:1px solid #6c542c36;min-height:clamp(54px,8.4vh,108px);padding:8px 0}
+[data-open=all] .nshade{background:#211b1244;backdrop-filter:blur(3px)}
+.nlarge{inset:0 0 0 auto;width:min(480px,100%);background:#fbf7ee;color:#413729;overflow:auto;animation:drawside .4s var(--ease)}
+.nlarge .nlinks{padding:20px clamp(24px,3vw,46px) calc(30px + env(safe-area-inset-bottom))}
+.nlarge .nhead{margin:0 0 8px;color:#74644a}
+.nlarge .topic{padding:16px 0;border-top:1px solid #6c542c36}
+.nlarge .topic h3{font:400 12px/1.25 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#836334;margin:0 0 6px}
+.nlarge a{font:300 clamp(19px,2.85vh,26px)/1.26 Literata,Georgia,serif;min-height:44px;padding:6px 0}
+#navpanel .topic:last-child a{background:#5b5537;color:#fff8e8;justify-content:center;border-radius:5px;font:16px 'Golos Text',sans-serif;min-height:50px}
+#navpanel .topic:last-child a:hover{background:#48432d}
 .nlarge a:hover,.nlarge a[aria-current]{color:#876328}
 .nlarge a span{transition:transform .32s var(--ease)}
 .nlarge a:is(:hover,:focus-visible) span{transform:translateX(4px)}
@@ -37,20 +39,14 @@ html:not([data-nav=A]) .site-header :is(.site-header-link,button):hover{color:#f
 html:not([data-nav=A]) :is(#faq,#voices,#formats,form){scroll-margin-top:115px}
 @keyframes nappear{from{opacity:0}}
 @keyframes ndrop{from{opacity:0;transform:translateY(-9px)}}
-@keyframes nunfold{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes drawside{from{transform:translateX(100%)}}
 @media(max-width:760px){
- .nlarge{display:block}
- .nphoto{position:relative;height:clamp(92px,19dvh,176px)}
- .nphoto span{left:6%;bottom:15%;font-size:36px}
- .nlarge .nlinks{padding:8px 6vw calc(20px + env(safe-area-inset-bottom))}
- .nlarge a{font-size:clamp(19px,5.5vw,30px);min-height:clamp(46px,6.8dvh,68px)}
- .nlarge .nhead{margin-bottom:2px}
  .nsmall{padding:5px 18px 10px}
  .nsmall section{padding:6px 0 2px}
  .nsmall a{min-height:42px;font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
- html:not([data-nav=A]) .site-header{view-transition-name:syheader}
- html[data-nav=B]::view-transition-group(*){animation-duration:.26s}
+ html[data-arrival=fade] #root{animation:softIn .32s ease-out}
+ @keyframes softIn{from{opacity:.38}}
 }
 @media(prefers-reduced-motion:reduce){#navlayer *{animation:none!important;transition:none!important}}

@@ -10,10 +10,12 @@
 
 /* ===== Шапка: уходит при движении вниз, возвращается при движении вверх ===== */
 .fx main > div:has(> .site-header):not(.reader-header),
-.fx header[data-node='5009'] > .site-header-shell { position: fixed !important; transition: transform 450ms var(--fx-ease); }
+.fx header[data-node='5009'] > .site-header-shell { position: fixed !important; transition: transform 340ms var(--fx-ease); }
 .fx main > [data-node='5009'] { z-index: 50; }
-.fx-header-hidden main > div:has(> .site-header):not(.reader-header, :focus-within),
-.fx-header-hidden header[data-node='5009'] > .site-header-shell:not(:focus-within) { transform: translateY(calc(-100% - 16px)); }
+html[data-pointer-scroll] .fx-header-hidden main > div:has(> .site-header):not(.reader-header),
+html[data-pointer-scroll] .fx-header-hidden header[data-node='5009'] > .site-header-shell,
+.fx-header-hidden main > div:has(> .site-header):not(.reader-header, :has(:focus-visible)),
+.fx-header-hidden header[data-node='5009'] > .site-header-shell:not(:has(:focus-visible)) { transform: translateY(calc(-100% - 16px)); }
 
 /* ===== Копия фона: двигается она, а не текст ===== */
 .fx :is([data-node="953"], [data-node="2694"], [data-node="3200"], [data-node="5009"], [data-node="5951"], [data-node="8231"], [data-node="9024"]), .fx :is([data-node="1022"], [data-node="5155"]), .fx :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="3231"], [data-node="3255"], [data-node="3268"], [data-node="3281"], [data-node="3294"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"], [data-node="9046"]), .fx :is([data-node="1107"], [data-node="1184"], [data-node="5671"]) {

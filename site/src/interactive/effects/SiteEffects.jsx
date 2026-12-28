@@ -40,16 +40,38 @@ function useHeroLight(root) {
 function useHeaderHidden(root) {
   const [hidden, setHidden] = useState(false)
   useEffect(() => {
-    let last = window.scrollY
+    let last = window.scrollY, direction = 0, distance = 0
+    const usePointer = () => { document.documentElement.dataset.pointerScroll = 'true' }
+    const useKeys = () => {
+      delete document.documentElement.dataset.pointerScroll
+      if (document.activeElement?.closest('.site-header')) setHidden(false)
+    }
     const onScroll = () => {
-      const y = window.scrollY
-      if (Math.abs(y - last) < 8) return
-      const menuOpen = root.current?.querySelector('.site-header [aria-expanded="true"]')
-      setHidden(!menuOpen && y > last && y > 240)
+      const y = Math.max(0, window.scrollY)
+      const delta = y - last
       last = y
+      if (y < 130 || document.documentElement.dataset.open) {
+        setHidden(false)
+        distance = 0
+        return
+      }
+      if (!delta) return
+      if (Math.sign(delta) !== direction) distance = 0
+      direction = Math.sign(delta)
+      distance += Math.abs(delta)
+      if (direction > 0 && y > 240 && distance >= 86) setHidden(true)
+      if (direction < 0 && distance >= 38) setHidden(false)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('wheel', usePointer, { passive: true })
+    window.addEventListener('touchmove', usePointer, { passive: true })
+    window.addEventListener('keydown', useKeys, true)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('wheel', usePointer)
+      window.removeEventListener('touchmove', usePointer)
+      window.removeEventListener('keydown', useKeys, true)
+    }
   }, [root])
   return hidden
 }
