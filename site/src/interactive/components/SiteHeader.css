@@ -1,8 +1,7 @@
 /* Шапка сайта — единственное место, где задаётся её вид. Разметка: SiteHeader.jsx.
    Логотип | пункты, распределённые по свободной ширине | личная встреча, кабинет, меню.
-   При сжатии плавно уменьшаются поля и промежутки (--k: 0 на 980 px, 1 на 1440 px),
-   затем пункты разом уходят в меню (980 px), затем исчезает кнопка записи (480 px).
-   Логотип, кабинет и меню видны всегда. */
+   Бургер показывает только то, что не поместилось (см. navigation/hybrid.js).
+   От 1120 px помещается всё и бургера нет. Уже — пункты уходят в него по одному с конца. */
 .site-header-place {
   position: absolute;
   z-index: 50;
@@ -11,7 +10,7 @@
   width: calc(100% - 16px);
 }
 .site-header {
-  --k: clamp(0px, calc((100vw - 980px) / 460), 1px);
+  --k: clamp(0px, calc((100vw - 1120px) / 320), 1px);
   position: relative;
   display: flex;
   align-items: center;
@@ -45,9 +44,11 @@
 .site-header-nav {
   display: flex;
   flex: 1 1 0;
-  max-width: 860px;
+  max-width: 980px;
   margin-inline: auto;
-  padding-inline: calc(12px + var(--k) * 36);
+  padding-inline: calc(16px + var(--k) * 28);
+  /* линия после последнего видимого пункта */
+  background: linear-gradient(rgb(216 188 131 / 0.45) 0 0) right center / 1px 22px no-repeat content-box;
 }
 .site-header-nav a {
   display: flex;
@@ -61,11 +62,6 @@
   white-space: nowrap;
   background: linear-gradient(rgb(216 188 131 / 0.45) 0 0) left center / 1px 22px no-repeat;
   transition: color 180ms;
-}
-.site-header-nav a:last-child {
-  background:
-    linear-gradient(rgb(216 188 131 / 0.45) 0 0) left center / 1px 22px no-repeat,
-    linear-gradient(rgb(216 188 131 / 0.45) 0 0) right center / 1px 22px no-repeat;
 }
 .site-header-nav span {
   padding-bottom: 3px;
@@ -108,7 +104,20 @@
   margin-left: calc(16px + var(--k) * 8);
 }
 
-@media (max-width: 979px) {
+/* --- Что помещается, а что уходит в меню --- */
+@media (min-width: 1120px) {
+  .site-header .site-header-burger { display: none; }
+}
+@media (max-width: 1119px) {
+  .site-header-nav a:nth-child(n + 5) { display: none; }
+}
+@media (max-width: 1019px) {
+  .site-header-nav a:nth-child(n + 4) { display: none; }
+}
+@media (max-width: 899px) {
+  .site-header-nav a:nth-child(n + 3) { display: none; }
+}
+@media (max-width: 767px) {
   .site-header-nav { display: none; }
   .site-header-cta { margin-left: auto; }
 }

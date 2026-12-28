@@ -25,10 +25,9 @@ html[data-open]{overflow:hidden}
 .nlarge .nlinks{padding:20px clamp(24px,3vw,46px) calc(30px + env(safe-area-inset-bottom))}
 .nlarge .nhead{margin:0 0 8px;color:#74644a}
 .nlarge .topic{padding:16px 0;border-top:1px solid #6c542c36}
-.nlarge .topic h3{font:400 12px/1.25 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#836334;margin:0 0 6px}
 .nlarge a{font:300 clamp(19px,2.85vh,26px)/1.26 Literata,Georgia,serif;min-height:44px;padding:6px 0}
-#navpanel .topic:last-child a{background:#5b5537;color:#fff8e8;justify-content:center;border-radius:5px;font:16px 'Golos Text',sans-serif;min-height:50px}
-#navpanel .topic:last-child a:hover{background:#48432d}
+#navpanel .ncta a{background:#5b5537;color:#fff8e8;justify-content:center;border-radius:5px;font:16px 'Golos Text',sans-serif;min-height:50px}
+#navpanel .ncta a:hover{background:#48432d}
 .nlarge a:hover,.nlarge a[aria-current]{color:#876328}
 .nlarge a span{transition:transform .32s var(--ease)}
 .nlarge a:is(:hover,:focus-visible) span{transform:translateX(4px)}

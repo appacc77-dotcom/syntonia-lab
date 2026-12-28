@@ -45,9 +45,12 @@ const init=()=>{
   html.dataset.open=k;layer.hidden=false
   const big=k==='all',title=big?'Меню':'Личный кабинет'
   const head='<div class="nhead"><span>'+title+'</span><button id="nclose" aria-label="Закрыть меню"></button></div>'
-  const topic=(name,...ids)=>'<div class="topic">'+(name?'<h3>'+name+'</h3>':'')+ids.map(link).join('')+'</div>'
+  // в меню попадает ровно то, что сейчас не поместилось в шапку
+  const gone=s=>[...d.querySelectorAll(s)].filter(a=>!a.offsetWidth)
+  const row=a=>'<a href="'+a.href+'" '+(here===new URL(a.href).pathname?'aria-current="page"':'')+'><span>'+a.textContent.trim()+'</span></a>'
+  const moved=()=>[['.site-header-nav a',''],['.site-header-cta',' ncta']].map(([s,c])=>{const list=gone(s);return list.length?'<div class="topic'+c+'">'+list.map(row).join('')+'</div>':''}).join('')
   const content=k==='profile'?'<p>Личный кабинет пока недоступен. Практики и книга открываются без входа.</p>'+link(4)+link(7):
-    topic('О проекте',0,1,2)+topic('Практика',3,4)+topic('Библиотека',6,7)+topic('',5)
+    moved()
   layer.innerHTML='<div class="nshade"></div><nav id="navpanel" aria-label="'+title+'" class="'+(big?'nlarge':'nsmall')+'"><div class="nlinks">'+head+content+'</div></nav>'
   place()
   $('#nclose').onclick=()=>{close(true)}
@@ -95,7 +98,9 @@ const init=()=>{
  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
  function note(t){$('#nnotice')?.remove();const el=d.createElement('div');el.id='nnotice';el.role='status';el.textContent=t;d.body.append(el);setTimeout(()=>el.remove(),2600)}
  d.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();note('Рабочая версия: данные не отправлены')},true)
- addEventListener('resize',place);addEventListener('scroll',place,{passive:true})
+ // при смене ширины состав шапки мог измениться
+ let wide=innerWidth
+ addEventListener('resize',()=>{if(active==='all'&&innerWidth!==wide)close();wide=innerWidth;place()});addEventListener('scroll',place,{passive:true})
  addEventListener('pageshow',()=>{close()})
 
 }

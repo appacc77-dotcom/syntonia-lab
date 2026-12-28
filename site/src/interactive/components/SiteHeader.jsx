@@ -3,9 +3,11 @@ import { HeaderBurgerMenu } from './HeaderBurgerMenu.jsx'
 import { HeaderLoginMenu } from './HeaderLoginMenu.jsx'
 import './SiteHeader.css'
 
+// Порядок важен: при сжатии пункты уходят в меню с конца. Когда поместились все, бургера нет.
 const NAV = [
   ['Метод', '/method.html'],
   ['Мастера', '/masters.html'],
+  ['Понять себя', '/quiz.html'],
   ['Практика', '/practice.html'],
   ['Библиотека', '/library.html'],
 ]
