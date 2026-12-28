@@ -27,12 +27,28 @@
   @supports (width: calc(1px * cos(0deg))) {
     @media (width > 860px) {
       /* Прозрачность всей стопки: не просвечивают соседние обложки. */
-      .fx main :is(.practice-track,[data-node="3253"]):has(> [data-assembly="spiral"]):not(:focus-within) {
+      .fx main :is(.practice-track,[data-node="3253"]):has(> :is([data-assembly="spiral"],[data-assembly="vortex"])):not(:focus-within) {
         opacity: var(--stack-visibility, 1);
       }
-      .fx main :is(.practice-track,[data-node="3253"]) > [data-assembly="spiral"][data-arriving]:not(:focus-within) {
+      .fx main :is(.practice-track,[data-node="3253"]) > :is([data-assembly="spiral"],[data-assembly="vortex"])[data-arriving]:not(:focus-within) {
         opacity: 1;
       }
+    }
+    .fx main [data-assembly="vortex"][data-arriving]:not(:focus-within) {
+      --wave: sin(calc(180deg * var(--rest)));
+      --inner: calc(1 - var(--edge));
+      --turn: calc(112deg * var(--rest) - 148deg * var(--inner) * var(--wave));
+      --radius: calc(1 - .72 * var(--rest) + .34 * var(--wave));
+      --vx: calc((100% + 32px) * var(--slot) * (var(--radius) * cos(var(--turn)) - 1));
+      --vy: calc(min(14vh, 124px) * (0 - var(--side) * (1 + 2.25 * var(--inner)) * var(--radius) * sin(var(--turn)) + (.23 * var(--inner) + var(--lift, 0)) * var(--wave)));
+      transform-origin: 50% 50%;
+      transform: perspective(1350px) translate3d(var(--vx), var(--vy), 0)
+        rotateY(calc(22deg * var(--side) * var(--rest)))
+        rotateZ(calc(-14deg * var(--rest) + 16deg * var(--inner) * var(--wave)))
+        scale(calc(1 - .48 * var(--rest) + .05 * var(--side) * var(--wave)));
+    }
+    .fx main [data-node="3253"] > [data-assembly="vortex"] {
+      --lift: .55;
     }
     /* Раскрутка из центра: радиус растёт, угол уменьшается до нуля.
        Шаг сетки равен ширине карточки плюс промежуток между соседями. */
@@ -58,6 +74,10 @@
         scale(calc(1 - .24 * var(--rest)));
     }
     @media (width <= 860px) {
+      .fx main [data-assembly="vortex"][data-arriving]:not(:focus-within) {
+        --vx: calc(18vw * var(--alternate) * var(--rest) * cos(var(--turn)));
+        --vy: calc(54px * var(--wave) * var(--alternate));
+      }
       .fx main [data-assembly="spiral"][data-arriving]:not(:focus-within) {
         --sx: calc(19vw * var(--alternate) * var(--rest) * cos(var(--angle)));
         --sy: calc(55px * var(--rest) * sin(var(--angle)));
