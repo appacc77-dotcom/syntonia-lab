@@ -1,7 +1,7 @@
 /* Шапка сайта — единственное место, где задаётся её вид. Разметка: SiteHeader.jsx.
-   Логотип | пункты, распределённые по свободной ширине | личная встреча, кабинет, меню.
-   Бургер показывает только то, что не поместилось (см. navigation/hybrid.js).
-   От 1120 px помещается всё и бургера нет. Уже 1120 уходит последний пункт, уже 1020 — все сразу. */
+   Высота, размер и место логотипа не зависят от ширины окна: при сжатии меняется только ширина шапки.
+   От 1240 px помещаются все пункты и бургера нет; уже — все пункты сразу уходят в бургер.
+   Уже 660 px туда же уходит «Личная встреча». Уже 480 px (телефон) — только меньше поля. */
 .site-header-place {
   position: absolute;
   z-index: 50;
@@ -10,14 +10,13 @@
   width: calc(100% - 16px);
 }
 .site-header {
-  --k: clamp(0px, calc((100vw - 1120px) / 320), 1px);
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: calc(76px + var(--k) * 16);
+  height: 92px;
   /* на 1440 px логотип стоит на одной линии с заголовком страницы */
-  padding: 8px calc(16px + var(--k) * 40);
+  padding: 8px 56px;
   overflow: hidden;
   border-radius: var(--radius-l);
   background: var(--color-bg-header);
@@ -33,10 +32,11 @@
 }
 .site-header :is(.site-header-cta, .site-header-logo, .site-header-person, .site-header-burger) { flex: none; }
 .site-header .site-header-person { width: 45px; min-width: 45px; }
+.site-header .site-header-burger { width: 44px; min-width: 44px; min-height: 44px; }
 .site-header-logo,
 .site-header-logo > div {
   display: block;
-  width: calc(144px + var(--k) * 24);
+  width: 168px;
   aspect-ratio: 168 / 60;
 }
 
@@ -46,7 +46,7 @@
   flex: 1 1 0;
   max-width: 980px;
   margin-inline: auto;
-  padding-inline: calc(16px + var(--k) * 28);
+  padding-inline: clamp(16px, calc(16px + (100vw - 1240px) * 0.14), 44px);
   /* линия после последнего видимого пункта */
   background: linear-gradient(rgb(216 188 131 / 0.45) 0 0) right center / 1px 22px no-repeat content-box;
 }
@@ -101,26 +101,22 @@
   flex: none;
   align-items: center;
   gap: 16px;
-  margin-left: calc(16px + var(--k) * 8);
+  margin-left: 24px;
 }
 
 /* --- Что помещается, а что уходит в меню --- */
-@media (min-width: 1120px) {
+@media (min-width: 1240px) {
   .site-header .site-header-burger { display: none; }
 }
-@media (max-width: 1119px) {
-  .site-header-nav a:nth-child(n + 5) { display: none; }
-}
-@media (max-width: 1019px) {
+@media (max-width: 1239px) {
   .site-header-nav { display: none; }
   .site-header-cta { margin-left: auto; }
 }
-@media (max-width: 600px) {
-  .site-header { padding-inline: 12px; }
-  .site-header-cta { width: auto; padding-inline: 14px; font-size: 14px; }
-  .site-header-cta > i { display: none; }
-}
-@media (max-width: 479px) {
+@media (max-width: 659px) {
   .site-header .site-header-cta { display: none; }
   .site-header-tools { margin-left: auto; }
+}
+@media (max-width: 479px) {
+  .site-header { padding-inline: 12px; }
+  .site-header-tools { gap: 12px; }
 }

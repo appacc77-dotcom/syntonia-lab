@@ -24,13 +24,28 @@ html[data-open]{overflow:hidden}
 .nlarge{inset:0 0 0 auto;width:min(480px,100%);background:#fbf7ee;color:#413729;overflow:auto;animation:drawside .4s var(--ease)}
 .nlarge .nlinks{padding:20px clamp(24px,3vw,46px) calc(30px + env(safe-area-inset-bottom))}
 .nlarge .nhead{margin:0 0 8px;color:#74644a}
-.nlarge .topic{padding:16px 0;border-top:1px solid #6c542c36}
-.nlarge a{font:300 clamp(19px,2.85vh,26px)/1.26 Literata,Georgia,serif;min-height:44px;padding:6px 0}
-#navpanel .ncta a{background:#5b5537;color:#fff8e8;justify-content:center;border-radius:5px;font:16px 'Golos Text',sans-serif;min-height:50px}
-#navpanel .ncta a:hover{background:#48432d}
-.nlarge a:hover,.nlarge a[aria-current]{color:#876328}
+.nlarge .topic{padding:18px 0 14px;border-top:1px solid #6c542c36}
+.nlarge h3{margin:0 0 6px;color:#80602f;font:400 12px/1.4 'Golos Text',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.nlarge a{font:300 clamp(21px,2.9vh,26px)/1.26 Literata,Georgia,serif;min-height:44px;padding:5px 0}
+#navpanel.nlarge a:is(:hover,[aria-current]){color:#876328}
 .nlarge a span{transition:transform .32s var(--ease)}
-.nlarge a:is(:hover,:focus-visible) span{transform:translateX(4px)}
+.nlarge a:hover span{transform:translateX(5px)}
+/* стрелка-лепесток из макета: при открытии и наведении разворачивается снизу вправо */
+#navpanel.nlarge .topic:not(.ncta) a::after{content:"";flex:none;width:20px;height:20px;border-radius:0;background:currentColor;opacity:.42;mask:url(/icons/vec/arrow-quiet-accent.svg) center/contain no-repeat;animation:nturn .6s .12s var(--ease) backwards;transition:opacity .2s}
+#navpanel.nlarge .topic:not(.ncta) a:is(:hover,:focus-visible,[aria-current])::after{opacity:1}
+#navpanel.nlarge .topic:not(.ncta) a:hover::after{animation:nturn2 .5s var(--ease)}
+.nlarge .topic{animation:nrise .45s .06s var(--ease) backwards}
+.nlarge .topic:nth-child(3){animation-delay:.11s}
+.nlarge .topic:nth-child(4){animation-delay:.16s}
+.nlarge .topic:nth-child(5){animation-delay:.21s}
+@keyframes nturn{from{transform:rotate(90deg)}}
+@keyframes nturn2{from{transform:rotate(90deg)}}
+@keyframes nrise{from{opacity:0;transform:translateY(10px)}}
+#navpanel .ncta{padding-top:20px}
+#navpanel .ncta a{background:#5b5537;color:#fff8e8;justify-content:center;border-radius:5px;font:16px 'Golos Text',sans-serif;min-height:50px}
+#navpanel.nlarge .ncta a:is(:hover,[aria-current]){background:#48432d;color:#fff8e8}
+#navpanel .ncta a:hover span{transform:none}
+#navpanel .ncta a::after{content:none}
 html:not([data-nav=A]) .site-header [data-fx-link=text]:hover{mask:none!important;animation:none!important}
 html:not([data-nav=A]) .site-header button{transition:color .18s,opacity .18s}
 html:not([data-nav=A]) .site-header button:hover{color:#f2dbab}
@@ -47,4 +62,4 @@ html:not([data-nav=A]) :is(#faq,#voices,#formats,form){scroll-margin-top:115px}
  html[data-arrival=fade] #root{animation:softIn .32s ease-out}
  @keyframes softIn{from{opacity:.38}}
 }
-@media(prefers-reduced-motion:reduce){#navlayer *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#navlayer *,#navlayer *::after{animation:none!important;transition:none!important}}

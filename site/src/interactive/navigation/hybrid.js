@@ -45,12 +45,11 @@ const init=()=>{
   html.dataset.open=k;layer.hidden=false
   const big=k==='all',title=big?'Меню':'Личный кабинет'
   const head='<div class="nhead"><span>'+title+'</span><button id="nclose" aria-label="Закрыть меню"></button></div>'
-  // в меню попадает ровно то, что сейчас не поместилось в шапку
-  const gone=s=>[...d.querySelectorAll(s)].filter(a=>!a.offsetWidth)
-  const row=a=>'<a href="'+a.href+'" '+(here===new URL(a.href).pathname?'aria-current="page"':'')+'><span>'+a.textContent.trim()+'</span></a>'
-  const moved=()=>[['.site-header-nav a',''],['.site-header-cta',' ncta']].map(([s,c])=>{const list=gone(s);return list.length?'<div class="topic'+c+'">'+list.map(row).join('')+'</div>':''}).join('')
+  const topic=(name,...ids)=>'<div class="topic"><h3>'+name+'</h3>'+ids.map(link).join('')+'</div>'
+  // «Личная встреча» попадает в меню, только когда её кнопки нет в шапке
+  const cta=()=>$('.site-header-cta').offsetWidth?'':'<div class="topic ncta">'+link(5)+'</div>'
   const content=k==='profile'?'<p>Личный кабинет пока недоступен. Практики и книга открываются без входа.</p>'+link(4)+link(7):
-    moved()
+    topic('О проекте',0,1,2)+topic('Практика',3,4)+topic('Библиотека',6,7)+cta()
   layer.innerHTML='<div class="nshade"></div><nav id="navpanel" aria-label="'+title+'" class="'+(big?'nlarge':'nsmall')+'"><div class="nlinks">'+head+content+'</div></nav>'
   place()
   $('#nclose').onclick=()=>{close(true)}

@@ -3,7 +3,8 @@ import { HeaderBurgerMenu } from './HeaderBurgerMenu.jsx'
 import { HeaderLoginMenu } from './HeaderLoginMenu.jsx'
 import './SiteHeader.css'
 
-// Порядок важен: при сжатии первым в меню уходит последний пункт, затем все остальные. Когда поместились все, бургера нет.
+// При добавлении пункта проверьте, что ряд помещается на 1240 px (граница в SiteHeader.css).
+// Полный состав бургера — в navigation/hybrid.js.
 const NAV = [
   ['Метод', '/method.html'],
   ['Мастера', '/masters.html'],
