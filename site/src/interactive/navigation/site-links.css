@@ -4,6 +4,15 @@
 #nnotice{bottom:22px;padding:12px 16px;white-space:normal;width:max-content;max-width:95vw}
 :is(#faq,#voices,#formats,form){scroll-margin-top:115px}
 @media(prefers-reduced-motion:no-preference){
- html[data-arrival=fade] #root{animation:softIn .32s ease-out}
- @keyframes softIn{from{opacity:.38}}
+ @view-transition { navigation: auto; }
+ .site-header { view-transition-name: headbar; }
+ ::view-transition-group(*) { animation-duration: 360ms; animation-timing-function: ease-in-out; }
+ ::view-transition-old(headbar) { display: none; }
+ ::view-transition-new(headbar) { animation: none; }
+ /* «Без повтора»: при переходе не проигрываем заново вступление. */
+ html[data-arrival=fade] .fx main :is(h1,h1+p,h1+p+a,h1+p+p,[data-node="957"],[data-node="958"],[data-node="2700"]) { animation: none !important; }
+ @supports not (view-transition-name: root) {
+   html[data-arrival=fade] main > :not(:has(.site-header)) { animation: softIn .32s ease-out; }
+   @keyframes softIn { from { opacity: .45; } }
+ }
 }
