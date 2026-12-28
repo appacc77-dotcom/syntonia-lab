@@ -5,7 +5,8 @@ const rows = [2820,3253,5178,5239,5300,5427,5488,5549,5676]
 const selectors = rows.map(id => '[data-node="' + id + '"]').concat('.practice-track').join(',')
 const phases = {2: [180, 0], 3: [210, 90, 330], 4: [180, 270, 90, 360]}
 const profiles = {
-  default: { '.practice-track': 'cross' },
+  default: { '.practice-track': 'cross', '3253': 'spiral', '2820': 'sides',
+    pair: 'pair', '5676': 'cascade', formats: 'b', voices: 'b' },
   a: { '3253': 'spiral', '2820': 'arc', pair: 'pair', '5676': 'sides' },
   b: { '3253': 'arc', '2820': 'sides', pair: 'spiral', '5676': 'arc' }
 }
@@ -19,13 +20,16 @@ export function cardPreview(root) {
   if (query === 'off') return []
   const preview = ['arc','sides','spiral','orbit','vortex','circle','cross'].includes(query) ? query : null
   const groups = []
-  if (query === 'a' || query === 'b') {
+  const comparison = query === 'a' || query === 'b'
+  const options = comparison ? profiles[query] : profiles.default
+  if (!preview) {
     for (const box of root.querySelectorAll('.format-tabs,.voice-track')) {
+      const effect = comparison ? query : options[box.matches('.format-tabs') ? 'formats' : 'voices']
       groups.push({
         box, anchor: box, items: [box], card: true,
         paint(t) {
           if (t >= .999) return this.clear()
-          box.dataset.sample = query
+          box.dataset.sample = effect
           box.style.setProperty('--travel', t.toFixed(4))
         },
         clear() {
@@ -39,8 +43,7 @@ export function cardPreview(root) {
     const cards = [...row.children].filter(el => el.dataset.node !== '2821')
     if (cards.length < 2) continue
     const key = row.matches('.practice-track') ? '.practice-track' : row.dataset.node
-    const options = query === 'a' || query === 'b' ? profiles[query] : profiles.default
-    const preset = profiles.default[key] || options[key] || (cards.length === 2 ? options.pair : null)
+    const preset = options[key] || profiles.default[key] || (cards.length === 2 ? options.pair : null)
     const profile = preview === 'cross' ? (key === '.practice-track' ? 'cross' : 'circle') : preview || preset
     if (!profile) continue
     const cross = profile === 'cross' && cards.length === 4
@@ -51,7 +54,8 @@ export function cardPreview(root) {
     const circle = mode === 'circle' && !!phases[cards.length]
     cards.forEach((box, i) => {
       const side = (i - (cards.length - 1) / 2) * 2 / (cards.length - 1)
-      const delay = vortex ? .09 * (1 - Math.abs(side)) : Math.abs(side) * (curved ? .065 : .14)
+      const delay = mode === 'cascade' ? i * .15
+        : vortex ? .09 * (1 - Math.abs(side)) : Math.abs(side) * (curved ? .065 : .14)
       box.dataset.assembly = mode
       box.style.setProperty('--side', side)
       box.style.setProperty('--edge', Math.abs(side))
@@ -80,7 +84,8 @@ export function cardPreview(root) {
             box.toggleAttribute('data-arriving', flight > .00001)
             return
           }
-          const x = Math.max(0, Math.min(1, (t - delay) / ((curved ? 1 : .87) - delay)))
+          const duration = mode === 'cascade' ? .64 : (curved ? 1 : .87) - delay
+          const x = Math.max(0, Math.min(1, (t - delay) / duration))
           const rest = (1 - x) ** 2 * (1 + 2 * x)
           if (stack && i === 0) {
             row.style.setProperty('--stack-visibility', Math.min(1, (1 - rest) * 1.6).toFixed(4))

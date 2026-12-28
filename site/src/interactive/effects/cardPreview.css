@@ -35,6 +35,9 @@
     transform-origin: 50% 65%;
     transform: translate3d(var(--offset), calc(38px * var(--rest)), 0);
   }
+  .fx main [data-assembly="cascade"][data-arriving]:not(:focus-within) {
+    transform: translate3d(calc(max(-10vw, -110px) * var(--rest)), 0, 0);
+  }
   .fx main [data-assembly="pair"][data-arriving]:not(:focus-within) {
     --spread: min(10vw, 144px);
     transform: translate3d(var(--offset), calc(26px * var(--rest)), 0)
