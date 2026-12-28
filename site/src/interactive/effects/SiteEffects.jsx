@@ -2,6 +2,7 @@
 // Какие узлы оживают, решает effects.css; здесь — только то, чего CSS не умеет.
 import { useEffect, useRef, useState } from 'react'
 import { useRoute } from '../links.jsx'
+import { useSoftPairs } from './useSoftPairs.js'
 import './effects.css'
 import './scroll-text.css'
 import './converge.css'
@@ -124,6 +125,7 @@ function useLogoTop(root) {
 
 export function SiteEffects({ children }) {
   const root = useRef(null)
+  useSoftPairs(root)
   useHeroLight(root)
   useLinkTouch(root)
   useLogoTop(root)
