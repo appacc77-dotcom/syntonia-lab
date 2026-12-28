@@ -1,5 +1,8 @@
 /* Шапка сайта — единственное место, где задаётся её вид. Разметка: SiteHeader.jsx.
-   «Личная встреча» слева, логотип по центру, кабинет и меню справа. */
+   Логотип | пункты, распределённые по свободной ширине | личная встреча, кабинет, меню.
+   При сжатии плавно уменьшаются поля и промежутки (--k: 0 на 980 px, 1 на 1440 px),
+   затем пункты разом уходят в меню (980 px), затем исчезает кнопка записи (480 px).
+   Логотип, кабинет и меню видны всегда. */
 .site-header-place {
   position: absolute;
   z-index: 50;
@@ -8,12 +11,14 @@
   width: calc(100% - 16px);
 }
 .site-header {
+  --k: clamp(0px, calc((100vw - 980px) / 460), 1px);
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 92px;
-  padding: 16px 32px;
+  min-height: calc(76px + var(--k) * 16);
+  /* на 1440 px логотип стоит на одной линии с заголовком страницы */
+  padding: 8px calc(16px + var(--k) * 40);
   overflow: hidden;
   border-radius: var(--radius-l);
   background: var(--color-bg-header);
@@ -27,25 +32,51 @@
   box-shadow: inset 0 0 0 0.5px #8a8560;
   pointer-events: none;
 }
-/* боковые части равны, поэтому логотип стоит по центру */
-.site-header-side {
-  display: flex;
-  flex: 1 1 0;
-  align-items: center;
-  min-width: 0;
-}
-.site-header-tools {
-  justify-content: flex-end;
-  gap: 16px;
-}
 .site-header :is(.site-header-cta, .site-header-logo, .site-header-person, .site-header-burger) { flex: none; }
 .site-header .site-header-person { width: 45px; min-width: 45px; }
 .site-header-logo,
 .site-header-logo > div {
   display: block;
-  width: 168px;
-  height: 60px;
+  width: calc(144px + var(--k) * 24);
+  aspect-ratio: 168 / 60;
 }
+
+/* --- Пункты --- */
+.site-header-nav {
+  display: flex;
+  flex: 1 1 0;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: calc(12px + var(--k) * 36);
+}
+.site-header-nav a {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  padding-block: 10px;
+  color: var(--color-text-on-image);
+  font: 400 17px/24px 'Golos Text', sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(rgb(216 188 131 / 0.45) 0 0) left center / 1px 22px no-repeat;
+  transition: color 180ms;
+}
+.site-header-nav a:last-child {
+  background:
+    linear-gradient(rgb(216 188 131 / 0.45) 0 0) left center / 1px 22px no-repeat,
+    linear-gradient(rgb(216 188 131 / 0.45) 0 0) right center / 1px 22px no-repeat;
+}
+.site-header-nav span {
+  padding-bottom: 3px;
+  margin-bottom: -3px;
+  background: linear-gradient(#d8bc83 0 0) left bottom / 0 1px no-repeat;
+  transition: background-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header-nav a:is(:hover, [aria-current]) { color: #f2dbab; }
+.site-header-nav a:is(:hover, [aria-current]) span { background-size: 100% 1px; }
+
+/* --- Личная встреча --- */
 .site-header-cta {
   position: relative;
   display: flex;
@@ -69,21 +100,24 @@
   width: 14px;
   height: 14px;
 }
+.site-header-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  margin-left: calc(16px + var(--k) * 8);
+}
 
-@media (max-width: 1439px) {
-  .site-header { padding-inline: 16px; }
+@media (max-width: 979px) {
+  .site-header-nav { display: none; }
+  .site-header-cta { margin-left: auto; }
 }
-@media (max-width: 1024px) {
-  .site-header { min-height: 76px; padding-block: 12px; }
-  .site-header-logo,
-  .site-header-logo > div { width: 144px; height: 51px; }
-}
-@media (max-width: 720px) {
+@media (max-width: 600px) {
+  .site-header { padding-inline: 12px; }
   .site-header-cta { width: auto; padding-inline: 14px; font-size: 14px; }
   .site-header-cta > i { display: none; }
 }
-/* кнопке уже тесно: остаются логотип, кабинет и меню, запись доступна в меню */
-@media (max-width: 559px) {
-  .site-header { padding-inline: 12px; }
-  .site-header-side:has(.site-header-cta) { display: none; }
+@media (max-width: 479px) {
+  .site-header .site-header-cta { display: none; }
+  .site-header-tools { margin-left: auto; }
 }
