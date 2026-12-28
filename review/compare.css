@@ -1,0 +1,19 @@
+#softlab{position:fixed;z-index:39990;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));border:1px solid #ffffff42;border-radius:10px;background:#29281f;color:#fffaef;display:flex;gap:3px;padding:5px;box-shadow:0 3px 14px #21190733}
+#softlab button{font:14px "Golos Text",sans-serif;min-height:42px;padding:0 13px;border:none;background:none;color:inherit;white-space:nowrap;cursor:pointer;border-radius:6px}
+#softlab button[aria-pressed=true]{background:#f8efd9;color:#403522}
+#softlab #repeat{border-left:1px solid #fff3cd60;border-radius:0;color:#efdbab}
+@media(max-width:420px){#softlab button{font-size:13px;padding:0 8px}}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ #softlab{view-transition-name:controls}
+ .site-header{view-transition-name:headbar}
+ html[data-blend=plain]::view-transition-group(*),html[data-blend=plain]::view-transition-old(*),html[data-blend=plain]::view-transition-new(*){animation-duration:0s!important}
+ html[data-blend=still] #root,html[data-blend=still] .fx main :is(h1,h1+p,h1+p+a,h1+p+p,[data-node="957"],[data-node="958"],[data-node="2700"]){animation:none!important}
+ html[data-blend=still]::view-transition-group(*){animation-duration:360ms;animation-timing-function:ease-in-out}
+ html[data-blend=still]::view-transition-old(headbar),html[data-blend=still]::view-transition-old(controls){display:none}
+ html[data-blend=still]::view-transition-new(headbar),html[data-blend=still]::view-transition-new(controls){animation:none}
+ @supports not (view-transition-name:root){
+  html[data-blend=still] main> :not(:has(.site-header)){animation:quiet .32s ease-out}
+  @keyframes quiet{from{opacity:.45}}
+ }
+}
