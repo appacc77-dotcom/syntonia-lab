@@ -1,25 +1,48 @@
 import './cardPreview.css'
 
-// Только для сравнения по ссылке. Не заменяем штатное листание и порядок элементов.
+// Не заменяем штатное листание и порядок элементов.
 const rows = [2820,3253,5178,5239,5300,5427,5488,5549,5676]
 const selectors = rows.map(id => '[data-node="' + id + '"]').concat('.practice-track').join(',')
 const phases = {2: [180, 0], 3: [210, 90, 330], 4: [180, 270, 90, 360]}
-// Отдельные сценарии для лент. Включаются только в превью ?cards=cross.
-const profiles = { '.practice-track': 'cross', '3253': 'circle', '2820': 'circle' }
+const profiles = {
+  default: { '.practice-track': 'cross' },
+  a: { '3253': 'spiral', '2820': 'arc', pair: 'pair', '5676': 'sides' },
+  b: { '3253': 'arc', '2820': 'sides', pair: 'spiral', '5676': 'arc' }
+}
 function ease(t) {
   const x = Math.min(1, Math.max(0, t))
   return x * x * (3 - 2 * x)
 }
 
 export function cardPreview(root) {
-  const preview = new URLSearchParams(location.search).get('cards')
-  if (!['arc','sides','spiral','orbit','vortex','circle','cross'].includes(preview)) return []
+  const query = new URLSearchParams(location.search).get('cards')
+  if (query === 'off') return []
+  const preview = ['arc','sides','spiral','orbit','vortex','circle','cross'].includes(query) ? query : null
   const groups = []
+  if (query === 'a' || query === 'b') {
+    for (const box of root.querySelectorAll('.format-tabs,.voice-track')) {
+      groups.push({
+        box, anchor: box, items: [box], card: true,
+        paint(t) {
+          if (t >= .999) return this.clear()
+          box.dataset.sample = query
+          box.style.setProperty('--travel', t.toFixed(4))
+        },
+        clear() {
+          delete box.dataset.sample
+          box.style.removeProperty('--travel')
+        }
+      })
+    }
+  }
   for (const row of root.querySelectorAll(selectors)) {
     const cards = [...row.children].filter(el => el.dataset.node !== '2821')
     if (cards.length < 2) continue
     const key = row.matches('.practice-track') ? '.practice-track' : row.dataset.node
-    const profile = preview === 'cross' ? profiles[key] || 'circle' : preview
+    const options = query === 'a' || query === 'b' ? profiles[query] : profiles.default
+    const preset = profiles.default[key] || options[key] || (cards.length === 2 ? options.pair : null)
+    const profile = preview === 'cross' ? (key === '.practice-track' ? 'cross' : 'circle') : preview || preset
+    if (!profile) continue
     const cross = profile === 'cross' && cards.length === 4
     const mode = profile === 'cross' ? 'circle' : profile
     const vortex = mode === 'vortex'

@@ -26,7 +26,7 @@ function textGroups(root) {
 // Координата опирается на неподвижный контейнер, а не на смещение карточки.
 function progress(group, h) {
   const {top, height} = group.anchor.getBoundingClientRect()
-  const y = top + (group.card ? group.items[0].offsetTop : 0)
+  const y = top + (group.card && group.box !== group.anchor ? group.items[0].offsetTop : 0)
   if (y + scrollY + Math.min(height / 2, 120) <= h) return 1
   const span = group.circle ? .70 * Math.min(780, h * .76)
     : group.vortex ? Math.min(690, h * .66)
