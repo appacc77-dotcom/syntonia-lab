@@ -1,44 +1,70 @@
 import { useEffect } from 'react'
+import { cardPreview } from './cardPreview.js'
 
-// Секция метода перед подвалом и пять одинаковых вступлений в каталоге.
-// Одна координата для пары. Сглаживаем только текст, не прокрутку документа.
-const PAIRS = [9048, 5044, 5175, 5424, 5673, 5791].map(id => '[data-node="' + id + '"]').join(',')
+const selector = ids => ids.map(id => '[data-node="' + id + '"]').join(',')
+const PAIRS = selector([9048, 5044, 5175, 5424, 5673, 5791])
+const LEFT = selector([969,974,975,1025,1064,1078,1090,1091,1187,1188,1277,9034,9039,9044,2821,3228,3229,3230,5157])
+const RIGHT = selector([1044,1052,1072,1263,9035,9040,9045,3214,3215,3218])
 const clamp = x => Math.max(0, Math.min(1, x))
 const smooth = x => x * x * (3 - 2 * x)
 
+function textGroups(root) {
+  const groups = []
+  for (const box of root.querySelectorAll(PAIRS)) {
+    const title = box.querySelector(':scope > h2')
+    const copy = box.querySelector(':scope > p')
+    if (title && copy) groups.push({box, anchor: title, items: [title, copy]})
+  }
+  for (const [direction, query] of [['left', LEFT], ['right', RIGHT]]) {
+    for (const box of root.querySelectorAll(query)) {
+      groups.push({box, anchor: box, direction, items: [box]})
+    }
+  }
+  return groups
+}
+
+// Координата опирается на неподвижный контейнер, а не на смещение карточки.
+function progress(group, h) {
+  const {top, height} = group.anchor.getBoundingClientRect()
+  const y = top + (group.card ? group.items[0].offsetTop : 0)
+  if (y + scrollY + Math.min(height / 2, 120) <= h) return 1
+  return clamp((h - y) / Math.min(520, h * .46))
+}
+
+function draw(group, value) {
+  if (group.value === value) return
+  group.value = value
+  if (group.card) {
+    group.paint(value)
+    return
+  }
+  const [title, copy] = group.items
+  title.style.setProperty('--reveal', smooth(clamp(value / (copy ? .9 : 1))).toFixed(4))
+  copy?.style.setProperty('--reveal', smooth(clamp((value - .12) / .88)).toFixed(4))
+}
+
 export function useSoftPairs(root) {
   useEffect(() => {
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
     if (!('IntersectionObserver' in window)) return
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
     const visible = new Set()
+    const groups = new Map()
     let frame = 0
     let previous = 0
-    let pairs = []
 
     function render(now) {
       const dt = previous ? Math.min(48, now - previous) : 16
       previous = now
       frame = 0
-      const h = window.innerHeight
-      const travel = Math.min(520, h * .46)
-      // Сначала читаем координаты, потом меняем только отрисовку.
-      const samples = [...visible].map(pair => {
-        const {top, height} = pair.title.getBoundingClientRect()
-        // На высоком телефоне заголовок уже попадает в первый экран.
-        // Пока его нельзя прокрутить ниже, не оставляем его в расфокусе.
-        const firstScreen = top + window.scrollY + height / 2 <= h
-        return [pair, firstScreen ? 1 : clamp((h - top) / travel)]
-      })
-      for (const [pair, target] of samples) {
-        const delta = target - pair.value
-        if (Math.abs(delta) < .001) pair.value = target
+      const h = innerHeight
+      const samples = [...visible].map(group => [group, progress(group, h)])
+      for (const [group, target] of samples) {
+        const delta = target - group.value
+        if (Math.abs(delta) < .001) draw(group, target)
         else {
-          pair.value += delta * (1 - Math.exp(-dt / 105))
+          draw(group, group.value + delta * (1 - Math.exp(-dt / 105)))
           frame ||= requestAnimationFrame(render)
         }
-        const t = pair.value
-        pair.title.style.setProperty('--reveal', smooth(clamp(t / .9)).toFixed(4))
-        pair.copy.style.setProperty('--reveal', smooth(clamp((t - .12) / .88)).toFixed(4))
       }
       if (!frame) previous = 0
     }
@@ -47,18 +73,17 @@ export function useSoftPairs(root) {
     }
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        const pair = pairs.find(item => item.box === entry.target)
-        if (!pair) continue
-        if (entry.isIntersecting) visible.add(pair)
+        const group = groups.get(entry.target)
+        if (!group) continue
+        if (entry.isIntersecting) visible.add(group)
         else {
-          visible.delete(pair)
-          pair.value = entry.boundingClientRect.bottom < 0 ? 1 : 0
-          pair.title.style.setProperty('--reveal', pair.value)
-          pair.copy.style.setProperty('--reveal', pair.value)
+          visible.delete(group)
+          draw(group, entry.boundingClientRect.bottom < 0 ? 1 : 0)
         }
       }
       update()
-    }, { rootMargin: '180px 0px' })
+    }, { rootMargin: '220px 0px' })
+
     function stop() {
       observer.disconnect()
       window.removeEventListener('scroll', update)
@@ -66,30 +91,31 @@ export function useSoftPairs(root) {
       cancelAnimationFrame(frame)
       frame = previous = 0
       visible.clear()
-      for (const {box, title, copy} of pairs) {
-        delete box.dataset.softPair
-        title.style.removeProperty('--reveal')
-        copy.style.removeProperty('--reveal')
+      for (const group of groups.values()) {
+        if (group.card) group.clear()
+        else {
+          delete group.box.dataset.softPair
+          delete group.box.dataset.softText
+          for (const item of group.items) item.style.removeProperty('--reveal')
+        }
       }
-      pairs = []
+      groups.clear()
     }
     function start() {
       stop()
       if (!motion.matches) return
-      for (const box of root.current.querySelectorAll(PAIRS)) {
-        const title = box.querySelector(':scope > h2')
-        const copy = box.querySelector(':scope > p')
-        if (!title || !copy) continue
-        const {top, height} = title.getBoundingClientRect()
-        const value = top + height / 2 <= innerHeight ? 1 : clamp((innerHeight - top) / Math.min(520, innerHeight * .46))
-        const pair = {box, title, copy, value}
-        box.dataset.softPair = ''
-        pairs.push(pair)
-        visible.add(pair)
-        observer.observe(box)
-      }
-      if (!pairs.length) return
-      render(performance.now())
+      const all = [...textGroups(root.current), ...cardPreview(root.current)]
+      if (!all.length) return
+      const values = all.map(group => progress(group, innerHeight))
+      all.forEach((group, i) => {
+        if (!group.card) {
+          if (group.direction) group.box.dataset.softText = group.direction
+          else group.box.dataset.softPair = ''
+        }
+        groups.set(group.box, group)
+        draw(group, values[i])
+        observer.observe(group.box)
+      })
       window.addEventListener('scroll', update, {passive: true})
       window.addEventListener('resize', update)
     }

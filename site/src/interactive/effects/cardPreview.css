@@ -1,0 +1,38 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  @media (width > 860px) {
+    .fx main :is([data-node="5043"], [data-node="5048"], [data-node="3253"]):has([data-assembly]) {
+      overflow: visible !important;
+    }
+    .fx main [data-node="2820"] [data-assembly][data-arriving]:not(:focus-within) {
+      --spread: 66px;
+    }
+  }
+  /* Содержимое проявляется вместе с карточкой. Фотографии сохраняют свою глубину. */
+  .fx main [data-assembly] :is(p,h2,h3,[data-node="2825"],[data-node="2836"],[data-node="2847"]) {
+    animation: none !important;
+  }
+  .fx main [data-assembly][data-arriving]:not(:focus-within) {
+    --spread: min(15vw, 215px);
+    --offset: calc(var(--side) * var(--spread) * var(--rest));
+    opacity: calc(1 - var(--rest));
+    transform-origin: 50% 65%;
+    transform: translate3d(var(--offset), calc(38px * var(--rest)), 0);
+  }
+  .fx main [data-assembly="arc"][data-arriving]:not(:focus-within) {
+    transform: perspective(1150px)
+      translate3d(var(--offset), calc((25px + 70px * var(--edge)) * var(--rest)), calc(-155px * var(--rest)))
+      rotateY(calc(-35deg * var(--side) * var(--rest)))
+      rotateZ(calc(9deg * var(--side) * var(--rest)));
+  }
+  @media (width <= 860px) {
+    .fx main [data-assembly][data-arriving]:not(:focus-within) {
+      --offset: calc(var(--alternate) * 14vw * var(--rest));
+      --side: calc(.48 * var(--alternate)) !important;
+      --edge: .35 !important;
+    }
+    .fx main .practice-track [data-assembly][data-arriving]:not(:focus-within) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
