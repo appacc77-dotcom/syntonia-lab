@@ -13,27 +13,12 @@
     ) { overflow: clip !important; min-width: 0; }
 
     .fx main :is(
-    /* Главная */
-    [data-node="969"], [data-node="974"], [data-node="975"], [data-node="1008"], [data-node="1025"],
-    [data-node="1045"], [data-node="1047"], [data-node="1049"], [data-node="1051"], [data-node="1052"],
-    [data-node="1061"], [data-node="1065"], [data-node="1068"], [data-node="1073"], [data-node="1076"],
-    [data-node="1079"], [data-node="1082"], [data-node="1086"], [data-node="1087"], [data-node="1090"],
-    [data-node="1091"], [data-node="1109"], [data-node="1110"], [data-node="1187"], [data-node="1188"],
-    [data-node="1264"], [data-node="1265"], [data-node="1278"], [data-node="1280"], [data-node="1281"],
-    /* Метод */
-    [data-node="9034"], [data-node="9039"], [data-node="9044"], [data-node="9049"], [data-node="9050"],
-    /* Мастера */
-    [data-node="2767"], [data-node="2768"], [data-node="2775"], [data-node="2822"], [data-node="2823"],
-    [data-node="2827"], [data-node="2828"], [data-node="2838"], [data-node="2839"], [data-node="2849"],
-    [data-node="2850"],
-    /* Библиотека */
-    [data-node="3214"], [data-node="3216"], [data-node="3217"], [data-node="3218"], [data-node="3228"],
-    [data-node="3229"], [data-node="3230"], [data-node="3246"], [data-node="3258"], [data-node="3260"],
-    [data-node="3271"], [data-node="3273"], [data-node="3284"], [data-node="3286"], [data-node="3299"],
-    /* Практика: вступления */
-    [data-node="5045"], [data-node="5046"], [data-node="5158"], [data-node="5159"], [data-node="5176"],
-    [data-node="5177"], [data-node="5425"], [data-node="5426"], [data-node="5674"], [data-node="5675"],
-    [data-node="5792"], [data-node="5793"],
+    /* Одиночные подписи и описания. Встречные пары находятся в converge.css. */
+    [data-node="1061"], [data-node="1086"], [data-node="1087"], [data-node="1109"], [data-node="1110"],
+      [data-node="1281"], [data-node="2767"], [data-node="2768"], [data-node="2775"], [data-node="2827"],
+      [data-node="2828"], [data-node="2838"], [data-node="2839"], [data-node="2849"], [data-node="2850"],
+      [data-node="3246"], [data-node="3258"], [data-node="3260"], [data-node="3271"], [data-node="3273"],
+      [data-node="3284"], [data-node="3286"], [data-node="3299"],
     /* Практика: названия и описания */
     [data-node="5053"], [data-node="5054"], [data-node="5073"], [data-node="5074"], [data-node="5093"],
     [data-node="5094"], [data-node="5113"], [data-node="5114"], [data-node="5184"], [data-node="5185"],

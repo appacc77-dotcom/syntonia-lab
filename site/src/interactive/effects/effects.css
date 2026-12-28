@@ -87,7 +87,7 @@ html[data-pointer-scroll] .fx-header-hidden main > div:has(> .site-header):not(.
     @keyframes fx-ink { from { clip-path: inset(-20% 104% -20% -6%); } to { clip-path: inset(-20% -12%); } }
 
     /* ===== Строки загораются: от приглушённых к обычному цвету ===== */
-    .fx :is([data-node="988"], [data-node="993"], [data-node="998"], [data-node="1003"], [data-node="1009"], [data-node="1011"], [data-node="1014"], [data-node="9035"], [data-node="9040"], [data-node="9045"]) { animation: fx-read linear both; animation-timeline: view(); animation-range: entry 100% cover 48%; }
+    .fx :is([data-node="988"], [data-node="993"], [data-node="998"], [data-node="1003"]) { animation: fx-read linear both; animation-timeline: view(); animation-range: entry 100% cover 48%; }
     @keyframes fx-read { from { opacity: 0.22; } to { opacity: 1; } }
     .fx :is([data-node="989"], [data-node="994"], [data-node="999"], [data-node="1004"]) { transform-origin: 0 50%; animation: fx-rule linear both; animation-timeline: view(); animation-range: entry 100% cover 46%; }
     @keyframes fx-rule { from { transform: scaleX(0); } }

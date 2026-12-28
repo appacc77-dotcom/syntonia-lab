@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRoute } from '../links.jsx'
 import './effects.css'
 import './scroll-text.css'
+import './converge.css'
 
 const HEROES = [953, 2694, 3200, 5009, 5951, 8231, 9024].map((id) => `[data-node="${id}"]`).join(',')
 

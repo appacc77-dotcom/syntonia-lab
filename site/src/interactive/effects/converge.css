@@ -1,0 +1,84 @@
+/* Направления задаём для смысловых групп, не для всех элементов страницы.
+   fx-read остаётся только на тех текстах, которые не участвуют в этих парах. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (mask-image: linear-gradient(black,transparent)) {
+    .fx main {
+      --travel: min(4vw, 48px);
+      --fx-motion: fx-converge cubic-bezier(.22,.55,.28,1) backwards;
+    }
+    @keyframes fx-converge {
+      from, to {
+        mask-image: linear-gradient(var(--dir), #000 0%, #000 35%, transparent 67%);
+        mask-size: 300% 100%;
+        mask-repeat: no-repeat;
+      }
+      from { opacity: 0; translate: var(--dx) var(--dy, 0px); filter: blur(var(--soft, 5px)); mask-position: var(--start) 0; }
+      52% { opacity: .93; filter: blur(min(.65px, var(--soft, 5px))); }
+      82% { opacity: 1; filter: blur(0); }
+      to { opacity: 1; translate: 0 0; filter: blur(0); mask-position: var(--end) 0; }
+    }
+    @keyframes fx-clarity {
+      from { opacity: 0; filter: blur(5px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+
+    /* Слева */
+    .fx main :is(
+      [data-node="969"], [data-node="974"], [data-node="975"], [data-node="1007"], [data-node="1025"],
+      [data-node="1041"], [data-node="1064"], [data-node="1078"], [data-node="1090"], [data-node="1091"],
+      [data-node="1187"], [data-node="1188"], [data-node="1277"], [data-node="9034"], [data-node="9039"],
+      [data-node="9044"], [data-node="9049"], [data-node="2821"], [data-node="3212"], [data-node="3228"],
+      [data-node="3229"], [data-node="3230"], [data-node="5045"], [data-node="5157"], [data-node="5176"],
+      [data-node="5425"], [data-node="5674"], [data-node="5792"]
+    ) {
+      --dx: calc(-1 * var(--travel)); --dir: 90deg; --start: 100%; --end: 0%;
+      animation: var(--fx-motion);
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    /* Справа */
+    .fx main :is(
+      [data-node="1013"], [data-node="1044"], [data-node="1052"], [data-node="1072"], [data-node="1263"],
+      [data-node="9035"], [data-node="9040"], [data-node="9045"], [data-node="9050"], [data-node="2825"],
+      [data-node="2836"], [data-node="2847"], [data-node="3214"], [data-node="3215"], [data-node="3218"],
+      [data-node="3231"], [data-node="5046"], [data-node="5177"], [data-node="5426"], [data-node="5675"],
+      [data-node="5793"]
+    ) {
+      --dx: var(--travel); --dir: 270deg; --start: 0%; --end: 100%;
+      animation: var(--fx-motion);
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    /* У фотографии уже есть глубина. Не перемещаем её рамку, не размываем большой слой. */
+    .fx main :is([data-node="1041"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"],
+      [data-node="3231"]) {
+      --travel: 0px; --soft: 0px; animation-range: entry 0% cover 29%;
+    }
+    /* Диагональ на главной: общая шкала вместо двух независимых. */
+    .fx main [data-node="1005"] { view-timeline: --story block; }
+    .fx main [data-node="1006"] { overflow: visible !important; }
+    .fx main :is([data-node="1007"], [data-node="1013"]) {
+      --travel: min(6vw, 68px); --soft: 7px;
+      animation-timeline: --story;
+      animation-range: cover 18% cover 47%;
+    }
+    .fx main [data-node="1007"] { --dy: 24px; }
+    .fx main [data-node="1013"] { --dy: -45px; }
+    .fx main :is([data-node="1010"], [data-node="1015"]) {
+      animation: fx-clarity ease-out backwards;
+      animation-timeline: --story;
+      animation-range: cover 30% cover 45%;
+    }
+    .fx main [data-node="1015"] { animation-range: cover 37% cover 47%; }
+
+    /* Не задерживать чтение на низком экране и не скрывать ссылку с фокусом. */
+    @media (height < 610px) {
+      .fx main [data-node="1005"] :is([data-node="1007"],[data-node="1010"],[data-node="1013"],[data-node="1015"]) {
+        animation-timeline: view(); animation-range: entry 0% cover 30%; --dy: 0px;
+      }
+    }
+    .fx main :is([data-node="1013"],[data-node="1015"],[data-node="3231"]):focus-within {
+      animation: none; mask-image: none;
+    }
+  }
+}
