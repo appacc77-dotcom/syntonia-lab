@@ -28,7 +28,8 @@ function progress(group, h) {
   const {top, height} = group.anchor.getBoundingClientRect()
   const y = top + (group.card ? group.items[0].offsetTop : 0)
   if (y + scrollY + Math.min(height / 2, 120) <= h) return 1
-  return clamp((h - y) / Math.min(520, h * .46))
+  const span = group.curved ? Math.min(620, h * .58) : Math.min(520, h * .46)
+  return clamp((h - y) / span)
 }
 
 function draw(group, value) {

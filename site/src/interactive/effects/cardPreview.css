@@ -24,6 +24,46 @@
       rotateY(calc(-35deg * var(--side) * var(--rest)))
       rotateZ(calc(9deg * var(--side) * var(--rest)));
   }
+  @supports (width: calc(1px * cos(0deg))) {
+    @media (width > 860px) {
+      /* Прозрачность всей стопки: не просвечивают соседние обложки. */
+      .fx main :is(.practice-track,[data-node="3253"]):has(> [data-assembly="spiral"]):not(:focus-within) {
+        opacity: var(--stack-visibility, 1);
+      }
+      .fx main :is(.practice-track,[data-node="3253"]) > [data-assembly="spiral"][data-arriving]:not(:focus-within) {
+        opacity: 1;
+      }
+    }
+    /* Раскрутка из центра: радиус растёт, угол уменьшается до нуля.
+       Шаг сетки равен ширине карточки плюс промежуток между соседями. */
+    .fx main [data-assembly="spiral"][data-arriving]:not(:focus-within) {
+      --angle: calc(109deg * var(--rest));
+      --radius: calc(1 - .69 * var(--rest));
+      --sx: calc((100% + 32px) * var(--slot) * (var(--radius) * cos(var(--angle)) - 1));
+      --sy: calc(-148px * var(--side) * var(--radius) * sin(var(--angle)));
+      transform-origin: 50% 50%;
+      transform: perspective(1200px) translate3d(var(--sx), var(--sy), 0)
+        rotateY(calc(24deg * var(--side) * var(--rest)))
+        rotateZ(calc(-21deg * var(--rest))) scale(calc(1 - .45 * var(--rest)));
+    }
+    /* Две спирали вокруг собственных мест. Сходятся по мере прокрутки. */
+    .fx main [data-assembly="orbit"][data-arriving]:not(:focus-within) {
+      --angle: calc(260deg * (var(--rest) - .65));
+      --sx: calc(var(--offset) * (.62 + .82 * cos(var(--angle))));
+      --sy: calc(140px * var(--rest) * sin(var(--angle)));
+      transform-origin: 50% 50%;
+      transform: perspective(1200px) translate3d(var(--sx), var(--sy), 0)
+        rotateY(calc(-32deg * var(--side) * var(--rest)))
+        rotateZ(calc(15deg * var(--side) * var(--rest) * sin(var(--angle))))
+        scale(calc(1 - .24 * var(--rest)));
+    }
+    @media (width <= 860px) {
+      .fx main [data-assembly="spiral"][data-arriving]:not(:focus-within) {
+        --sx: calc(19vw * var(--alternate) * var(--rest) * cos(var(--angle)));
+        --sy: calc(55px * var(--rest) * sin(var(--angle)));
+      }
+    }
+  }
   @media (width <= 860px) {
     .fx main [data-assembly][data-arriving]:not(:focus-within) {
       --offset: calc(var(--alternate) * 14vw * var(--rest));
