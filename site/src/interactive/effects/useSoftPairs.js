@@ -28,7 +28,8 @@ function progress(group, h) {
   const {top, height} = group.anchor.getBoundingClientRect()
   const y = top + (group.card ? group.items[0].offsetTop : 0)
   if (y + scrollY + Math.min(height / 2, 120) <= h) return 1
-  const span = group.vortex ? Math.min(690, h * .66)
+  const span = group.circle ? Math.min(780, h * .76)
+    : group.vortex ? Math.min(690, h * .66)
     : group.curved ? Math.min(620, h * .58) : Math.min(520, h * .46)
   return clamp((h - y) / span)
 }
@@ -75,12 +76,12 @@ export function useSoftPairs(root) {
     }
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        const group = groups.get(entry.target)
-        if (!group) continue
-        if (entry.isIntersecting) visible.add(group)
-        else {
-          visible.delete(group)
-          draw(group, entry.boundingClientRect.bottom < 0 ? 1 : 0)
+        for (const group of groups.get(entry.target) || []) {
+          if (entry.isIntersecting) visible.add(group)
+          else {
+            visible.delete(group)
+            draw(group, entry.boundingClientRect.bottom < 0 ? 1 : 0)
+          }
         }
       }
       update()
@@ -93,7 +94,7 @@ export function useSoftPairs(root) {
       cancelAnimationFrame(frame)
       frame = previous = 0
       visible.clear()
-      for (const group of groups.values()) {
+      for (const group of [...groups.values()].flat()) {
         if (group.card) group.clear()
         else {
           delete group.box.dataset.softPair
@@ -114,9 +115,12 @@ export function useSoftPairs(root) {
           if (group.direction) group.box.dataset.softText = group.direction
           else group.box.dataset.softPair = ''
         }
-        groups.set(group.box, group)
+        // Карточки на орбите могут целиком уйти за экран. Наблюдаем за неподвижным рядом.
+        const target = group.circle ? group.anchor : group.box
+        if (!groups.has(target)) groups.set(target, [])
+        groups.get(target).push(group)
         draw(group, values[i])
-        observer.observe(group.box)
+        observer.observe(target)
       })
       window.addEventListener('scroll', update, {passive: true})
       window.addEventListener('resize', update)

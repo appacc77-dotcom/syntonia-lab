@@ -24,6 +24,22 @@
       rotateY(calc(-35deg * var(--side) * var(--rest)))
       rotateZ(calc(9deg * var(--side) * var(--rest)));
   }
+  .fx main [data-assembly="circle"][data-arriving]:not(:focus-within) {
+    --dx: calc((100% + 32px) * (var(--cx) - var(--slot)) * var(--drift));
+    --dy: calc(min(16vh, 142px) * (var(--cy) + .34) * var(--rest));
+    opacity: min(1, (1 - var(--entry)) * 1.35);
+    transform-origin: 50% 50%;
+    transform: perspective(1300px) translate3d(var(--dx), var(--dy), 0)
+      rotateY(calc(-9deg * var(--cx) * var(--rest)))
+      rotateZ(calc((9deg * var(--cy) - 5deg) * var(--rest)))
+      scale(calc(1 - (.27 + .14 * var(--entry) - .055 * var(--cy)) * var(--rest)));
+  }
+  @media (width <= 860px) {
+    .fx main [data-assembly="circle"][data-arriving]:not(:focus-within) {
+      --dx: calc(12vw * var(--cx) * var(--rest));
+      --dy: calc(46px * var(--cy) * var(--rest));
+    }
+  }
   @supports (width: calc(1px * cos(0deg))) {
     @media (width > 860px) {
       /* Прозрачность всей стопки: не просвечивают соседние обложки. */
