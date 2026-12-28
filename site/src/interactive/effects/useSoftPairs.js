@@ -28,7 +28,7 @@ function progress(group, h) {
   const {top, height} = group.anchor.getBoundingClientRect()
   const y = top + (group.card ? group.items[0].offsetTop : 0)
   if (y + scrollY + Math.min(height / 2, 120) <= h) return 1
-  const span = group.circle ? Math.min(780, h * .76)
+  const span = group.circle ? .70 * Math.min(780, h * .76)
     : group.vortex ? Math.min(690, h * .66)
     : group.curved ? Math.min(620, h * .58) : Math.min(520, h * .46)
   return clamp((h - y) / span)
