@@ -1,0 +1,24 @@
+/* Создан командой npm run header:fit — руками не править. Как менять шапку: docs/HEADER.md
+   отпечаток 99197b9f691a */
+/* от 1340px помещается всё: Главная, Метод, Мастера, Понять себя, Практика, Библиотека */
+@media (width >= 1340px) {
+  .site-header .site-header-burger { display: none; }
+}
+/* в бургер уходит: Библиотека */
+@media (width < 1340px) {
+  .site-header .site-header-nav a:nth-child(n + 6) { display: none; }
+}
+/* в бургер уходит: Практика */
+@media (width < 1260px) {
+  .site-header .site-header-nav a:nth-child(n + 5) { display: none; }
+}
+/* в бургер уходят все пункты */
+@media (width < 1140px) {
+  .site-header .site-header-nav { display: none; }
+  .site-header .site-header-cta { margin-left: auto; }
+}
+/* в бургер уходит: Личная встреча */
+@media (width < 660px) {
+  .site-header .site-header-cta { display: none; }
+  .site-header .site-header-tools { margin-left: auto; }
+}

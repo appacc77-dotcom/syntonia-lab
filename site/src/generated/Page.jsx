@@ -14,7 +14,7 @@ import { Section10 } from './sections/Section10.jsx'
 import { Section11 } from './sections/Section11.jsx'
 import { Section12 } from './sections/Section12.jsx'
 import { Section13 } from './sections/Section13.jsx'
-import { Section14 } from './sections/Section14.jsx'
+import { SiteFooter } from '../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../interactive/components/SiteHeader.jsx'
 
 export function Page() {
@@ -34,7 +34,7 @@ export function Page() {
       <Section11 />
       <Section12 />
       <Section13 />
-      <Section14 />
+      <SiteFooter />
     </main>
   )
 }

@@ -2,7 +2,7 @@
 import { Section01 } from './masters/Section01.jsx'
 import { Section02 } from './masters/Section02.jsx'
 import { Section03 } from './masters/Section03.jsx'
-import { Section04 } from './masters/Section04.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 
 export function MastersPage() {
@@ -14,7 +14,7 @@ export function MastersPage() {
       <Section01 />
       <Section02 />
       <Section03 />
-      <Section04 />
+      <SiteFooter />
     </main>
   )
 }

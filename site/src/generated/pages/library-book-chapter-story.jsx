@@ -3,7 +3,7 @@ import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 import { Section02 } from './library-book-chapter-story/Section02.jsx'
 import { Section03 } from './library-book-chapter-story/Section03.jsx'
 import { Section04 } from './library-book-chapter-story/Section04.jsx'
-import { Section05 } from './library-book-chapter-story/Section05.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 
 export function LibraryBookChapterStoryPage() {
   return (
@@ -12,7 +12,7 @@ export function LibraryBookChapterStoryPage() {
       <Section02 />
       <Section03 />
       <Section04 />
-      <Section05 />
+      <SiteFooter />
     </main>
   )
 }

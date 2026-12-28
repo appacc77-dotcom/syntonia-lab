@@ -7,7 +7,7 @@ import { Section04 } from './practice/Section04.jsx'
 import { Section05 } from './practice/Section05.jsx'
 import { Section06 } from './practice/Section06.jsx'
 import { Section07 } from './practice/Section07.jsx'
-import { Section08 } from './practice/Section08.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 
 export function PracticePage() {
   return (
@@ -22,7 +22,7 @@ export function PracticePage() {
       <Section05 />
       <Section06 />
       <Section07 />
-      <Section08 />
+      <SiteFooter />
     </main>
   )
 }

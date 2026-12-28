@@ -1,6 +1,6 @@
 // [object Object] (Technical/login): разделы — FigCraft inspect.code; ассеты — слепок.
 import { Section01 } from './login/Section01.jsx'
-import { Section02 } from './login/Section02.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 
 export function LoginPage() {
@@ -9,7 +9,7 @@ export function LoginPage() {
       <h1 className="sr-only" data-m3-hidden-h1>Вход</h1>
       <SiteHeader />
       <Section01 />
-      <Section02 />
+      <SiteFooter />
     </main>
   )
 }

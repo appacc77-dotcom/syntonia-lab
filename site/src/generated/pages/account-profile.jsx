@@ -1,6 +1,6 @@
 // [object Object] (Technical/account-profile): разделы — FigCraft inspect.code; ассеты — слепок.
 import { Section01 } from './account-profile/Section01.jsx'
-import { Section02 } from './account-profile/Section02.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 
 export function AccountProfilePage() {
@@ -9,7 +9,7 @@ export function AccountProfilePage() {
       <h1 className="sr-only" data-m3-hidden-h1>Профиль</h1>
       <SiteHeader />
       <Section01 />
-      <Section02 />
+      <SiteFooter />
     </main>
   )
 }

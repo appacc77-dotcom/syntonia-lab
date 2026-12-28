@@ -29,7 +29,3 @@ a[data-m3-link] { transition: none; }
   .voice-card { box-shadow: 0 12px 30px rgba(58, 51, 35, 0.10); }
 }
 
-[data-node="1325"] p,
-[data-node="1325"] a,
-[data-node="1325"] a:visited { color: var(--color-text-on-dark); }
-[data-node="1325"] a[data-m3-link]:hover { color: #FFFFFF; opacity: 1; }

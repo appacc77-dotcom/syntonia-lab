@@ -10,8 +10,8 @@ import './generated/quiz-overrides.css'
 import './base.css'
 import './mobile.css'
 import './interactive/styles/motion.css'
-import './interactive/navigation/hybrid.css'
-import './interactive/navigation/hybrid.js'
+import './interactive/navigation/site-links.css'
+import './interactive/navigation/site-links.js'
 
 const container = document.getElementById('root')
 // data-route ставит SSG: маршрут страницы известен из сборки, pathname нужен

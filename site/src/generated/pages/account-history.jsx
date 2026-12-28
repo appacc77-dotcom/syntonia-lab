@@ -1,6 +1,6 @@
 // [object Object] (Technical/account-history): разделы — FigCraft inspect.code; ассеты — слепок.
 import { Section01 } from './account-history/Section01.jsx'
-import { Section02 } from './account-history/Section02.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 
 export function AccountHistoryPage() {
@@ -9,7 +9,7 @@ export function AccountHistoryPage() {
       <h1 className="sr-only" data-m3-hidden-h1>История</h1>
       <SiteHeader />
       <Section01 />
-      <Section02 />
+      <SiteFooter />
     </main>
   )
 }

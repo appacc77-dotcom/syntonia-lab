@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { SiteHeader } from '../components/SiteHeader.jsx'
-import { Section05 as Footer } from '../../generated/pages/library-book-chapter/Section05.jsx'
+import { SiteFooter } from '../components/SiteFooter.jsx'
 import { useHref } from '../links.jsx'
 import { parseBook, parseInline } from './markdown.js'
 import './reader.css'
@@ -358,7 +358,7 @@ export function BookReaderPage() {
           <Step chapter={chapters[index + 1]} next />
         </nav>
       )}
-      <Footer />
+      <SiteFooter />
     </main>
   )
 }
@@ -383,7 +383,7 @@ function redirectPage(route) {
           <h1>Коды построения реальности</h1>
           <p><a href={to}>Открыть эту главу в читалке</a></p>
         </article>
-        <Footer />
+        <SiteFooter />
       </main>
     )
   }

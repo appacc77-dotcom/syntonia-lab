@@ -1,50 +1,57 @@
+import { useCallback, useState } from 'react'
 import { isCurrent, useHref, useRoute } from '../links.jsx'
-import { HeaderBurgerMenu } from './HeaderBurgerMenu.jsx'
-import { HeaderLoginMenu } from './HeaderLoginMenu.jsx'
+import { MenuPanel } from '../navigation/MenuPanel.jsx'
+import { CTA, HEADER_ITEMS } from '../navigation/menu.js'
 import './SiteHeader.css'
-
-// Порядок важен: при сжатии первыми в бургер уходят последние два пункта, затем все сразу.
-// При добавлении пункта проверьте, что ряд помещается на 1340, 1260 и 1140 px (границы в SiteHeader.css).
-// Полный состав бургера — в navigation/hybrid.js.
-const NAV = [
-  ['Главная', '/'],
-  ['Метод', '/method.html'],
-  ['Мастера', '/masters.html'],
-  ['Понять себя', '/quiz.html'],
-  ['Практика', '/practice.html'],
-  ['Библиотека', '/library.html'],
-]
+import './SiteHeader.fit.css'
 
 /**
  * Единственная шапка сайта: её используют все страницы, включая читалку.
- * Состав меняется здесь, вид и поведение на разных ширинах — в SiteHeader.css.
- * data-node нужны только для значков: их рисует generated/vector-*.css.
+ *   пункты и их порядок        navigation/menu.js
+ *   вид                        SiteHeader.css
+ *   что видно на какой ширине  SiteHeader.fit.css (создаёт npm run header:fit)
+ *   панель бургера и кабинета  navigation/MenuPanel.jsx
+ * Как менять: docs/HEADER.md
  */
 export function SiteHeader({ className = 'site-header-place' }) {
   const href = useHref()
   const route = useRoute()
+  const [open, setOpen] = useState(null) // { kind, trigger }
+  const close = useCallback(() => setOpen(null), [])
+
+  const button = (kind, name, label) => (
+    <button
+      type="button"
+      className={name}
+      aria-label={label}
+      aria-haspopup="dialog"
+      aria-expanded={open?.kind === kind}
+      aria-controls={open?.kind === kind ? 'site-menu-panel' : undefined}
+      onClick={(event) => setOpen({ kind, trigger: event.currentTarget })}
+    />
+  )
+
   return (
     <div className={className}>
       <header className="site-header">
-        <a className="site-header-logo" data-node="1368" href={href('/')} aria-label="Syntonia — на главную">
-          <div data-node="1369" />
-        </a>
+        <a className="site-header-logo" href={href('/')} aria-label="Syntonia — на главную" />
         <nav className="site-header-nav" aria-label="Разделы">
-          {NAV.map(([label, to]) => (
-            <a key={to} href={href(to)} aria-current={isCurrent(route, to) ? 'page' : undefined}>
-              <span>{label}</span>
+          {HEADER_ITEMS.map(({ id, href: to, label, short }) => (
+            <a key={id} data-item={id} href={href(to)} aria-current={isCurrent(route, to) ? 'page' : undefined}>
+              <span>{short ?? label}</span>
             </a>
           ))}
         </nav>
-        <a className="site-header-cta" href={href('/booking.html')}>
-          <span data-m3-link>Личная встреча</span>
-          <i data-node="1374" aria-hidden="true" />
+        <a className="site-header-cta" data-item="cta" href={href(CTA.href)}>
+          <span data-m3-link>{CTA.label}</span>
+          <i aria-hidden="true" />
         </a>
         <div className="site-header-tools">
-          <HeaderLoginMenu nodes={['1378', '1379', '1380', '1381']} />
-          <HeaderBurgerMenu nodes={['1382', '1383', '1384', '1385']} />
+          {button('account', 'site-header-person', 'Личный кабинет')}
+          {button('all', 'site-header-burger', 'Меню сайта')}
         </div>
       </header>
+      {open && <MenuPanel {...open} onClose={close} />}
     </div>
   )
 }

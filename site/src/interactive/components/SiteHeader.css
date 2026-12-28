@@ -1,8 +1,6 @@
-/* Шапка сайта — единственное место, где задаётся её вид. Разметка: SiteHeader.jsx.
-   Высота, размер и место логотипа не зависят от ширины окна: при сжатии меняется только ширина шапки.
-   От 1340 px помещаются все пункты и бургера нет. Уже 1340 в бургер уходит «Библиотека», уже 1260 — «Практика»,
-   уже 1140 не помещается «Понять себя», и уходят все пункты сразу.
-   Уже 660 px туда же уходит «Личная встреча». Уже 480 px (телефон) — только меньше поля. */
+/* Вид шапки. Высота, размер и место логотипа не зависят от ширины окна.
+   Что видно на какой ширине — в SiteHeader.fit.css: он создаётся командой npm run header:fit
+   и зависит от отступов и размеров, заданных здесь. Как менять: docs/HEADER.md */
 .site-header-place {
   position: absolute;
   z-index: 50;
@@ -32,22 +30,38 @@
   pointer-events: none;
 }
 .site-header :is(.site-header-cta, .site-header-logo, .site-header-person, .site-header-burger) { flex: none; }
-.site-header .site-header-person { width: 45px; min-width: 45px; }
-.site-header .site-header-burger { width: 44px; min-width: 44px; min-height: 44px; }
-.site-header-logo,
-.site-header-logo > div {
-  display: block;
+.site-header-logo {
   width: 168px;
   aspect-ratio: 168 / 60;
+  background: url(/assets/extra-1368@3x.png) center / contain no-repeat;
 }
+.site-header button {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 180ms;
+}
+.site-header button:hover { opacity: 0.8; }
+.site-header-person {
+  width: 45px;
+  height: 45px;
+  background: url(/assets/snap-cb8ca945db-btn-login.svg) center / contain no-repeat;
+}
+.site-header-burger {
+  width: 44px;
+  height: 44px;
+  background: url(/assets/vec-burger.svg) center / contain no-repeat;
+}
+.site-header :is(a, button):focus-visible { outline: 2px solid #f2dbab; outline-offset: 3px; }
 
 /* --- Пункты --- */
 .site-header-nav {
   display: flex;
   flex: 1 1 0;
+  min-width: max-content; /* сильнее max-width: длинный ряд не сжимается, а уходит в бургер */
   max-width: 1100px;
   margin-inline: auto;
-  padding-inline: clamp(16px, calc(16px + (100vw - 1340px) * 0.14), 44px);
+  padding-inline: clamp(16px, calc((100vw - 1226px) * 0.14), 44px);
   /* линия после последнего видимого пункта */
   background: linear-gradient(rgb(216 188 131 / 0.45) 0 0) right center / 1px 22px no-repeat content-box;
 }
@@ -55,7 +69,8 @@
   display: flex;
   flex: 1 1 auto;
   justify-content: center;
-  padding-block: 10px;
+  /* 18px по бокам — наименьший отступ: когда его не хватает, пункт уходит в бургер */
+  padding: 10px 18px;
   color: var(--color-text-on-image);
   font: 400 17px/24px 'Golos Text', sans-serif;
   letter-spacing: 0.04em;
@@ -96,6 +111,7 @@
   flex: none;
   width: 14px;
   height: 14px;
+  background: url(/assets/vec-arrow-quiet.svg) center / contain no-repeat;
 }
 .site-header-tools {
   display: flex;
@@ -105,25 +121,11 @@
   margin-left: 24px;
 }
 
-/* --- Что помещается, а что уходит в меню --- */
-@media (min-width: 1340px) {
-  .site-header .site-header-burger { display: none; }
-}
-@media (max-width: 1339px) {
-  .site-header-nav a:nth-child(n + 6) { display: none; }
-}
-@media (max-width: 1259px) {
-  .site-header-nav a:nth-child(n + 5) { display: none; }
-}
-@media (max-width: 1139px) {
-  .site-header-nav { display: none; }
-  .site-header-cta { margin-left: auto; }
-}
-@media (max-width: 659px) {
-  .site-header .site-header-cta { display: none; }
-  .site-header-tools { margin-left: auto; }
-}
-@media (max-width: 479px) {
+/* --- Телефон: меньше поля --- */
+@media (width < 480px) {
   .site-header { padding-inline: 12px; }
   .site-header-tools { gap: 12px; }
 }
+
+/* блик по буквам (effects.css) в шапке не нужен: у пунктов своё подчёркивание */
+.site-header [data-fx-link=text]:hover { mask: none !important; animation: none !important; }

@@ -2,7 +2,7 @@
 import { Section01 } from './method/Section01.jsx'
 import { Section02 } from './method/Section02.jsx'
 import { Section03 } from './method/Section03.jsx'
-import { Section04 } from './method/Section04.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 
 export function MethodPage() {
@@ -12,7 +12,7 @@ export function MethodPage() {
       <Section01 />
       <Section02 />
       <Section03 />
-      <Section04 />
+      <SiteFooter />
     </main>
   )
 }

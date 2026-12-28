@@ -1,6 +1,6 @@
 // [object Object] (Technical/practice-detail): разделы — FigCraft inspect.code; ассеты — слепок.
 import { Section01 } from './practice-detail/Section01.jsx'
-import { Section02 } from './practice-detail/Section02.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 
 export function PracticeDetailPage() {
@@ -9,7 +9,7 @@ export function PracticeDetailPage() {
       <h1 className="sr-only" data-m3-hidden-h1>Практика</h1>
       <SiteHeader />
       <Section01 />
-      <Section02 />
+      <SiteFooter />
     </main>
   )
 }

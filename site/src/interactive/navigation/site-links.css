@@ -1,0 +1,9 @@
+/* Сообщения и переходы между страницами: см. site-links.js */
+#nnotice{font:15px/1.4 "Golos Text",sans-serif;letter-spacing:normal;text-align:left}
+#nnotice{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:40002;background:#29271ff5;color:#fff9eb;box-shadow:0 4px 22px #22160335;border:1px solid #fff4d738;border-radius:12px;padding:5px;display:flex;align-items:center;white-space:nowrap}
+#nnotice{bottom:22px;padding:12px 16px;white-space:normal;width:max-content;max-width:95vw}
+:is(#faq,#voices,#formats,form){scroll-margin-top:115px}
+@media(prefers-reduced-motion:no-preference){
+ html[data-arrival=fade] #root{animation:softIn .32s ease-out}
+ @keyframes softIn{from{opacity:.38}}
+}

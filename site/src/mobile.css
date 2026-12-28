@@ -72,33 +72,6 @@
     padding-right: 20px;
   }
 
-  /* --- Подвал --- */
-  main#main footer .flex-row {
-    flex-wrap: wrap;
-    gap: 32px 40px;
-    width: 100%;
-    max-width: 100%;
-  }
-  main#main footer > div,
-  main#main footer > div[class*='px-space-'] {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  main#main footer .flex-row > .w-69 {
-    width: 100%;
-  }
-  main#main footer .flex-row .flex-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  main#main footer .flex-col {
-    min-height: 0;
-  }
-  main#main footer a {
-    padding-block: 4px;
-  }
-
   /* --- Главная: слайдер форматов --- */
   main#main .format-stage {
     flex-direction: row;
@@ -398,12 +371,6 @@
   }
 
   /* ====== Третий проход ====== */
-  /* область нажатия меню — не меньше 44 px */
-  main#main .site-header-burger {
-    min-height: 44px;
-    min-width: 44px;
-    flex: none;
-  }
   main#main .flex-row.justify-center.items-center:is([class*='py-space-s'], [class*='cursor-pointer'], [class*='no-underline']) {
     flex-wrap: nowrap;
   }

@@ -1,7 +1,7 @@
 // [object Object] (Booking/main): разделы — FigCraft inspect.code; ассеты — слепок.
 import { Section01 } from './booking/Section01.jsx'
 import { Section02 } from './booking/Section02.jsx'
-import { Section03 } from './booking/Section03.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 
 export function BookingPage() {
@@ -10,7 +10,7 @@ export function BookingPage() {
       <SiteHeader />
       <Section01 />
       <Section02 />
-      <Section03 />
+      <SiteFooter />
     </main>
   )
 }

@@ -3,7 +3,7 @@ import { Section01 } from './library/Section01.jsx'
 import { Section02 } from './library/Section02.jsx'
 import { Section03 } from './library/Section03.jsx'
 import { Section04 } from './library/Section04.jsx'
-import { Section05 } from './library/Section05.jsx'
+import { SiteFooter } from '../../interactive/components/SiteFooter.jsx'
 import { SiteHeader } from '../../interactive/components/SiteHeader.jsx'
 
 export function LibraryPage() {
@@ -14,7 +14,7 @@ export function LibraryPage() {
       <Section02 />
       <Section03 />
       <Section04 />
-      <Section05 />
+      <SiteFooter />
     </main>
   )
 }
