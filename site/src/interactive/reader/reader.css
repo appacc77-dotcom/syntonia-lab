@@ -297,6 +297,10 @@ main#main.reader {
 @media (prefers-reduced-motion: reduce) {
   .reader-arrow { transition: none !important; }
 }
+@media (max-width: 359px) {
+  /* «самостоятельной» помещается в строку на 320 px */
+  .reader-page h1 { font-size: 28px; }
+}
 @media print {
   .reader-header, .reader-bar, .reader-steps { display: none; }
 }

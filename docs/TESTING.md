@@ -121,13 +121,13 @@ sudo apt-get install -y libavif16 libenchant-2-2 libevent-2.1-7t64 libgstreamer-
 
 | Страница | 1440 px | 390 px |
 |---|---|---|
-| index | 10548 | 14445 |
-| method | 2737 | 4032 |
+| index | 10548 | 14271 |
+| method | 2737 | 3998 |
 | masters | 1820 | 4222 |
-| practice | 9158 | 18609 |
-| library | 3188 | 5100 |
-| booking | 2416 | 4732 |
-| quiz | 1172 | 1789 |
+| practice | 8561 | 17202 |
+| library | 3188 | 5151 |
+| booking | 2416 | 4867 |
+| quiz | 1172 | 1806 |
 | library/book | 2928 | 4050 |
 | legal-terms | 13979 | 19850 |
 | legal-privacy | 13973 | 20535 |
@@ -135,7 +135,7 @@ sudo apt-get install -y libavif16 libenchant-2-2 libevent-2.1-7t64 libgstreamer-
 | legal-refund | 10201 | 14357 |
 | login, account-*, practice-detail, thanks-purchase, not-found | 1261 | 1664 |
 | thanks-booking | 1324 | 1887 |
-| checkout-confirm | 1000 | 870 |
+| checkout-confirm | 1000 | 913 |
 
 После согласованной правки композиции обновите таблицу в том же коммите.
 

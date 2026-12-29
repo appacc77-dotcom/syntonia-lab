@@ -166,3 +166,71 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
   main#main#main#main :is([data-node='5703'], [data-node='5738'], [data-node='5781']) > :last-child { font-size: 15px; }
   main#main#main#main :is([data-node='5706'], [data-node='5741'], [data-node='5784']) { padding-inline: 4px; gap: 6px; }
 }
+
+/* Телефоны, до 600 px: правки по разбору ширины 320 (lab-v35).
+   Размеры картинок заданы долями от ширины блока, поэтому кадр одинаков от 320 до 600 px. */
+@media (max-width: 600px) {
+  /* Главная: лицо основательницы в кадре */
+  main#main#main#main [data-node='1041'] { height: clamp(480px, 150vw, 565px); min-height: 0; background-size: auto 565px; background-position: 63.8% 0; background-repeat: no-repeat; }
+  /* Главная, «Как проходит работа»: рисунок целиком */
+  main#main#main#main :is([data-node='1069'], [data-node='1071'], [data-node='1083']) { height: auto; min-height: 0; background-repeat: no-repeat; }
+  main#main#main#main [data-node='1069'] { aspect-ratio: 280 / 205; background-size: 166.4% auto; background-position: right bottom; }
+  main#main#main#main [data-node='1071'] { aspect-ratio: 280 / 230; background-size: 144.3% auto; background-position: left bottom; }
+  main#main#main#main [data-node='1083'] { aspect-ratio: 280 / 240; background-size: 246.4% auto; background-position: 72% 42%; }
+  /* Одно фото на весь блок, без шва */
+  main#main#main#main :is([data-node='971'], [data-node='1184'], [data-node='9046']) { background-size: cover; background-repeat: no-repeat; }
+  main#main#main#main [data-node='971'] { background-position: left top; }
+  main#main#main#main [data-node='1184'] { background-position: center top; }
+  main#main#main#main [data-node='9046'] { background-position: center; }
+  /* Метод: нижний блок по общему краю */
+  main#main#main#main [data-node='9047'] { padding-left: 0; }
+
+  /* Подпись и стрелка не сжимаются и не наезжают друг на друга */
+  main#main#main#main :is([data-node='1015'], [data-node='1053'], [data-node='9861'], [data-node='9777']) { width: max-content; max-width: 100%; gap: 10px; }
+  main#main#main#main :is([data-node='1015'], [data-node='1053'], [data-node='9861'], [data-node='9777']) > :first-child { flex: none; width: auto; white-space: nowrap; }
+  main#main#main#main :is([data-node='1015'], [data-node='1053'], [data-node='9861'], [data-node='9777']) > :last-child { flex: 0 0 19px; width: 19px; }
+  main#main#main#main :is([data-node='3261'], [data-node='3274'], [data-node='3287'], [data-node='3300'], [data-node='3237']) { width: max-content; max-width: 100%; min-height: 44px; padding-inline: 14px; gap: 8px; }
+  main#main#main#main :is([data-node='3261'], [data-node='3274'], [data-node='3287'], [data-node='3300'], [data-node='3237']) > :first-child { flex: none; white-space: nowrap; }
+
+  main#main#main#main :is([data-node='958'], [data-node='978'], [data-node='2700'], [data-node='2784'], [data-node='2805']) { width: max-content; min-width: 0; max-width: 100%; }
+  main#main#main#main :is([data-node='958'], [data-node='978'], [data-node='2700'], [data-node='2784'], [data-node='2805']) > :first-child { flex: none; width: auto; white-space: nowrap; }
+
+  /* 404 и «Спасибо за покупку»: кнопки друг под другом */
+  main#main#main#main :is([data-node='9854'], [data-node='9770']) { flex-direction: column; align-items: center; gap: 16px; }
+  main#main#main#main :is([data-node='9855'], [data-node='9771']) { width: max-content; max-width: 100%; }
+  main#main#main#main :is([data-node='9856'], [data-node='9772']) { flex: none; width: auto; white-space: nowrap; }
+
+  /* Библиотека: карточка выпуска стоит на нижнем крае и не обрезается */
+  main#main#main#main [data-node='3232'] { top: auto; bottom: 16px; height: auto; min-height: 0; }
+
+  main#main#main#main [data-node='2712'] { flex: none; white-space: nowrap; }
+  /* Запись: место под галочку есть в каждой карточке, выбор не меняет высоту */
+  main#main#main#main .booking-format-layer > div > p { padding-right: 44px; }
+  main#main#main#main [data-node='6019'] { min-height: 44px; }
+  /* Область нажатия больше, чем видимый текст; вид и отступы прежние */
+  main#main#main#main :is([data-node='1267'], [data-node='2852'], [data-node='8314'], [data-node='6012'] > :first-child, [data-node='2717'] > [role='button'], [data-node='2741'] > [role='button']) { padding-block: 8px; margin-block: -8px; }
+  main#main#main#main [data-node='8376'] > a { padding-block: 6px; margin-block: -6px; }
+  main#main#main#main [data-node='8368'] > button { padding-block: 16px; margin-block: -16px; }
+  /* Оплата: согласия читаются без увеличения */
+  main#main#main#main :is([data-node='10658'], [data-node='10661'], [data-node='10662']) { height: auto; font-size: 13px; line-height: 19px; white-space: normal; }
+}
+@media (max-width: 389px) {
+  main#main#main#main :is([data-node='1016'], [data-node='1054']) { font-size: 20px; line-height: 32px; letter-spacing: 0.01em; }
+  main#main#main#main [data-node='958'] { padding-inline: 14px; }
+  main#main#main#main [data-node='959'] { font-size: 16px; letter-spacing: 0; }
+  /* Круглый значок рядом с кнопкой сжимался в полоску */
+  main#main#main#main [data-node='964'] { display: none; }
+  main#main#main#main [data-node='5796'] { width: 100%; }
+  main#main#main#main [data-node='5799'] { font-size: 29px; line-height: 36px; }
+  main#main#main#main [data-node='9042'] { gap: 16px; }
+  main#main#main#main [data-node='9044'] { font-size: 27px; }
+  main#main#main#main [data-node='10142'] { font-size: 24px; line-height: 32px; }
+  main#main#main#main .booking-format-layer > div > p { font-size: 17px; line-height: 25px; }
+}
+@media (max-width: 359px) {
+  /* «Последовательная» помещается рядом с галочкой */
+  main#main#main#main .booking-format-layer > div > p { padding-right: 40px; font-size: 16px; line-height: 24px; }
+  /* Тест: подпись в две строки, значок подарка рядом с ней */
+  main#main#main#main [data-node='5966'] { justify-content: center; gap: 8px; }
+  main#main#main#main [data-node='5969'] { flex: 0 1 auto; width: auto; max-width: 200px; }
+}
