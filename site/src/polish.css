@@ -1,0 +1,43 @@
+/* Полировка: единая тёплая гамма и типографика. Описание: docs/POLISH.md
+   Слой поверх разметки из Figma. Чтобы отменить правило, достаточно удалить его раздел. */
+
+/* ===== А. Тон ===== */
+:root {
+  /* Страница практик была серо-оливковой, теперь тот же фон, что на всём сайте. */
+  --color-bg-practice: var(--color-bg-page);
+  /* Один приглушённый оттенок текста; прежний #7A756D давал контраст ниже 4,5:1. */
+  --color-text-secondary: var(--color-text-deep);
+}
+/* Белая подложка под страницей и под блоком арки. */
+main[class~="bg-[#FFFFFF]"], main [data-node="5154"] { background-color: var(--color-bg-page); }
+/* Чёрный текст карточек практик: в цвета общей палитры. */
+main [class~="text-[#000000]"] { color: var(--color-text-primary); }
+main [class~="text-[#000000]"][class*="font-['Literata']"] { color: var(--color-text-heading); }
+/* Антиква всегда в цвете заголовка, текст в основном цвете. */
+main :is([class~="text-text-primary"], [class~="text-bg-inverse"])[class*="font-['Literata']"] { color: var(--color-text-heading); }
+main [class~="text-bg-inverse"][class*="font-['Golos_Text']"] { color: var(--color-text-primary); }
+/* Подложка карточек практик и кодов: песочно-золотая вместо оливково-серой. */
+main [class*="bg-[linear-gradient(229.45deg"] {
+  background-image: linear-gradient(229.45deg, #FBF8F1 3.5%, rgba(246, 240, 229, .92) 22%,
+    rgba(238, 228, 210, .72) 48%, rgba(228, 212, 181, .38) 76%, rgba(216, 188, 131, .14) 100%);
+}
+
+/* ===== Б. Типографика ===== */
+/* Первый экран практик: та же антиква и размер, что на остальных первых экранах. */
+main [data-node="5011"] { font-family: 'Literata', serif; }
+@media (min-width: 861px) {
+  main [data-node="5011"] { font-size: 64px; line-height: 80px; }
+  /* «Коды состояний»: ступень заголовка раздела как у соседних разделов. */
+  main [data-node="5425"] { font-size: 65px; line-height: 81px; }
+}
+/* Мелкий текст не ниже 12 px. */
+main [class~="text-[11px]"] { font-size: 12px; }
+main [class~="text-[9.58px]"] { font-size: 12px; }
+main :has(> [class~="text-[9.58px]"]) { padding-inline: 4px; justify-content: center; }
+main [data-node][class~="text-accent-muted"][class~="text-[11px]"] { color: var(--color-accent); }
+
+@media (max-width: 860px) {
+  main#main [data-node="5011"] { font-size: clamp(38px, 11vw, 60px); line-height: 1.15; }
+  /* Подписи кнопок остаются в одну строку. */
+  main#main [class~="text-[11px]"][class*="white-space:nowrap"] { white-space: nowrap; }
+}
