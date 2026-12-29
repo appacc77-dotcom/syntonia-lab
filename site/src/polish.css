@@ -64,6 +64,17 @@ main#main[data-node='10610'] {
   }
 }
 
+/* Практики, «Бережная практика» и «Пакеты»: на широких экранах и на телефоне фото хватает на весь блок, без повтора. */
+@media (min-width: 1441px) {
+  main#main#main#main [data-node='5790'] { background-size: max(4184.36px, 260%) auto; background-position: right -91px top -106.3px; }
+}
+@media (min-width: 2300px) {
+  main#main#main#main [data-node='5671'] { background-size: cover; background-position: center top; }
+}
+@media (max-width: 600px) {
+  main#main#main#main [data-node='5790'] { background-size: cover; background-position: 97% 0; }
+}
+
 /* Практики, карточки пакетов: название, цена, срок, кнопка, затем список. Порядок один на всех ширинах.
    Список свёрнут, открывается строкой «7 практик» (interactive/components/PackageCards.jsx).
    --package-head: общая высота шапок соседних карточек, её считает тот же файл. */
@@ -79,6 +90,8 @@ main#main#main#main [data-node='5676'] > * { row-gap: 20px; min-height: 0; align
 main#main :is([data-node='5678'], [data-node='5713'], [data-node='5748']) { gap: 16px; }
 main#main :is([data-node='5703'], [data-node='5738'], [data-node='5781']) { align-items: baseline; white-space: nowrap; }
 main#main :is([data-node='5671'], [data-node='5672'], [data-node='5676']) { min-height: 0; }
+/* Тень карточек не обрезается краем ряда ни на одной ширине. Боковой вылет при появлении режет сам раздел 5671. */
+main#main#main#main :is([data-node='5672'], [data-node='5676']) { overflow: visible !important; min-width: 0; }
 
 main#main#main#main .package-toggle {
   display: flex;
@@ -120,8 +133,6 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
 }
 
 @media (min-width: 601px) {
-  /* Тень карточек не обрезается краем ряда. */
-  main#main :is([data-node='5672'], [data-node='5676']) { overflow: visible; }
   main#main#main#main [data-node='5676'] {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

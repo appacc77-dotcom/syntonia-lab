@@ -5,11 +5,11 @@
     /* clip не создаёт собственного контейнера прокрутки, в отличие от hidden. */
     .fx :is(
     [data-node="1024"], [data-node="1060"], [data-node="1089"], [data-node="1108"], [data-node="3213"],
-    [data-node="3227"], [data-node="5156"], [data-node="5672"], [data-node="5051"], [data-node="5071"],
+    [data-node="3227"], [data-node="5156"], [data-node="5051"], [data-node="5071"],
     [data-node="5091"], [data-node="5111"], [data-node="5181"], [data-node="5211"], [data-node="5242"],
     [data-node="5272"], [data-node="5303"], [data-node="5333"], [data-node="5364"], [data-node="5430"],
     [data-node="5460"], [data-node="5491"], [data-node="5521"], [data-node="5552"], [data-node="5582"],
-    [data-node="5613"], [data-node="5676"], [data-node="5677"], [data-node="5712"], [data-node="5747"]
+    [data-node="5613"], [data-node="5677"], [data-node="5712"], [data-node="5747"]
     ) { overflow: clip !important; min-width: 0; }
 
     .fx main :is(
