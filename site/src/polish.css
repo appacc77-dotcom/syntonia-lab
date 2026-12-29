@@ -490,3 +490,8 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
   main#main#main#main#main [data-node='5951'] { min-height: max(811px, var(--full)); justify-content: center; }
   main#main#main#main#main [data-node='8231'] { min-height: max(509px, calc(var(--full) * .62)); }
 }
+/* Тест на планшете: страница не короче окна, фото растёт, подвал у нижнего края (lab-v42) */
+@media (min-width: 601px) and (max-width: 1199px) {
+  main#main#main#main#main[data-node='5950'] { min-height: 100vh; display: flex; flex-direction: column; }
+  main#main#main#main#main [data-node='5951'] { flex: 1 0 auto; justify-content: center; }
+}
