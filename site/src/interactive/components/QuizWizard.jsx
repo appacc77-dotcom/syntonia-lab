@@ -6,6 +6,8 @@ import { QUIZ } from '../content/quiz.js'
 // совпадает с golden; интерактив меняет только выбранную опцию/вопрос/прогресс.
 const BUTTON_PREV = 'w-[65px] min-h-[19px] flex flex-row gap-2 items-center relative [overflow:hidden] cursor-pointer'
 const BUTTON_NEXT = 'w-[129px] min-h-[27px] flex flex-row gap-space-s py-space-xs px-space-xl items-center rounded-(--radius-s) bg-accent relative [overflow:hidden] cursor-pointer'
+// та же кнопка, ширина по тексту: «Пройти заново» длиннее, чем «Далее»
+const BUTTON_RESTART = BUTTON_NEXT.replace('w-[129px]', 'w-fit max-[1199px]:min-h-[44px]')
 const OPTION_ROW = 'self-stretch min-h-[36.5px] w-full max-w-[576px] flex flex-row gap-space-s p-[8.75px] items-center rounded-(--radius-s) relative'
 const OPTION_INNER = 'flex-1 min-h-[19px] w-full max-w-[558.5px] flex flex-row gap-2 items-center relative'
 const RADIO = 'w-[11.583px] h-[11.583px] flex flex-row items-center justify-center rounded-[137.76px] bg-bg-page [border:0.138px_solid_var(--color-accent,_#5A5A36)] relative shrink-0'
@@ -25,6 +27,7 @@ export function QuizWizard() {
   const current = QUIZ[step]
   const progress = Math.round((step / QUIZ.length) * 100)
   const select = (index) => setAnswers((prev) => prev.map((value, i) => i === step ? index : value))
+  const restart = () => { setAnswers(QUIZ.map(() => 0)); setStep(0); setResult(false) }
   if (result) {
     return (
       <div className="w-[640px] min-h-[618.5px] flex flex-col gap-6 items-center relative [overflow:hidden]">
@@ -35,7 +38,7 @@ export function QuizWizard() {
           </div>
           <div className="min-h-[497.5px] w-full max-w-[640px] flex flex-col p-8 gap-4 items-start rounded-[16px] bg-bg-page relative [overflow:hidden]">
             <p className="text-text-heading font-['Literata'] text-[22px] font-light leading-[28px]">Рекомендация по результату появится после подключения логики подбора.</p>
-            <div className={BUTTON_NEXT} role="button" tabIndex={0} onClick={() => { setAnswers(QUIZ.map(() => 0)); setStep(0); setResult(false) }}>
+            <div className={BUTTON_RESTART} role="button" tabIndex={0} onClick={restart} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); restart() } }}>
               <p className="text-text-on-image font-['Golos_Text'] text-[14px] font-normal leading-[19px] [white-space:nowrap]">Пройти заново</p>
             </div>
           </div>
