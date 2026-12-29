@@ -440,16 +440,13 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
   main#main#main#main#main .banner-founder-bg { background-position-x: min(0px, calc(100vw - 970px)); }
   main#main#main#main#main:not(.reader) .site-footer-bottom ul { flex-wrap: wrap; gap: 8px 20px; }
 }
-/* Оплата на всех ширинах от 861 px, кроме 1440: фон на всё окно, согласия крупнее (lab-v39) */
-@media (min-width: 861px) and (max-width: 1439px), (min-width: 1441px) {
+/* Оплата от 861 px: фон на всё окно, согласия крупнее (lab-v39, 1440 с lab-v40) */
+@media (min-width: 861px) {
   main#main#main#main#main[data-node='10610'] { width: 100%; height: auto; min-height: max(900px, calc(100vh / var(--wide-zoom, var(--page-zoom, 1)))); background: #3a3323; }
-  main#main#main#main#main [data-node='10655'] p { font-size: 13px; line-height: 19px; max-width: none; }
   main#main#main#main#main [data-node='10655'], main#main#main#main#main [data-node='10655'] > * { max-width: none; min-width: 0; height: auto; }
+  main#main#main#main#main [data-node='10655'] p { font-size: 14px; line-height: 20px; max-width: none; white-space: normal; flex: 1 1 0; width: 100%; }
   main#main#main#main#main :is([data-node='10656'], [data-node='10659']) { gap: 10px; align-items: flex-start; }
   main#main#main#main#main :is([data-node='10657'], [data-node='10660']) { width: 18px; height: 18px; min-height: 18px; max-width: 18px; flex: none; border-radius: 4px; }
-}
-@media (min-width: 861px) and (max-width: 1439px) {
-  main#main#main#main#main [data-node='10655'] p { font-size: 14px; line-height: 20px; white-space: normal; flex: 1 1 0; width: 100%; }
 }
 @media (min-width: 861px) and (max-width: 1199px) {
   main#main#main#main#main [data-node='10655'] p { font-size: 16px; line-height: 23px; }
@@ -470,4 +467,26 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
   main#main#main#main#main :is([data-node='1108'], [data-node='1182']) { margin-inline: auto; }
   main#main#main#main#main [data-node='1256'] { left: calc(var(--W) * .073 - 105px); }
   main#main#main#main#main .site-footer { background-size: auto, calc(2778 * var(--k)) auto; }
+}
+/* Переносы без одиноких слов, от 1200 px (lab-v40) */
+@media (min-width: 1200px) {
+  main#main#main#main#main [data-node='956'] { max-width: 540px; text-wrap: balance; }
+  main#main#main#main#main :is([data-node='10658'], [data-node='988'], [data-node='998'], [data-node='1065'], [data-node='5012'], [data-node='1111'] p:not(a *, button *, .format-tabs [class*='min-h-[44px]'] *), [data-node='8375'], [data-node='8375'] p) { text-wrap: balance; }
+  main#main#main#main#main :is([data-node='1185'] p, [data-node='8320'] p) { text-wrap: pretty; }
+  main#main#main#main#main :is([data-node='5463'], [data-node='5616']) { max-width: none; white-space: nowrap; }
+}
+/* Первые экраны на высоту окна, от 1441 px (lab-v40).
+   --full высота окна в единицах макета, не больше 0,66 ширины: в вертикальном окне фото не вытягивается.
+   Мастер: 124px это линия макушки под шапкой, .173 её положение на фото, 564px ширина правой панели. */
+@media (min-width: 1441px) {
+  main#main#main#main#main { --full: min(calc(100vh / var(--wide-zoom, 1)), calc(var(--W) * .66)); }
+  main#main#main#main#main :is([data-node='952'], [data-node='953'], [data-node='5009'], [data-node='9024'], [data-node='3200']) { min-height: max(780px, var(--full)); }
+  main#main#main#main#main :is([data-node='953'], [data-node='5009'], [data-node='9024'], [data-node='3200']) { padding-bottom: 112px; }
+  main#main#main#main#main [data-node='954'] { height: 100%; }
+  main#main#main#main#main :is([data-node='2693'], [data-node='2694'], [data-node='2714']) { min-height: max(839px, var(--full)); }
+  main#main#main#main#main [data-node='2694'] { background-position: 0 0, 50% min(0px, calc(124px - (var(--W) - 564px) * .173)); }
+  main#main#main#main#main [data-node='2715'] { flex: 1 1 auto; justify-content: space-between; background-size: cover; background-position: center; background-repeat: no-repeat; }
+  main#main#main#main#main[data-node='5950'] { height: auto !important; min-height: 0; }
+  main#main#main#main#main [data-node='5951'] { min-height: max(811px, var(--full)); justify-content: center; }
+  main#main#main#main#main [data-node='8231'] { min-height: max(509px, calc(var(--full) * .62)); }
 }
