@@ -7,7 +7,8 @@
     rotate: none !important;
     scale: none !important;
   }
-  .fx main [data-sample]:not(:focus-within) :is(.format-tab,.voice-card) {
+  /* Голоса: в сборке участвуют только карточки, видимые в окне ленты. */
+  .fx main [data-sample]:not(:focus-within) :is(.format-tab,.voice-card:nth-child(-n+4)) {
     --p: clamp(0, (var(--travel) - var(--lag, 0)) / (1 - var(--lag, 0)), 1);
     --tail: calc((1 - var(--p)) * (1 - var(--p)) * (1 + 2 * var(--p)));
     opacity: calc(1 - var(--tail));
@@ -17,7 +18,7 @@
   .fx main [data-sample="a"] .format-tab:nth-child(3) { --lag: .16; }
   .fx main [data-sample="a"] .format-tab:nth-child(4) { --lag: .24; }
   .fx main [data-sample="a"] .format-tab:nth-child(5) { --lag: .32; }
-  .fx main [data-sample="b"]:not(:focus-within) :is(.format-tab,.voice-card) {
+  .fx main [data-sample="b"]:not(:focus-within) :is(.format-tab,.voice-card:nth-child(-n+4)) {
     translate: calc(var(--from, 0px) * var(--tail)) 0;
   }
   .fx main [data-sample="b"] :is(.format-tab:first-child,.voice-card:nth-child(odd)) { --from: -144px; }

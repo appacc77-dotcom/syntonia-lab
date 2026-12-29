@@ -40,6 +40,23 @@ function useHeroLight(root) {
   }, [root])
 }
 
+/** Бесконечные циклы (дыхание света, качание теней) идут только в поле зрения. */
+const LOOPS = [HEROES, ...[1107, 1184, 5671].map((id) => `[data-node="${id}"]`)].join(',')
+function useLoopsInView(root) {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const nodes = [...root.current.querySelectorAll(LOOPS)]
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.toggleAttribute('data-fx-away', !entry.isIntersecting)
+    })
+    for (const node of nodes) observer.observe(node)
+    return () => {
+      observer.disconnect()
+      for (const node of nodes) node.removeAttribute('data-fx-away')
+    }
+  }, [root])
+}
+
 function useHeaderHidden(root) {
   const [hidden, setHidden] = useState(false)
   useEffect(() => {
@@ -127,6 +144,7 @@ export function SiteEffects({ children }) {
   const root = useRef(null)
   useSoftPairs(root)
   useHeroLight(root)
+  useLoopsInView(root)
   useLinkTouch(root)
   useLogoTop(root)
   const hidden = useHeaderHidden(root)

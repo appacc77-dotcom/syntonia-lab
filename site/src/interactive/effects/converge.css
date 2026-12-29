@@ -7,7 +7,11 @@
     --left: calc(1 - var(--reveal, 1));
     opacity: var(--reveal, 1);
     translate: calc(var(--left) * var(--distance)) 0;
-    filter: blur(calc(var(--left) * 3px));
+  }
+  /* Размытие только у заголовков и не больше 2 px. Основной текст читается сразу,
+     в покое (data-rest ставит useSoftPairs.js) фильтра нет совсем. */
+  .fx [data-soft-pair] > h2:not([data-rest]), .fx :is(h1,h2,h3)[data-soft-text]:not([data-rest]) {
+    filter: blur(calc(var(--left) * 2px));
   }
   .fx [data-soft-pair] > h2, .fx [data-soft-text="left"] { --distance: max(-7vw, -96px); }
   /* «Коды состояний»: проявление на месте, без встречного движения. */
@@ -26,14 +30,15 @@
         mask-size: 300% 100%;
         mask-repeat: no-repeat;
       }
-      from { opacity: 0; translate: var(--dx) var(--dy, 0px); filter: blur(var(--soft, 5px)); mask-position: var(--start) 0; }
-      52% { opacity: .93; filter: blur(min(.65px, var(--soft, 5px))); }
-      82% { opacity: 1; filter: blur(0); }
-      to { opacity: 1; translate: 0 0; filter: blur(0); mask-position: var(--end) 0; }
+      /* Без размытия: блоки содержат основной текст. */
+      from { opacity: 0; translate: var(--dx) var(--dy, 0px); mask-position: var(--start) 0; }
+      52% { opacity: .93; }
+      82% { opacity: 1; }
+      to { opacity: 1; translate: 0 0; mask-position: var(--end) 0; }
     }
     @keyframes fx-clarity {
-      from { opacity: 0; filter: blur(5px); }
-      to { opacity: 1; filter: blur(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     /* Слева */
@@ -53,13 +58,13 @@
     /* У фотографии уже есть глубина. Не перемещаем её рамку, не размываем большой слой. */
     .fx main :is([data-node="1041"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"],
       [data-node="3231"]) {
-      --travel: 0px; --soft: 0px; animation-range: entry 0% cover 29%;
+      --travel: 0px; animation-range: entry 0% cover 29%;
     }
     /* Диагональ на главной: общая шкала вместо двух независимых. */
     .fx main [data-node="1005"] { view-timeline: --story block; }
     .fx main [data-node="1006"] { overflow: visible !important; }
     .fx main :is([data-node="1007"], [data-node="1013"]) {
-      --travel: min(8vw, 108px); --soft: 7px;
+      --travel: min(8vw, 108px);
       animation-timeline: --story;
       animation-range: cover 18% cover 47%;
     }

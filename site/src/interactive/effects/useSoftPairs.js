@@ -3,7 +3,8 @@ import { cardPreview } from './cardPreview.js'
 
 const selector = ids => ids.map(id => '[data-node="' + id + '"]').join(',')
 const PAIRS = selector([9048, 5044, 5175, 5424, 5673, 5791])
-const LEFT = selector([969,974,975,1025,1064,1078,1090,1091,1187,1188,1277,9034,9039,9044,2821,3228,3229,3230,5157])
+// На «Методе» рукописная цифра и заголовок идут одной группой (9032, 9037, 9042).
+const LEFT = selector([969,974,975,1025,1064,1078,1090,1091,1187,1188,1277,9032,9037,9042,2821,3228,3229,3230,5157])
 const RIGHT = selector([1044,1052,1072,1263,9035,9040,9045,3214,3215,3218])
 const clamp = x => Math.max(0, Math.min(1, x))
 const smooth = x => x * x * (3 - 2 * x)
@@ -51,7 +52,10 @@ function draw(group, value) {
     return
   }
   const [title, copy] = group.items
-  title.style.setProperty('--reveal', smooth(clamp(value / (copy ? .9 : 1))).toFixed(4))
+  const first = smooth(clamp(value / (copy ? .9 : 1)))
+  title.style.setProperty('--reveal', first.toFixed(4))
+  // В покое снимаем фильтр, чтобы текст не оставался на отдельном слое.
+  title.toggleAttribute('data-rest', first > .999)
   copy?.style.setProperty('--reveal', smooth(clamp((value - .12) / .88)).toFixed(4))
 }
 
@@ -108,7 +112,10 @@ export function useSoftPairs(root) {
         else {
           delete group.box.dataset.softPair
           delete group.box.dataset.softText
-          for (const item of group.items) item.style.removeProperty('--reveal')
+          for (const item of group.items) {
+            item.style.removeProperty('--reveal')
+            item.removeAttribute('data-rest')
+          }
         }
       }
       groups.clear()
