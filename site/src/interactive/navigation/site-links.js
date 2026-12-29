@@ -34,7 +34,8 @@ const init=()=>{
  },true)
  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
  function note(t){$('#nnotice')?.remove();const el=d.createElement('div');el.id='nnotice';el.role='status';el.textContent=t;d.body.append(el);setTimeout(()=>el.remove(),2600)}
- d.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();note('Рабочая версия: данные не отправлены')},true)
+ // форма записи проверяет поля сама (BookingForm.jsx) и в рабочей версии тоже ничего не отправляет
+ d.addEventListener('submit',e=>{if(e.target.dataset.m3Form)return;e.preventDefault();e.stopPropagation();note('Рабочая версия: данные не отправлены')},true)
 }
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true})
 else init()

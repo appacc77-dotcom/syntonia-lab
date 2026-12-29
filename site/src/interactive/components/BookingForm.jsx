@@ -16,15 +16,17 @@ const FIELD_BOX = 'self-stretch min-h-[54px] w-full max-w-[607.5px] flex flex-ro
 const FIELD_INPUT = "w-full bg-transparent border-0 outline-none p-0 m-0 text-text-primary font-['Golos_Text'] text-[13px] font-normal leading-[20px] placeholder:text-text-secondary"
 // input лежит абсолютно поверх видимого placeholder-<p> (его геометрию меряет contract-гейт),
 // поэтому паддинг повторяет padding контейнера и совпадает с текстом 1:1, пока поле пустое
-const FIELD_OVERLAY = "absolute inset-0 z-[2] w-full h-full bg-transparent border-0 outline-none m-0 text-text-primary font-['Golos_Text'] text-[13px] font-normal leading-[20px] peer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+const FIELD_OVERLAY = "absolute inset-0 z-[2] w-full h-full bg-transparent border-0 outline-none m-0 px-[17px] text-text-primary font-['Golos_Text'] text-[13px] font-normal leading-[20px] peer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
 const DOT = 'w-[3px] h-[3px] rounded-full bg-text-heading'
 const FRAME = 'absolute [inset:0] rounded-[inherit] [pointer-events:none] shadow-[inset_0_0_0_1px_#8A8560]'
-const ERROR = 'absolute left-0 -bottom-[21px] text-[12px] leading-[16px] text-[#9B3B2E]'
+const FRAME_ERROR = 'absolute [inset:0] rounded-[inherit] [pointer-events:none] shadow-[inset_0_0_0_1.5px_#9B3B2E]'
+// строка под рамкой: сама рамка обрезает содержимое, поэтому ошибка стоит после неё
+const ERROR = "-mt-3 w-full text-[#9B3B2E] font-['Golos_Text'] text-[13px] font-normal leading-[18px]"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE_RE = /^[+()\d\s-]{7,25}$/
 
-export function BookingForm({ formatOverride } = {}) {
+export function BookingForm({ formatOverride, formatSummary } = {}) {
   const href = useHref()
   const [values, setValues] = useState({ name: '', email: '', phone: '', comment: '' })
   const [errors, setErrors] = useState({})
@@ -68,6 +70,13 @@ export function BookingForm({ formatOverride } = {}) {
     const trap = formRef.current?.querySelector('[name="company"]')
     if (trap && trap.value) {
       setStatus({ kind: 'success', text: '' })
+      return
+    }
+    // страница благодарности показывает выбранный формат (SelectedFormat.jsx)
+    try { if (formatSummary) sessionStorage.setItem('syntonia-format', formatSummary) } catch { /* хранилище закрыто */ }
+    // рабочая версия: проверка полей настоящая, заявка никуда не уходит
+    if (formConfig.demo) {
+      setStatus({ kind: 'demo', text: 'Рабочая версия: поля заполнены верно, данные не отправлены.' })
       return
     }
     if (!formConfig.endpoint) {
@@ -132,9 +141,9 @@ export function BookingForm({ formatOverride } = {}) {
             aria-label="Имя — как к вам обращаться" className={FIELD_OVERLAY}
             value={values.name} onChange={set('name')} {...invalid('name')} />
           <p className={`${HINT} ${values.name ? 'invisible' : ''}`} data-node="8344" aria-hidden="true" data-a11y-dup="1">Как к вам обращаться</p>
-          {errors.name ? <span id="err-name" className={ERROR} role="alert">{errors.name}</span> : null}
-          <div className={FRAME}></div>
+          <div className={errors.name ? FRAME_ERROR : FRAME}></div>
         </div>
+        {errors.name ? <p id="err-name" className={ERROR} role="alert">{errors.name}</p> : null}
       </div>
 
       <div className="self-stretch min-h-[90px] w-full max-w-[607.5px] flex flex-col gap-space-m items-start relative" data-node="8345">
@@ -147,9 +156,9 @@ export function BookingForm({ formatOverride } = {}) {
             aria-label="Email" className={FIELD_OVERLAY}
             value={values.email} onChange={set('email')} {...invalid('email')} />
           <p className={`${HINT} ${values.email ? 'invisible' : ''}`} data-node="8351" aria-hidden="true" data-a11y-dup="1">ваш@email.com</p>
-          {errors.email ? <span id="err-email" className={ERROR} role="alert">{errors.email}</span> : null}
-          <div className={FRAME}></div>
+          <div className={errors.email ? FRAME_ERROR : FRAME}></div>
         </div>
+        {errors.email ? <p id="err-email" className={ERROR} role="alert">{errors.email}</p> : null}
       </div>
 
       <div className="self-stretch min-h-[90px] w-full max-w-[607.5px] flex flex-col gap-space-m items-start relative" data-node="8352">
@@ -162,9 +171,9 @@ export function BookingForm({ formatOverride } = {}) {
             aria-label="Телефон" className={FIELD_OVERLAY}
             value={values.phone} onChange={set('phone')} {...invalid('phone')} />
           <p className={`${HINT} ${values.phone ? 'invisible' : ''}`} data-node="8358" aria-hidden="true" data-a11y-dup="1">+1 (___) ___ ___ ___</p>
-          {errors.phone ? <span id="err-phone" className={ERROR} role="alert">{errors.phone}</span> : null}
-          <div className={FRAME}></div>
+          <div className={errors.phone ? FRAME_ERROR : FRAME}></div>
         </div>
+        {errors.phone ? <p id="err-phone" className={ERROR} role="alert">{errors.phone}</p> : null}
       </div>
 
       <div className="self-stretch min-h-[122px] w-full max-w-[607.5px] flex flex-col gap-space-m items-start relative" data-node="8359">
@@ -174,12 +183,12 @@ export function BookingForm({ formatOverride } = {}) {
         </div>
         <div className="self-stretch min-h-[86px] w-full max-w-[607.5px] flex flex-row pt-[17px] pr-[17px] pb-[49px] pl-[17px] items-start rounded-(--radius-s) relative [overflow:hidden]" data-node="8364">
           <textarea id="booking-comment" name="comment" rows={2} maxLength={2000}
-            aria-label="Комментарий — что важно знать заранее" className={`${FIELD_OVERLAY} resize-none`}
+            aria-label="Комментарий — что важно знать заранее" className={`${FIELD_OVERLAY} py-[17px] resize-none`}
             value={values.comment} onChange={set('comment')} {...invalid('comment')} />
           <p className={`${HINT} ${values.comment ? 'invisible' : ''}`} data-node="8365" aria-hidden="true" data-a11y-dup="1">Что важно знать заранее, ваш запрос или вопросы...</p>
-          {errors.comment ? <span id="err-comment" className={ERROR} role="alert">{errors.comment}</span> : null}
-          <div className={FRAME}></div>
+          <div className={errors.comment ? FRAME_ERROR : FRAME}></div>
         </div>
+        {errors.comment ? <p id="err-comment" className={ERROR} role="alert">{errors.comment}</p> : null}
       </div>
 
       <div className="self-stretch min-h-[326px] w-full max-w-[607.5px] flex flex-col gap-space-2xl items-start relative" data-node="8366">

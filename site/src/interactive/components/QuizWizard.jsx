@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { QUIZ } from '../content/quiz.js'
+import { QuizResult } from './QuizResult.jsx'
 
 // QuizWizard: интерактив поверх точной разметки Figma-состояния quiz-q1.
 // Классы и data-node взяты из codegen (baseline), поэтому default-состояние
 // совпадает с golden; интерактив меняет только выбранную опцию/вопрос/прогресс.
+// До первого ответа вариант не выбран и «Далее» неактивна: иначе итог считался бы по чужим ответам.
 const BUTTON_PREV = 'w-[65px] min-h-[19px] flex flex-row gap-2 items-center relative [overflow:hidden] cursor-pointer'
 const BUTTON_NEXT = 'w-[129px] min-h-[27px] flex flex-row gap-space-s py-space-xs px-space-xl items-center rounded-(--radius-s) bg-accent relative [overflow:hidden] cursor-pointer'
-// та же кнопка, ширина по тексту: «Пройти заново» длиннее, чем «Далее»
-const BUTTON_RESTART = BUTTON_NEXT.replace('w-[129px]', 'w-fit max-[1199px]:min-h-[44px]')
 const OPTION_ROW = 'self-stretch min-h-[36.5px] w-full max-w-[576px] flex flex-row gap-space-s p-[8.75px] items-center rounded-(--radius-s) relative'
 const OPTION_INNER = 'flex-1 min-h-[19px] w-full max-w-[558.5px] flex flex-row gap-2 items-center relative'
 const RADIO = 'w-[11.583px] h-[11.583px] flex flex-row items-center justify-center rounded-[137.76px] bg-bg-page [border:0.138px_solid_var(--color-accent,_#5A5A36)] relative shrink-0'
@@ -22,30 +22,19 @@ const IDS = {
 
 export function QuizWizard() {
   const [step, setStep] = useState(0)
-  const [answers, setAnswers] = useState(() => QUIZ.map(() => 0))
+  const [answers, setAnswers] = useState(() => QUIZ.map(() => null))
   const [result, setResult] = useState(false)
   const current = QUIZ[step]
   const progress = Math.round((step / QUIZ.length) * 100)
   const select = (index) => setAnswers((prev) => prev.map((value, i) => i === step ? index : value))
-  const restart = () => { setAnswers(QUIZ.map(() => 0)); setStep(0); setResult(false) }
-  if (result) {
-    return (
-      <div className="w-[640px] min-h-[618.5px] flex flex-col gap-6 items-center relative [overflow:hidden]">
-        <div className="w-[640px] min-h-[618.5px] flex flex-col gap-4 items-center relative">
-          <div className="w-72 min-h-[69px] flex flex-col gap-2 items-center relative">
-            <p className="text-accent font-['Golos_Text'] text-[24px] font-normal leading-[41px] [white-space:nowrap] uppercase">Тест состояния</p>
-            <p className="text-text-primary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] text-center">Спасибо, тест пройден. Ответы не отправлены на сервер — это демонстрационный режим.</p>
-          </div>
-          <div className="min-h-[497.5px] w-full max-w-[640px] flex flex-col p-8 gap-4 items-start rounded-[16px] bg-bg-page relative [overflow:hidden]">
-            <p className="text-text-heading font-['Literata'] text-[22px] font-light leading-[28px]">Рекомендация по результату появится после подключения логики подбора.</p>
-            <div className={BUTTON_RESTART} role="button" tabIndex={0} onClick={restart} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); restart() } }}>
-              <p className="text-text-on-image font-['Golos_Text'] text-[14px] font-normal leading-[19px] [white-space:nowrap]">Пройти заново</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    )
+  const answered = answers[step] !== null
+  const next = () => {
+    if (!answered) return
+    if (step === QUIZ.length - 1) setResult(true)
+    else setStep((value) => value + 1)
   }
+  const restart = () => { setAnswers(QUIZ.map(() => null)); setStep(0); setResult(false) }
+  if (result) return <QuizResult answers={answers} onRestart={restart} />
   return (
     <div className="w-[640px] min-h-[618.5px] flex flex-col gap-6 items-center relative [overflow:hidden]" data-node="5952">
       <div className="w-[640px] min-h-[618.5px] flex flex-col gap-4 items-center relative" data-node="5953">
@@ -119,7 +108,7 @@ export function QuizWizard() {
                   </div>
                   <p className="text-accent font-['Golos_Text'] text-[14px] font-normal leading-[19px] [white-space:nowrap]" data-node="6018">Назад</p>
                 </div>
-                <div className={BUTTON_NEXT} role="button" tabIndex={0} aria-label="Далее" data-node="6019" onClick={() => { if (step === QUIZ.length - 1) setResult(true); else setStep((value) => value + 1) }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (step === QUIZ.length - 1) setResult(true); else setStep((value) => value + 1) } }}>
+                <div className={`${BUTTON_NEXT} ${answered ? '' : 'opacity-45'}`} role="button" tabIndex={0} aria-label="Далее" aria-disabled={!answered} data-node="6019" onClick={next} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); next() } }}>
                   <p className="text-text-on-image font-['Golos_Text'] text-[14px] font-normal leading-[19px] [white-space:nowrap]" data-node="6020">Далее</p>
                   <div className="w-full max-w-[14px] min-h-[14px] flex flex-row gap-[1.43px] justify-center items-center relative" data-node="6021" aria-hidden="true">
                     <div className="w-[11.88px] h-[9.65px] relative" data-node="6022">

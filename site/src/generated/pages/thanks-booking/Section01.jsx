@@ -1,3 +1,4 @@
+import { SelectedFormat } from '../../../interactive/components/SelectedFormat.jsx'
 import { isCurrent, useHref, useRoute } from '../../../interactive/links.jsx'
 // thanks-booking-section as React + Tailwind CSS v4. Theme: variable.export {format: "tailwind"}.
 export function Section01() {
@@ -14,7 +15,7 @@ export function Section01() {
         <div className="self-stretch min-h-[100px] w-full max-w-[640px] flex flex-col gap-space-m p-space-l items-start rounded-m bg-bg-surface relative" data-node="9571">
           <div className="self-stretch min-h-[52px] w-full max-w-[592px] flex flex-col gap-space-xs items-start relative" data-node="9572">
             <p className="self-stretch w-full max-w-[592px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] tracking-[0.16em] uppercase" data-node="9573">выбранный формат</p>
-            <p className="self-stretch w-full max-w-[592px] text-text-heading font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="9574">Точка входа · 30 минут · $50</p>
+            <p className="self-stretch w-full max-w-[592px] text-text-heading font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="9574"><SelectedFormat /></p>
           </div>
         </div>
         <div className="self-stretch min-h-[218px] w-full max-w-[640px] flex flex-col gap-space-m items-start relative" data-node="9575">

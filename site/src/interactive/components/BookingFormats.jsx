@@ -189,7 +189,7 @@ export function BookingFormats() {
           ))}
         </div>
         <div className="self-stretch w-[607.5px] h-[1px] bg-border" data-node="8336"></div>
-        <BookingForm formatOverride={FORMATS[active].title} />
+        <BookingForm formatOverride={FORMATS[active].title} formatSummary={`${FORMATS[active].title} · ${FORMATS[active].duration} · ${FORMATS[active].price}`} />
       </div>
     </div>
   )

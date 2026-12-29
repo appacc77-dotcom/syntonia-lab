@@ -495,3 +495,54 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
   main#main#main#main#main[data-node='5950'] { min-height: 100vh; display: flex; flex-direction: column; }
   main#main#main#main#main [data-node='5951'] { flex: 1 0 auto; justify-content: center; }
 }
+/* Фотополоса перед вопросами: строка поверх фото, на телефоне под ним (lab-v43) */
+.photo-line { position: relative; z-index: 1; display: flex; flex: none; align-items: center; box-sizing: border-box; width: 100%; height: 400px; margin: -400px 0 0; padding: 0 80px; background: linear-gradient(90deg, rgb(62 34 14 / .42), rgb(62 34 14 / .3) 34%, transparent 58%); color: #FBF8F1; font: 300 48px/60px Literata, serif; pointer-events: none; }
+@media (min-width: 1441px) {
+  main#main#main#main#main .photo-line { padding-left: calc(50% - 640px); }
+}
+@media (min-width: 601px) and (max-width: 1199px) {
+  .photo-line { padding: 0 var(--g, 40px); font-size: 34px; line-height: 42.5px; }
+}
+@media (min-width: 601px) and (max-width: 860px) {
+  .photo-line { height: 320px; margin-top: -320px; }
+}
+@media (max-width: 600px) {
+  .photo-line { height: auto; margin: 0; padding: 28px 20px; background: none; color: #3A2214; font-size: 31px; line-height: 38px; }
+}
+/* Тест: итог (lab-v43) */
+.quiz-result { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 16px; font-family: 'Golos Text', sans-serif; }
+.quiz-result-label { margin: 0; color: #5A5A36; font-size: 24px; line-height: 41px; text-align: center; text-transform: uppercase; outline: none; }
+.quiz-result-card { display: flex; overflow: hidden; border-radius: 16px; background: #FBF8F1; }
+.quiz-result-art { flex: none; width: 250px; background-position: 50% 15%; background-size: cover; }
+.quiz-result-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 32px; }
+.quiz-result-name { color: #3A2214; font: 300 38px/46px Literata, serif; }
+.quiz-result-subtitle { margin-top: 4px; color: #6B6357; font: 300 22px/28px Literata, serif; }
+.quiz-result-text { color: #433D34; font-size: 16px; line-height: 25px; text-wrap: pretty; }
+.quiz-result-second { padding-top: 14px; border-top: 1px solid #C9BEA4; color: #6B6357; font-size: 14px; line-height: 21px; }
+.quiz-result-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.quiz-result-gift { padding: 12px 22px; border-radius: 4px; background: #5A5A36; color: #FBF8F1; font-size: 15px; line-height: 20px; text-align: center; text-decoration: none; }
+.quiz-result-restart { min-height: 44px; border: 0; background: none; color: #5A5A36; font-size: 14px; line-height: 19px; cursor: pointer; }
+.quiz-result-note { color: #6B6357; font-size: 13px; line-height: 19px; text-wrap: balance; }
+main#main#main#main#main[data-node='5950']:has(.quiz-result) { height: auto !important; }
+@media (max-width: 600px) {
+  .quiz-result-card { flex-direction: column; }
+  .quiz-result-art { width: 100%; height: 300px; }
+  .quiz-result-body { padding: 24px 20px 28px; }
+  .quiz-result-actions { align-items: stretch; }
+  .quiz-result-gift { padding-inline: 8px; }
+}
+@media (max-width: 359px) {
+  .photo-line { font-size: 27px; line-height: 34px; }
+  .quiz-result-gift { font-size: 14px; }
+  .quiz-result-name { font-size: 32px; line-height: 40px; }
+}
+/* Оплата: отметки согласия и кнопка (lab-v43) */
+.consent-box { appearance: none; margin: 0; border: 0; padding: 0; box-shadow: inset 0 0 0 1px #8A8560; cursor: pointer; }
+.consent-box:checked { box-shadow: none; background: #5A5A36 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.3 3.3L14 6' fill='none' stroke='%23FBF8F1' stroke-width='1.8'/%3E%3C/svg%3E") center / contain; }
+.consent-box[aria-invalid] { box-shadow: inset 0 0 0 1.5px #9B3B2E; }
+.consent-box:focus-visible { outline: 2px solid #5A5A36; outline-offset: 2px; }
+.consent-box + p label { cursor: pointer; }
+.consent-link { color: inherit; text-decoration: underline; text-decoration-color: #C9BEA4; text-underline-offset: 3px; }
+main#main#main#main#main#main .consent-error { color: #9B3B2E; font-size: 13px; line-height: 18px; }
+.consent-pay { border: 0; }
+.consent-pay[aria-disabled='true'] { cursor: default; }

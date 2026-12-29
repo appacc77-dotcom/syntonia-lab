@@ -96,7 +96,9 @@ body
 | Раскрывающиеся списки | `interactive/components/Accordion.jsx`, `FounderAccordion.jsx`, вопросы в `content/faq.js` |
 | Карточки пакетов на «Практиках» | `interactive/components/PackageCards.jsx`, вид в `polish.css` |
 | Запись | `interactive/components/BookingForm.jsx`, `BookingFormats.jsx`, `bookingPanels.jsx`; настройки в `data/form-config.json` |
-| Тест | `interactive/components/QuizWizard.jsx`, вопросы в `content/quiz.js` |
+| Тест | `interactive/components/QuizWizard.jsx`, итог в `QuizResult.jsx`; вопросы в `content/quiz.js`, коды, тексты и правило подсчёта в `content/quizCodes.js` |
+| Оплата | согласия и кнопка: `interactive/components/CheckoutConsent.jsx` |
+| Фото перед вопросами | `interactive/components/PhotoLine.jsx` |
 | Читалка | `interactive/reader/BookReaderPage.jsx`, `markdown.js`, `reader.css` |
 | Эффекты | `interactive/effects/SiteEffects.jsx`, `useSoftPairs.js`, `cardPreview.js` и стили рядом |
 | Растворение страниц | `interactive/components/PageReveal.jsx` |
