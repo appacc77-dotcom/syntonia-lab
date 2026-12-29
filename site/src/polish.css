@@ -54,3 +54,12 @@ main [data-node][class~="text-accent-muted"][class~="text-[11px]"] { color: var(
 main#main[data-node='10610'] {
   max-width: 100%;
 }
+
+/* Практики, блок «Пакеты»: ниже 1200 px блок выше фонового фото (1699 px), фото повторялось,
+   и за карточками был виден резкий стык. Одно фото на весь блок. На 1200 px и шире блок ниже фото. */
+@media (max-width: 1199px) {
+  main#main [data-node='5671'] {
+    background-size: cover;
+    background-position: center top;
+  }
+}
