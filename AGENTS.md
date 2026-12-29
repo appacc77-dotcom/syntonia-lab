@@ -12,7 +12,7 @@
 | `appacc77-dotcom/syntonia-site` | боевой сайт | только после отдельного «да» владельца, см. [WORKFLOW.md](docs/WORKFLOW.md#перенос-на-боевой-сайт) |
 | `appacc77-dotcom/syntonia-book` | закрытый: полная рукопись книги | не переносить отсюда ничего в открытые репозитории |
 
-Состояние на lab-v26: перенос на боевой сайт на паузе до подтверждения владельца.
+Состояние на lab-v27: перенос на боевой сайт на паузе до подтверждения владельца.
 
 ## Правила владельца
 
@@ -34,7 +34,7 @@
 
 ## Чего не делать
 
-- Не править `site/src/generated/**`: это разметка из Figma. Правки делаются слоями поверх: `mobile.css`, `polish.css`, `scale.css`, `src/interactive/**`.
+- Не править `site/src/generated/**`: это разметка из Figma. Правки делаются слоями поверх: `mobile.css`, `polish.css`, `layouts.css`, `scale.css`, `src/interactive/**`.
 - Не править руками файлы, которые создаёт команда: `site/src/scale.css` (`npm run scale:fit`), `site/src/interactive/components/SiteHeader.fit.css` (`npm run header:fit`), HTML и `assets/main-*` в корне (`npm run deploy`).
 - Не трогать `syntonia-site` и не менять адрес публикации без подтверждения.
 - Не переписывать историю (`push --force`, `rebase` опубликованного). Отмена — `git revert`.
@@ -67,6 +67,7 @@
 | `npm run header:fit` | пересчитать, на какой ширине какие пункты видны в шапке |
 | `npm run scale:fit` | пересчитать пропорциональный масштаб между опорными ширинами |
 | `npm run qa:widths` | проверка всех ширин: прокрутка вбок, наезды, обрезка, переносы, кегль, зоны нажатия |
+| `npm run qa:voices` | лента отзывов «Голоса»: листание, круг, палец, клавиатура |
 | `npm run qa:motion` | проверка движения, шапки и меню |
 | `npm run gate:a11y` | проверка доступности |
 | `node scripts/check-book.mjs` | проверка файла книги |
@@ -84,7 +85,8 @@
 | Эффекты прокрутки и наведения | `site/src/interactive/effects/` |
 | Тон, типографика, структура | `site/src/polish.css` |
 | Телефонная вёрстка | `site/src/mobile.css` |
-| Масштаб на планшетах и узких окнах | `site/scripts/scale-fit.mjs` → `site/src/scale.css` |
+| Планшетная вёрстка семи основных страниц, 601–1199 px | `site/src/layouts.css` |
+| Масштаб остальных страниц на планшетах и всех страниц на 1200–1439 px | `site/scripts/scale-fit.mjs` → `site/src/scale.css` |
 | Читалка книги | `site/src/interactive/reader/` |
 | Текст книги | `book/kody-postroeniya-realnosti.md` |
 | Адреса, описания, соцсети страниц | `site/data/seo.json`, `site/data/routes.json` |
@@ -99,7 +101,7 @@
 | [docs/TESTING.md](docs/TESTING.md) | план тестов по каждой ширине, автоматические и ручные проверки, критерии приёмки |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | git, метки, публикация, откат, перенос на боевой сайт |
 | [docs/BACKLOG.md](docs/BACKLOG.md) | открытые вопросы и предложенные доработки |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | история версий lab-v1 … lab-v26 |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | история версий lab-v1 … lab-v27 |
 | [docs/HEADER.md](docs/HEADER.md) | шапка, меню, подвал |
 | [docs/EFFECTS.md](docs/EFFECTS.md) | эффекты |
 | [docs/POLISH.md](docs/POLISH.md) | тон, шрифты, движение, структура (lab-v25) |

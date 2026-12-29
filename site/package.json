@@ -7,6 +7,7 @@
     "header:fit": "node scripts/header-fit.mjs",
     "scale:fit": "node scripts/scale-fit.mjs",
     "qa:widths": "node scripts/qa/widths.mjs",
+    "qa:voices": "node scripts/qa/voices.mjs",
     "qa:motion": "node scripts/qa/motion.mjs",
     "build": "node scripts/header-fit.mjs --check && node scripts/scale-fit.mjs --check && node scripts/check-book.mjs && vite build && vite build --config vite.ssr.config.js && node scripts/ssg.mjs && node scripts/check-meta.mjs && node scripts/check-dist.mjs",
     "publish": "node scripts/publish.mjs",

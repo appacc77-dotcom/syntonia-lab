@@ -6,8 +6,13 @@
    --page-zoom-back  обратный коэффициент для того, что должно остаться в своём размере */
 @media (min-width: 601px) and (max-width: 1439px) {
   /* читалка не меняется: в ней текст книги, а не макет */
-  main:not(.reader), main.reader > .site-footer { zoom: var(--page-zoom); }
-  main:not(.reader) > .site-header-place { zoom: var(--page-zoom-back); }
+  main:not(.reader, :is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])), main.reader > .site-footer { zoom: var(--page-zoom); }
+  main:not(.reader, :is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) > .site-header-place { zoom: var(--page-zoom-back); }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+  /* страницы со своей планшетной вёрсткой (layouts.css) масштабируются только выше неё */
+  main:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950']) { zoom: var(--page-zoom); }
+  main:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950']) > .site-header-place { zoom: var(--page-zoom-back); }
 }
 @media (min-width: 601px) and (max-width: 604px) { :root { --page-zoom: 1.0067; --page-zoom-back: 0.9933; } }
 @media (min-width: 605px) and (max-width: 608px) { :root { --page-zoom: 1.0133; --page-zoom-back: 0.9869; } }

@@ -24,6 +24,7 @@ syntonia-lab/
 │   │   ├── base.css     общие правила поверх макета
 │   │   ├── mobile.css   телефонная вёрстка, до 860 px
 │   │   ├── polish.css   тон, типографика, структура
+│   │   ├── layouts.css  планшетная вёрстка основных страниц, 601–1199 px
 │   │   ├── scale.css    пропорциональный масштаб, создаёт команда
 │   │   ├── main.jsx     вход в браузере, порядок подключения стилей
 │   │   ├── App.jsx      выбор страницы по адресу
@@ -55,8 +56,9 @@ syntonia-lab/
 | 4 | `mobile.css` | телефонная вёрстка, `@media (max-width: 860px)` | вручную |
 | 5 | `polish.css` | тон, типографика, структура (lab-v25) | вручную |
 | 6 | `scale.css` | масштаб между опорными ширинами | `npm run scale:fit` |
-| 7 | `interactive/styles/motion.css` | базовое движение | вручную |
-| 8 | `interactive/navigation/site-links.css` | якоря, сообщения, появление страницы | вручную |
+| 7 | `layouts.css` | планшетная вёрстка семи основных страниц, 601–1199 px | вручную |
+| 8 | `interactive/styles/motion.css` | базовое движение | вручную |
+| 9 | `interactive/navigation/site-links.css` | якоря, сообщения, появление страницы | вручную |
 
 Стили компонентов (`SiteHeader.css`, `SiteFooter.css`, `MenuPanel.css`, `effects/*.css`, `reader.css`) подключаются из своих компонентов.
 

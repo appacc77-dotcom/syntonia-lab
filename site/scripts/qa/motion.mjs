@@ -86,7 +86,9 @@ function unfinished([from, to]) {
  * Эффекты привязаны к прокрутке, поэтому часть блоков в любой момент законно «в пути».
  * На масштабируемой ширине ошибкой считается только то, чего нет на опорной при той же прокрутке.
  */
-const reference = (w) => (w > 600 && w <= 860 ? 600 : w >= 861 && w < 1440 ? 1440 : null)
+// основные страницы на 601–1199 px не масштабируются: у них своя вёрстка (layouts.css)
+const OWN = ['index', 'method', 'masters', 'practice', 'library', 'booking', 'quiz']
+const reference = (w, page) => (OWN.includes(page) && w > 600 && w < 1200 ? null : w > 600 && w <= 860 ? 600 : w >= 861 && w < 1440 ? 1440 : null)
 
 const browser = await ({ chromium, webkit, firefox })[arg('browser', 'chromium')].launch()
 
@@ -137,8 +139,8 @@ async function walk(name, width, height, interactive) {
 const report = []
 for (const width of WIDTHS) {
   const height = HEIGHT[width] || Math.round(width * 0.7)
-  const ref = reference(width)
   for (const name of PAGES) {
+    const ref = reference(width, name)
     const row = await walk(name, width, height, true)
     if (ref) {
       // та же прокрутка в единицах макета: высота окна опорной ширины пересчитана через масштаб
@@ -158,7 +160,7 @@ const line = (x) => `${x.id}: ${x.flags.join(', ')}${x.text ? ` «${x.text}»` :
 const okHeader = (r) => r.header === 'ок' || r.header === 'страница короткая'
 const okMenu = (r) => r.menu === 'ок' || r.menu === 'кнопки меню нет'
 // на опорных ширинах блоки «в пути» — сведения, а не ошибка
-const bad = report.filter((r) => r.error || (reference(r.width) && r.stuck.length) || r.bottom.length || !okHeader(r) || !okMenu(r))
+const bad = report.filter((r) => r.error || (reference(r.width, r.page) && r.stuck.length) || r.bottom.length || !okHeader(r) || !okMenu(r))
 let md = `# Проверка движения\n\nСтраниц: ${PAGES.length}, ширин: ${WIDTHS.length}. С находками: ${bad.length} из ${report.length}.\n\n`
 md += '| Страница | Ширина | В пути, чего нет на опорной | В пути, как на опорной | Не проявилось внизу | Шапка | Меню |\n|---|---|---|---|---|---|---|\n'
 for (const r of report) md += `| ${r.page} | ${r.width} | ${r.error ? 'ошибка: ' + r.error : r.stuck.length} | ${r.byDesign ?? 'опорная'} | ${r.bottom.length} | ${r.header ?? ''} | ${r.menu ?? ''} |\n`

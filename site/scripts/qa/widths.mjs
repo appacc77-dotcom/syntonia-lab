@@ -234,6 +234,8 @@ function measure({ touch, byDesign }) {
       const b = boxes[j]
       if (b.r.top > a.r.bottom) break
       if (a.fixed !== b.fixed || a.el.contains(b.el) || b.el.contains(a.el)) continue
+      // соседние куски одной строки текста: перенос внутри абзаца, а не наезд
+      if (a.el.parentElement === b.el.parentElement && [a.el, b.el].every((x) => getComputedStyle(x).display === 'inline')) continue
       const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left)
       const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top)
       const pair = [a.el, b.el].map((x) => x.closest('[data-node]')?.getAttribute('data-node') || '')
@@ -303,8 +305,10 @@ const newContext = (v) => browser.newContext({ viewport: { width: v.w, height: v
 /**
  * Опорная ширина полосы: внутри полосы вёрстка одна и та же и только масштабируется (scripts/scale-fit.mjs),
  * поэтому переносы строк обязаны совпадать с опорной шириной. null — полоса без масштаба, сверять не с чем.
+ * У основных страниц на 601–1199 px своя вёрстка (layouts.css), масштаб начинается с 1200.
  */
-export const reference = (w) => (w > 600 && w <= 860 ? 600 : w >= 861 && w < 1440 ? 1440 : null)
+const OWN = ['index', 'method', 'masters', 'practice', 'library', 'booking', 'quiz']
+export const reference = (w, page) => (OWN.includes(page) && w > 600 && w < 1200 ? null : w > 600 && w <= 860 ? 600 : w >= 861 && w < 1440 ? 1440 : null)
 const refLines = new Map()
 async function linesAt(name, w) {
   const key = `${name}@${w}`
@@ -325,10 +329,10 @@ for (const v of viewports) {
       const file = `${name.replace('/', '_')}-${v.w}.jpg`
       const data = await check(context, name, v, SHOTS ? file : null)
       const { lines, ...rest } = data
-      if (reference(v.w) === null) refLines.set(`${name}@${v.w}`, lines)
+      if (reference(v.w, name) === null) refLines.set(`${name}@${v.w}`, lines)
       // переносы, не совпавшие с опорной шириной
       const wraps = []
-      const ref = reference(v.w)
+      const ref = reference(v.w, name)
       if (ref) {
         const base = await linesAt(name, ref)
         for (const [key, line] of Object.entries(lines)) {

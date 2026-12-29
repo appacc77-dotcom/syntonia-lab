@@ -34,6 +34,11 @@ export const DESIGN = 1440
 export const FROM = 861
 /** Ширина, на которой мобильный слой выглядит собранно; шире неё он пропорционально увеличивается. */
 export const PHONE = 600
+/** Страницы со своей планшетной вёрсткой: data-node у main, тот же список в src/layouts.css. */
+export const LAYOUTS = [951, 9023, 2692, 5008, 3199, 8230, 5950]
+const OWN = `:is(${LAYOUTS.map((n) => `[data-node='${n}']`).join(', ')})`
+/** Последняя ширина планшетной вёрстки (layouts.css): до неё они не масштабируются. */
+export const TABLET = 1199
 /** Шаг ступеней, px. */
 export const STEP = 4
 
@@ -46,8 +51,13 @@ let css = `/* Создан командой npm run scale:fit, руками не
    --page-zoom-back  обратный коэффициент для того, что должно остаться в своём размере */
 @media (min-width: ${PHONE + 1}px) and (max-width: ${DESIGN - 1}px) {
   /* читалка не меняется: в ней текст книги, а не макет */
-  main:not(.reader), main.reader > .site-footer { zoom: var(--page-zoom); }
-  main:not(.reader) > .site-header-place { zoom: var(--page-zoom-back); }
+  main:not(.reader, ${OWN}), main.reader > .site-footer { zoom: var(--page-zoom); }
+  main:not(.reader, ${OWN}) > .site-header-place { zoom: var(--page-zoom-back); }
+}
+@media (min-width: ${TABLET + 1}px) and (max-width: ${DESIGN - 1}px) {
+  /* страницы со своей планшетной вёрсткой (layouts.css) масштабируются только выше неё */
+  main${OWN} { zoom: var(--page-zoom); }
+  main${OWN} > .site-header-place { zoom: var(--page-zoom-back); }
 }
 `
 const steps = (first, last, base) => {

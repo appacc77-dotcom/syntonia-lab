@@ -26,8 +26,11 @@ export function cardPreview(root) {
   if (!preview) {
     for (const box of root.querySelectorAll('.format-tabs,.voice-track')) {
       const effect = comparison ? query : options[box.matches('.format-tabs') ? 'formats' : 'voices']
+      // Лента отзывов сдвигается при листании, поэтому видимость считаем по её
+      // неподвижному окну. Иначе лента «уходит» с экрана и карточки гаснут.
+      const frame = box.matches('.voice-track') ? box.parentElement : box
       groups.push({
-        box, anchor: box, items: [box], card: true,
+        box: frame, anchor: frame, items: [frame], card: true,
         paint(t) {
           if (t >= .999) return this.clear()
           box.dataset.sample = effect

@@ -1,0 +1,377 @@
+/* Планшетная вёрстка семи основных страниц (номера из Figma: 951 главная, 9023 метод,
+   2692 мастера, 5008 практики, 3199 библиотека, 8230 запись, 5950 тест; тот же список в scripts/scale-fit.mjs).
+   Масштаба нет: у каждой полосы свои колонки и настоящий размер шрифта.
+   Планшет стоя   601–860   опорный кадр 820, поля 40
+   Планшет лёжа   861–1199  опорные кадры 1024 и 1080, поля 48
+   Телефон (до 600) и компьютер (от 1200) этот файл не трогает.
+   Остальные страницы на этих ширинах масштабирует scale.css. Описание: docs/RESPONSIVE.md */
+
+/* ================= ОБА ПЛАНШЕТА ================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  :root { --g: 48px; --gap: 24px; --h1: 56px; --h2: 40px; --h3: 25px; }
+
+  main#main#main:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950']) {
+    :is([class^='w-['], [class*=' w-[']) { max-width: 100%; }
+    .flex-row > *, .flex-col > * { min-width: 0; }
+
+    /* --- размеры текста --- */
+    :is([class*='text-[64px]'], [class*='text-[65px]'], [class*='text-[75px]']) { font-size: var(--h1); line-height: 1.12; }
+    [class*='text-[48px]'] { font-size: var(--h2); line-height: 1.25; }
+    :is([class*='text-[43px]'], [class*='text-[44px]'], [class*='text-[38px]']):not([class*='Vibes']) { font-size: 34px; line-height: 1.3; }
+    [class*='text-[29px]'] { font-size: var(--h3); line-height: 1.35; }
+    [class*='text-[20px]'] { font-size: 18px; line-height: 1.65; }
+    [class*='text-[24px]'] { font-size: 21px; line-height: 1.5; }
+    :is([class*='text-[13px]'], [class*='text-[12px]']) { font-size: 14px; line-height: 21px; }
+    [class*='text-[11px]'] { font-size: 13px; line-height: 20px; }
+    :is(h1, h2, h3, p, span, a):not([class*='Vibes'], .justify-center > *, .site-header *, .site-footer *)[class*='nowrap'] { white-space: normal; }
+    .flex-row.justify-center.items-center:is([class*='py-space-s'], [class*='no-underline'], [class*='py-1']) > :is(p, span, a) { white-space: nowrap; }
+
+    /* стрелка в кнопке не сжимается и не наезжает на подпись */
+    .flex-row.justify-center.items-center:not([class*='max-w-[14px]'], .practice-arrow):has(> [class*='max-w-[14px]']) { width: auto; }
+    :is([class*='max-w-[14px]'], [class*='max-w-[17px]'], [class*='max-w-[21px]']) { flex: none; width: 14px; }
+    .flex-row:has(> [class*='max-w-[14px]']) > :is(p, a, span) { flex: none; white-space: nowrap; }
+
+    :is(h1, h2, h3, .items-center.flex-col > p) { text-wrap: balance; }
+    :is(p, li) { text-wrap: pretty; }
+    [data-node='1183'] { text-wrap: balance; }
+    :is([data-node='2712'], [data-node='3248'], [data-node='5956'], [data-node='1034'] > p, [data-node='5169'] > p)[class] { white-space: nowrap; flex: none; }
+    :is([data-node='3247'], [data-node='1034'], [data-node='5169']) { width: auto; }
+    :is([data-node='1013'] > a, [data-node='1053']) { width: auto; }
+    :is([data-node='1013'] > a, [data-node='1053']) > :is(p, span) { flex: none; }
+    /* Safari: блоки из макета шириной впритык к тексту, строка там на долю пикселя длиннее и переносится */
+    [data-node='2716'] :is(h2, h3), [data-node='5799'][class], [data-node='3258'][class] { white-space: nowrap; flex: none; }
+    [data-node='2716'] div:has(> :is(h2, h3)) { width: auto; flex: none; }
+    .flex-col.items-start[class*='w-['] > p:has(> br):not([class*='flex-1']) { width: calc(100% + 6px); max-width: none; margin-right: -6px; }
+    [data-node='2723'], [data-node='2723'] > p, [data-node='2716'] .items-start > p { width: 100%; max-width: 100%; }
+    :is([data-node='1017'], [data-node='1055'], [data-node='3249']) { flex: none; width: 19px; }
+
+    /* --- поля секций --- */
+    :is([data-node='966'], [data-node='971'], [data-node='1005'], [data-node='1022'], [data-node='1038'], [data-node='1059'], [data-node='1084'],
+      [data-node='1107'], [data-node='1184'], [data-node='1254'], [data-node='1273'], [data-node='5009'], [data-node='5042'], [data-node='5155'],
+      [data-node='5173'], [data-node='5422'], [data-node='5671'], [data-node='5790'], [data-node='9024'], [data-node='9028'], [data-node='9046'],
+      [data-node='2819'], [data-node='3200'], [data-node='3210'], [data-node='3225'], [data-node='3243'], [data-node='8231'], [data-node='8236']) {
+      padding-inline: var(--g);
+    }
+    :is([data-node='1060'], [data-node='1062'], [data-node='1062'] > *, [data-node='1111'], [data-node='1185'], [data-node='1186'], [data-node='9047'], [data-node='5156']) { padding-inline: 0; }
+    :is([data-node='955'], [data-node='5010']) { left: var(--g); }
+    .site-footer-inner > * { margin-inline: var(--g); max-width: none; }
+
+    /* ======== ГЛАВНАЯ ======== */
+    /* «Когда нужен не просто разговор»: заголовок и список рядом */
+    [data-node='972'] { flex-direction: row; align-items: center; gap: var(--gap); padding-block: 88px; min-height: 0; }
+    [data-node='971'] { min-height: 0; }
+    [data-node='973'] { flex: 1 1 46%; }
+    [data-node='984'] { flex: 1 1 54%; min-height: 0; gap: 24px; }
+    [data-node='984'] > * { width: 100%; max-width: none; min-height: 0; }
+    [data-node='984'] .bg-accent-muted { width: 100%; }
+    [data-node='984'] .flex-row { align-items: flex-start; }
+    [data-node='984'] .flex-row > :first-child { flex: 0 0 48px; line-height: 52px; }
+    [data-node='976'] { width: auto; flex-wrap: wrap; align-items: center; }
+
+    /* основатель: фото слева, карточка справа */
+    [data-node='1038'] { padding-block: 88px; min-height: 0; }
+    [data-node='1040'] { flex-direction: row; align-items: stretch; max-width: 100%; }
+    [data-node='1041'] { flex: 0 0 42%; max-width: none; min-height: 480px; border-radius: 12px 0 0 12px; background-size: auto 108% !important; background-position: 56% 0 !important; }
+    [data-node='1042'] { flex: 1; max-width: none; min-height: 480px; padding: 40px; border-radius: 0 12px 12px 0; }
+    [data-node='1043'], [data-node='1044'] { max-width: 100%; width: 100%; align-items: flex-start; }
+    [data-node='1046'] { width: auto; justify-content: flex-start; flex-wrap: wrap; margin: 0; }
+    [data-node='1052'] { font-size: 34px; line-height: 1.35; }
+    [data-node='1045'] { text-align: left; }
+
+    /* «Как проходит работа»: текст и рисунок чередуются */
+    [data-node='1062'] { gap: 40px; }
+    :is([data-node='1063'], [data-node='1070'], [data-node='1077']) { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; min-height: 0; }
+    :is([data-node='1064'], [data-node='1072'], [data-node='1078']) { flex: 1 1 50%; min-height: 0; padding: 0; }
+    :is([data-node='1069'], [data-node='1071'], [data-node='1083']) { flex: 1 1 50%; max-width: none; min-height: 320px; background-size: auto 100% !important; background-position: 94% 0 !important; background-repeat: no-repeat !important; }
+    [data-node='1071'] { background-position: 4% 0 !important; }
+    [data-node='1083'] { background-size: auto 157% !important; background-position: 84% 43% !important; }
+    [data-node='1059'] { min-height: 0; padding-block: 88px; }
+    [data-node='1060'] { width: auto; min-height: 0; align-self: center; justify-content: center; margin-bottom: 56px; }
+
+    /* «С чего начать» */
+    [data-node='1088'] { flex-direction: row; align-items: stretch; min-height: 0; }
+    [data-node='1089'] { flex: 1 1 50%; max-width: none; padding: 40px 32px 40px 0; justify-content: center; }
+    [data-node='1089'] > * { max-width: 100%; }
+    [data-node='1096'] { width: 100%; flex-wrap: wrap; gap: 12px; }
+    [data-node='1105'] { flex: 1 1 50%; max-width: none; min-height: 480px; border-radius: 12px; padding: 32px; }
+    [data-node='1106'] { font-size: 34px; line-height: 1.35; }
+
+    /* форматы */
+    [data-node='1183'] { text-align: center; white-space: normal !important; }
+    .format-counter { top: auto; bottom: 16px; }
+    .format-stage { min-height: 380px; }
+
+    /* голоса: видна одна карточка целиком и край следующей */
+    .voice-track { --voice-step: calc(var(--voice) + 24px); --voice: 78%; gap: 24px; }
+    /* лента уходит за правый край экрана, а не обрывается на поле */
+    div:has(> .voice-track) { width: auto; max-width: none; align-self: stretch; margin-right: calc(-1 * var(--g)); }
+    [role='region']:has(.voice-track) { overflow: visible; }
+    .voice-card { width: var(--voice); min-height: 0; padding: 36px; }
+    [data-node='1184'], [data-node='1185'] { min-height: 0; }
+
+    /* «То, что важно понять» */
+    [data-node='1277'], [data-node='1279'], [data-node='1278'] { min-height: 0; padding: 0; width: 100%; max-width: 100%; }
+    [data-node='1280'] { width: 100%; max-width: 100%; font-size: var(--h2); line-height: 1.25; }
+    [data-node='1280'] { min-height: 0; }
+
+    /* ======== ПРАКТИКИ ======== */
+    :is([data-node='5044'], [data-node='5175'], [data-node='5424'], [data-node='5673'], [data-node='5791']) > * { max-width: 100%; text-align: center; white-space: normal; }
+    .practice-track { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 20px; }
+    .practice-track::-webkit-scrollbar { display: none; }
+    :is([data-node='5043'], [data-node='5048']) { overflow: visible !important; }
+    .practice-track { width: calc(100% + var(--g)); max-width: none; padding-right: var(--g); }
+    .practice-slide { width: 268px; max-width: none; scroll-snap-align: start; }
+    .practice-slide .flex-row p { white-space: nowrap; }
+    .practice-arrow { display: none; }
+    /* пары карточек: фото сверху, текст снизу */
+    .flex-row:has(> .flex-row[class*='max-w-[624px]']) { flex-direction: row; justify-content: center; align-items: stretch; gap: var(--gap); }
+    .flex-row[class*='max-w-[624px]'] { flex: 1 1 0; flex-direction: column; max-width: none; }
+    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[236px]'] { max-width: none; width: 100%; flex: none; min-height: 250px; border-radius: 12px 12px 0 0; background-size: cover !important; background-position: center 25% !important; }
+    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] { max-width: none; width: 100%; flex: 1; min-height: 0; padding: 24px; gap: 20px; }
+    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] :is(p, h2, h3):not([class*='max-w-[']) { max-width: 100%; }
+    .flex-row[class*='max-w-[624px]'] .flex-row[class*='max-w-[324px]'] { max-width: 100%; }
+    .flex-row[class*='max-w-[324px]'] > [class*='w-[201'] { flex: none; margin-inline: auto; }
+    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] > :last-child { margin-top: auto; width: 100%; flex-direction: row; flex-wrap: nowrap; justify-content: space-between; align-items: center; }
+    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] [class*='Literata'] { font-size: 23px; line-height: 31px; }
+    /* последняя карточка без пары: лежит горизонтально на всю ширину */
+    .flex-row[class*='max-w-[624px]']:only-child { flex-direction: row; }
+    .flex-row[class*='max-w-[624px]']:only-child > [class*='max-w-[388px]'] { justify-content: center; }
+    .flex-row[class*='max-w-[624px]']:only-child > [class*='max-w-[388px]'] > :last-child { margin-top: 0; }
+    .flex-row[class*='max-w-[624px]']:only-child > [class*='max-w-[236px]'] { flex: 0 0 calc(50% - 12px); min-height: 330px; border-radius: 12px 0 0 12px; }
+    a[class*='py-[5.86px]'] { width: auto; max-width: none; min-height: 44px; padding-inline: 18px; flex: none; align-items: center; }
+    .practice-slide a[class*='py-[5.86px]'] { align-self: flex-start; padding-inline: 14px; }
+    a[class*='py-[5.86px]'] > p { font-size: 15px; line-height: 22px; white-space: nowrap; flex: none; }
+    a[class*='py-[5.86px]'] > [class*='max-w-[10.25px]'] { flex: none; width: 10px; }
+
+    :is([data-node='5793'], [data-node='5807']) br { display: none; }
+
+    /* пакеты */
+    [data-node='5676'] { flex-direction: row; gap: 20px; align-items: stretch; }
+    [data-node='5676'] > * { flex: 1 1 0; max-width: none; padding: 28px 24px; }
+    [data-node='5676'] > * > * { max-width: 100%; }
+    [data-node='5676'] .bg-thread { width: 100%; }
+    [data-node='5676'] > * > .items-start.gap-space-s > *, [data-node='5676'] [style*='width'] { width: 100% !important; white-space: normal; }
+    [data-node='5676'] li, [data-node='5676'] li * { white-space: normal !important; }
+    :is([data-node='5703'], [data-node='5738'], [data-node='5781']) { width: 100%; gap: 14px; align-items: baseline; }
+    :is([data-node='5703'], [data-node='5738'], [data-node='5781']) > p { white-space: nowrap; }
+    :is([data-node='5703'], [data-node='5738'], [data-node='5781']) > :last-child { font-size: 19px; }
+    :is([data-node='5706'], [data-node='5741'], [data-node='5784']) { margin-top: auto; }
+    [data-node='5807'] * { width: auto !important; max-width: 100%; white-space: normal !important; }
+
+    /* ======== МАСТЕРА ======== */
+    [data-node='2819'] { min-height: 0; }
+    [data-node='2820'] { flex-flow: row wrap; gap: 32px var(--gap); min-height: 0; }
+    [data-node='2821'] { flex: 1 1 100%; max-width: none; flex-direction: row; gap: 40px; min-height: 0; align-items: flex-start; }
+    [data-node='2821'] > * { flex: 1 1 50%; max-width: none; width: auto !important; height: auto; }
+    :is([data-node='2824'], [data-node='2835'], [data-node='2846']) { flex: 1 1 0; max-width: none; }
+    :is([data-node='2825'], [data-node='2836'], [data-node='2847']) { max-width: none; background-size: cover !important; background-position: center 30% !important; }
+    :is([data-node='2826'], [data-node='2837'], [data-node='2848']), :is([data-node='2826'], [data-node='2837'], [data-node='2848']) > * { max-width: none; }
+    :is([data-node='2828'], [data-node='2839'], [data-node='2850']) { height: auto; }
+
+    /* ======== БИБЛИОТЕКА ======== */
+    [data-node='3211'], [data-node='3226'] { flex-direction: row; gap: 48px; align-items: stretch; min-height: 0; }
+    :is([data-node='3210'], [data-node='3225']) { min-height: 0; padding-block: 88px; }
+    [data-node='3212'] { flex: 0 0 42%; max-width: none; background-size: cover !important; background-position: center !important; }
+    [data-node='3213'] { flex: 1; max-width: none; min-height: 0; padding-block: 8px; }
+    [data-node='3227'] { flex: 0 0 40%; max-width: none; justify-content: center; }
+    [data-node='3231'] { flex: 1; max-width: none; }
+    [data-node='3232'] { top: auto; bottom: 16px; width: auto; min-height: 0; }
+    [data-node='3232'] > * { width: auto; }
+    [data-node='3253'] { min-height: 0; gap: var(--gap); }
+    [data-node='3253'] > *, [data-node='3253'] > * > * { max-width: none; min-height: 0; }
+    [data-node='3253'] > * > :first-child { min-height: 220px; }
+    [data-node='3253'] [class*='h-15'] { height: auto; min-height: 63px; }
+    [data-node='3253'] .border-box, [data-node='3253'] .flex-row { width: auto; }
+    :is([data-node='3261'], [data-node='3274'], [data-node='3287'], [data-node='3300'], [data-node='3237']) { width: auto; min-height: 44px; padding-inline: 14px; margin-top: auto; }
+    [data-node='3253'] > * > :last-child { flex: 1; }
+
+    /* ======== ЗАПИСЬ ======== */
+    [data-node='8237'], [data-node='8236'] { min-height: 0; }
+    [data-node='8238'] { flex-direction: row; align-items: center; }
+    [data-node='8242'] { flex-direction: row; align-items: flex-start; gap: 40px; min-height: 0; }
+    [data-node='8243'] { flex: 0 0 43%; max-width: none; min-height: 0; gap: 0; }
+    [data-node='8320'] { flex: 1 1 0; width: auto; max-width: none; min-height: 0; }
+    [data-node='8320'] :is(p, div, form, h2):not([class*='max-w-[']) { max-width: 100%; }
+    [data-node='8332'], [data-node='8332'] > p, [data-node='8335'] { width: 100%; max-width: 100%; }
+    .booking-format .gap-space-s p { white-space: nowrap; }
+    [data-node='8360'] { width: auto; }
+    [data-node='8360'] > p { white-space: nowrap; }
+    .booking-format { min-height: 0; max-width: none; padding: 20px 16px; gap: 12px; }
+    .booking-format > p:first-child { flex: 0 0 40px; width: 40px; font-size: 34px; line-height: 34px; }
+    .booking-format > div:not(.bg-border) { flex: 1; min-height: 0; }
+    .booking-format-layer { position: static; min-height: 0; }
+    .booking-format-layer > div { min-height: 0; width: auto; gap: 8px; }
+    .booking-format-layer.opacity-0 { display: none; }
+    .booking-format h3, .booking-format h2 { font-size: 22px; line-height: 28px; padding-right: 36px; }
+    .booking-format p[class*='text-[20px]'] { font-size: 16px; line-height: 24px; }
+    .booking-format > div > .transition-opacity:not(.booking-format-layer) { top: 16px; right: 16px; left: auto; width: 32px; height: 32px; }
+    .booking-format > .bg-border { width: 100%; }
+    .booking-panels { height: auto !important; max-width: none; }
+    .booking-panels > * { position: static; }
+    .booking-panels > .opacity-0 { display: none; }
+    /* длинные пункты списков переносятся внутри колонки */
+    .booking-panels div:has(> ul) { width: 100% !important; }
+    .booking-panels li, .booking-panels li * { white-space: normal !important; }
+    /* итог теста: «Пройти заново» одной строкой */
+    [class~='w-[129px]'][class~='bg-accent'] { width: auto; min-width: 129px; }
+    [class~='w-[129px]'][class~='bg-accent'] p { white-space: nowrap; flex: none; }
+    [data-node='8319'] { display: none; }
+    :is(input, textarea) { font-size: 16px; }
+
+    /* тени пакетов не срезаются краем блока */
+    :is([data-node='5672'], [data-node='5672'] > div) { overflow: visible !important; }
+
+    /* ======== ТЕСТ ======== */
+    :is([data-node='5951'], [data-node='5952'], [data-node='5953'], [data-node='5970'], [data-node='5971'], [data-node='5979']) { flex-shrink: 0; min-height: fit-content; height: auto; overflow: visible; }
+    [data-node='5954'] { width: auto; }
+    [data-node='5982'] > * { min-height: 46px; align-items: center; }
+    [data-node='5982'] { gap: 6px; min-height: 0; }
+    :is([data-node='5957'], [data-node='5958'], [data-node='5962'], [data-node='5966']) { width: auto; }
+    :is([data-node='5961'], [data-node='5965'], [data-node='5969']) { white-space: nowrap; }
+    [data-node='6012'] > * { min-height: 44px; align-items: center; }
+  }
+}
+
+/* ================= ПЛАНШЕТ ЛЁЖА: 1024 и 1080 ================= */
+@media (min-width: 861px) and (max-width: 1199px) {
+  main#main#main:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950']) {
+    [data-node='973'] { padding-right: 16px; }
+    /* форматы: пять колонок, номер над названием */
+    .format-tab-active { width: 244px; }
+    .format-tab-idle { flex: 1 1 0; width: auto; padding-inline: 10px; }
+    .format-tab-idle > .flex-row:nth-last-child(2) { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .format-tab-idle > .flex-row { width: 100%; }
+    .format-tab-idle :is(h3, p)[class*='Literata'] { font-size: 17px; line-height: 23px; }
+
+    /* библиотека на главной: книги слева, текст справа и не поверх них */
+    [data-node='1254'] { background-position: 100% 50% !important; background-size: auto 100% !important; }
+    [data-node='1256'] { width: 400px; max-width: 400px; margin-left: auto; }
+
+    /* «То, что важно понять»: заголовок слева, вопросы справа */
+    [data-node='1274'] { gap: 40px; }
+    [data-node='1275'] { flex: 0 0 36%; gap: 28px; }
+    [data-node='1276'] { min-height: 0; gap: 24px; }
+    [data-node='1288'] { flex: 1; max-width: none; }
+
+    /* мастера: лицо не закрыто текстом */
+    [data-node='2694'] { flex: 0 0 48%; }
+    [data-node='2694']::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgb(30 22 12 / 0.7), rgb(30 22 12 / 0.45) 50%, transparent 88%); }
+    [data-node='2695'] { position: relative; z-index: 1; }
+    [data-node='2714'] { flex: 1; width: auto; }
+    [data-node='2715'] { width: 100%; background-size: cover !important; }
+    [data-node='2697'] { font-size: 46px; }
+    [data-node='2698'], [data-node='2699'] { max-width: 250px; font-size: 19px; }
+    [data-node='2695'] { padding-inline: var(--g); }
+  }
+}
+
+/* ================= ПЛАНШЕТ СТОЯ: 820 ================= */
+@media (min-width: 601px) and (max-width: 860px) {
+  :root { --g: 40px; --gap: 20px; --h1: 48px; --h2: 34px; --h3: 22px; }
+
+  main#main#main:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950']) {
+    .items-center.flex-col > .flex-row { align-self: stretch; }
+    :is([data-node='971'], [data-node='1038'], [data-node='1005'], [data-node='1084'], [data-node='1107']) { padding-block: 0; }
+    [data-node='972'] { padding-block: 72px; }
+    [data-node='1005'], [data-node='1038'], [data-node='1084'], [data-node='1107'] { padding-block: 72px; }
+    [data-node='984'] .flex-row > :last-child { font-size: 20px; line-height: 28px; }
+
+    [data-node='1041'], [data-node='1042'] { min-height: 420px; }
+    [data-node='1041'] { flex-basis: 40%; }
+    [data-node='1042'] { padding: 32px; }
+    [data-node='1052'] { font-size: 28px; }
+
+    :is([data-node='1069'], [data-node='1071'], [data-node='1083']) { min-height: 270px; }
+    [data-node='1105'] { min-height: 460px; }
+    [data-node='1106'] { font-size: 26px; }
+
+    /* форматы: список строк, название слева, время и цена справа */
+    .format-stage { min-height: 320px; }
+    .format-tabs > * { gap: 0; }
+    .format-tab-active { margin-bottom: 8px; }
+    .format-tab-active > a { width: auto; }
+    .format-tab-idle { flex-direction: row; align-items: center; padding: 16px 12px; }
+    .format-tab-idle > .flex-row { width: auto; }
+    .format-tab-idle > :last-child { padding-left: 0; flex: none; }
+
+    /* библиотека на главной: фото целиком, текст под ним */
+    [data-node='1254'] { padding-block: 440px 64px; min-height: 0; background-color: #FBF8F1; background-size: 100% auto !important; background-position: 0 0 !important; background-repeat: no-repeat !important; }
+    [data-node='1254']::before { background: linear-gradient(to bottom, transparent 320px, #FBF8F1 445px); }
+    [data-node='1255'], [data-node='1256'], [data-node='1263'], [data-node='1263'] > * { width: 100%; max-width: 100%; align-items: flex-start; }
+    [data-node='1256'] { gap: 20px; }
+
+    /* «То, что важно понять»: заголовок и кнопка в строку, вопросы во всю ширину */
+    [data-node='1274'] { flex-direction: column; gap: 32px; }
+    [data-node='1275'] { width: 100%; max-width: none; flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    [data-node='1276'] { max-width: 420px; gap: 20px; }
+    [data-node='1288'] { max-width: none; width: 100%; }
+
+    /* практики */
+    .practice-slide { width: 270px; }
+    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[236px]'] { min-height: 220px; }
+    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] { padding: 20px; }
+    .flex-row[class*='max-w-[624px]']:only-child > [class*='max-w-[236px]'] { flex-basis: calc(50% - 10px); }
+    /* пакеты: два в ряд, полный пакет во всю ширину со списком в две колонки */
+    [data-node='5676'] { flex-wrap: wrap; }
+    [data-node='5676'] > * { flex: 1 1 calc(50% - 10px); }
+    [data-node='5747'] { flex-basis: 100%; }
+    [data-node='5763'] { display: block; width: 100%; max-width: none; columns: 2; column-gap: 32px; }
+    [data-node='5763'] > * { break-inside: avoid; margin-bottom: 8px; }
+
+    /* метод */
+    [data-node='9047'] { padding: 0; }
+    [data-node='9051'] { flex-flow: row nowrap; }
+
+    /* мастера: портрет справа, текст слева, под ними раскрывающийся рассказ */
+    [data-node='2694'] { min-height: 700px; padding: 120px var(--g) 40px; justify-content: flex-end; background-size: cover, auto 118% !important; background-position: center, 58% 0 !important; }
+    [data-node='2694']::before { background: linear-gradient(to right, rgb(30 22 12 / 0.66), rgb(30 22 12 / 0.12) 62%, transparent); }
+    [data-node='2695'] { padding: 0; }
+    [data-node='2698'], [data-node='2699'] { max-width: 300px; }
+    [data-node='2714'] { padding: 32px var(--g) 40px; }
+    [data-node='2715'] { width: 100%; max-width: none; padding: 32px; }
+    [data-node='2716'], [data-node='2716'] * { max-width: 100%; }
+    [data-node='2716'] > *, [data-node='2716'] > * > *, [data-node='2716'] > * > * > * { width: 100%; }
+    :is([data-node='2826'], [data-node='2837'], [data-node='2848']) h3 { font-size: 20px; line-height: 26px; }
+
+    /* библиотека */
+    [data-node='3211'], [data-node='3226'] { gap: 32px; }
+    [data-node='3212'], [data-node='3227'] { flex-basis: 40%; }
+    [data-node='3231'] { min-height: 380px; }
+    [data-node='3245'] { flex-direction: row; justify-content: space-between; align-items: center; }
+    [data-node='3247'] { flex: none; width: auto; }
+    [data-node='3253'] { display: grid; grid-template-columns: 1fr 1fr; gap: 32px var(--gap); }
+
+    /* запись */
+    [data-node='8242'] { gap: 28px; }
+    .booking-format { padding: 18px 12px; gap: 8px; }
+    .booking-format > p:first-child { max-width: none; }
+    .booking-format h3, .booking-format h2 { font-size: 20px; line-height: 26px; }
+
+    :is([data-node='1035'], [data-node='1037'], [data-node='5170'], [data-node='5172']) { white-space: nowrap; }
+    :is([data-node='1034'], [data-node='5169']) { flex: none; width: auto; }
+
+    /* подвал: как на компьютере, а не столбиком */
+    .site-footer-top { flex-wrap: nowrap; }
+    .site-footer-brand { width: auto; }
+    .site-footer-bottom { flex-direction: column; gap: 12px; }
+    .site-footer-bottom ul { flex-flow: row wrap; gap: 4px 20px; }
+
+    /* тест */
+    [data-node='5970'] { width: 100%; max-width: 640px; }
+  }
+}
+
+/* ================= УЗКИЙ ПЛАНШЕТ ЛЁЖА ================= */
+/* пять форматов в ряд: на 1024 и шире подписи помещаются без поправки */
+@media (min-width: 861px) and (max-width: 999px) {
+  main#main#main:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950']) {
+    /* мастера: самый длинный пункт (03) не заходит под кнопку */
+    [data-node='2716'] { height: auto; min-height: 620px; }
+    .format-tab-active { width: 228px; padding-inline: 10px; }
+    .format-tab-idle { padding-inline: 7px; }
+    .format-tab-idle :is(h3, p)[class*='Literata'] { font-size: 14px; line-height: 20px; }
+    .format-tab-idle > :last-child { padding: 0; }
+    .format-tab-idle > :last-child, .format-tab-idle > :last-child > * { flex-wrap: wrap; gap: 6px; }
+    .format-tab-idle > :last-child p { font-size: 13px; white-space: nowrap; }
+  }
+}
