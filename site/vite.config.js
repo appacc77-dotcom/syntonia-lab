@@ -3,6 +3,7 @@
 // Мультистраничная сборка: каждый маршрут из data/routes.json — отдельный HTML-вход.
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { brSpace } from './scripts/br-space.mjs'
 import tailwindcss from '@tailwindcss/vite'
 import { existsSync, readFileSync } from 'node:fs'
 import { extname, resolve, sep } from 'node:path'
@@ -26,7 +27,7 @@ const serveBook = (server) => {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), { name: 'book-files', configureServer: serveBook, configurePreviewServer: serveBook }],
+  plugins: [brSpace(), react(), tailwindcss(), { name: 'book-files', configureServer: serveBook, configurePreviewServer: serveBook }],
   build: {
     outDir: 'dist',
     assetsInlineLimit: 0,
