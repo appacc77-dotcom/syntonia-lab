@@ -134,36 +134,36 @@
       "pending": [
         1920
       ],
-      "source": "5ecd65e74b8c0a52632d56de9cb25aca2f7d570a6b6eedba75dacaa10e974e25",
+      "source": "3593654a23b59d6af078b05457d1776f424de36088037139592c5c9cdd55eafa",
       "frames": [
         {
           "width": 1440,
-          "height": 9158,
+          "height": 9093,
           "name": "Практики 1440 · golden (эталон)"
         },
         {
           "width": 390,
-          "height": 18609,
+          "height": 18502,
           "name": "Практики 390 · телефон"
         },
         {
           "width": 820,
-          "height": 10874,
+          "height": 10801,
           "name": "Практики 820 · планшет стоя"
         },
         {
           "width": 1024,
-          "height": 10872,
+          "height": 10807,
           "name": "Практики 1024 · планшет лёжа"
         },
         {
           "width": 1080,
-          "height": 10872,
+          "height": 10807,
           "name": "Практики 1080 · планшет лёжа"
         },
         {
           "width": 1920,
-          "height": 9226,
+          "height": 9161,
           "name": "Практики 1920 · большой экран"
         }
       ]
