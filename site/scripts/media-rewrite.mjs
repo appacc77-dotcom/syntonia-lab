@@ -9,7 +9,10 @@ import postcss from 'postcss'
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const variants = JSON.parse(readFileSync(join(SITE, 'data/media-variants.json'), 'utf8'))
-const MOBILE = '(max-width: 860px)'
+// Телефонные копии (до 1080 px) отдаются только до 600 px. Планшет в книжной ориентации показывает
+// ту же вёрстку увеличенной (scripts/scale-fit.mjs, PHONE), и на его экране им не хватает чёткости.
+const PHONE = 600
+const MOBILE = `(max-width: ${PHONE}px)`
 const escCss = (s) => s.replace(/([./])/g, '\\$1')
 
 /** Исходное имя → копия для компьютера: одинаково в HTML, JS и CSS (включая экранированные классы). */
@@ -81,7 +84,7 @@ export function patchHtml(html, prefix) {
     if (/^img-(dcecf0bcc4|8bc9d6245a)-/.test(m[1])) continue // кнопки и подвал
     const mobile = m[1].replace(/-d\.webp$/, '-m.webp')
     preload = `    <link rel="preload" as="image" href="${prefix}assets/${mobile}" media="${MOBILE}" fetchpriority="high" />\n` +
-      `    <link rel="preload" as="image" href="${prefix}assets/${m[1]}" media="(min-width: 860.02px)" fetchpriority="high" />\n`
+      `    <link rel="preload" as="image" href="${prefix}assets/${m[1]}" media="(min-width: ${PHONE}.02px)" fetchpriority="high" />\n`
     break
   }
   return html

@@ -47,3 +47,10 @@ main [data-node][class~="text-accent-muted"][class~="text-[11px]"] { color: var(
 @media (min-width: 861px) {
   main :is([data-node="5361"], [data-node="5610"]) { justify-content: center; }
 }
+
+/* Подтверждение покупки: корневой блок в макете задан жёсткой шириной 1440 px.
+   В полосе масштаба страница бывает на 1–5 px уже опорной (docs/RESPONSIVE.md), и блок давал
+   прокрутку вбок на 2–3 px. На 1440 px и шире правило ничего не меняет. */
+main#main[data-node='10610'] {
+  max-width: 100%;
+}
