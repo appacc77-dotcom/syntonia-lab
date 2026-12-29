@@ -64,55 +64,79 @@ main#main[data-node='10610'] {
   }
 }
 
-/* Практики, карточки пакетов (lab-v32): название, цена, срок, кнопка, затем список. Порядок один на всех ширинах.
-   От 601 px строки соседних карточек стоят на общих линиях (subgrid). Без subgrid остаётся обычный столбец. */
-main#main [data-node='5676'] > * > :nth-child(1) { order: 1; }
+/* Практики, карточки пакетов: название, цена, срок, кнопка, затем список. Порядок один на всех ширинах.
+   Список свёрнут, открывается строкой «7 практик» (interactive/components/PackageCards.jsx).
+   --package-head: общая высота шапок соседних карточек, её считает тот же файл. */
+main#main#main#main [data-node='5676'] > * > :nth-child(1) { order: 1; min-height: var(--package-head, 0); }
 main#main [data-node='5676'] > * > :nth-child(7) { order: 2; }
 main#main [data-node='5676'] > * > :nth-child(6) { order: 3; }
-main#main [data-node='5676'] > * > :nth-child(8) { order: 4; margin-top: 0; }
+main#main#main#main [data-node='5676'] > * > :nth-child(8) { order: 4; margin-top: 0; }
 main#main [data-node='5676'] > * > :nth-child(2) { order: 5; }
 main#main [data-node='5676'] > * > :nth-child(3) { order: 6; }
 main#main [data-node='5676'] > * > :nth-child(4) { order: 7; }
 main#main [data-node='5676'] > * > :nth-child(5) { display: none; }
-main#main :is([data-node='5678'], [data-node='5713'], [data-node='5748']) { gap: 16px; min-height: 0; }
+main#main#main#main [data-node='5676'] > * { row-gap: 20px; min-height: 0; align-self: start; }
+main#main :is([data-node='5678'], [data-node='5713'], [data-node='5748']) { gap: 16px; }
 main#main :is([data-node='5703'], [data-node='5738'], [data-node='5781']) { align-items: baseline; white-space: nowrap; }
+main#main :is([data-node='5671'], [data-node='5672'], [data-node='5676']) { min-height: 0; }
+
+main#main#main#main .package-toggle {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  margin-block: -5px;
+  text-align: left;
+  cursor: pointer;
+}
+/* Стрелка: вниз, когда список закрыт, вверх, когда открыт. */
+main#main#main#main .package-toggle > :last-child {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  min-height: 14px;
+  transform: rotate(90deg) !important;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+main#main#main#main .package-toggle[aria-expanded='true'] > :last-child { transform: rotate(-90deg) !important; }
+main#main#main#main .package-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  margin-top: -20px;
+  opacity: 0;
+  transition: grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease-out;
+}
+main#main#main#main .package-panel[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
+main#main .package-panel-inner { min-width: 0; min-height: 0; overflow: hidden; }
+main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min-height: 0; margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  main#main#main#main :is(.package-panel, .package-toggle > :last-child) { transition: none; }
+}
 
 @media (min-width: 601px) {
-  main#main :is([data-node='5671'], [data-node='5672'], [data-node='5676']) { min-height: 0; }
   /* Тень карточек не обрезается краем ряда. */
   main#main :is([data-node='5672'], [data-node='5676']) { overflow: visible; }
-  main#main [data-node='5676'] > * { min-height: 0; max-width: none; }
+  main#main#main#main [data-node='5676'] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  main#main#main#main [data-node='5676'] > * { max-width: none; }
   main#main [data-node='5676'] > * > * { max-width: 100%; }
   main#main [data-node='5676'] .bg-thread { width: 100%; }
   main#main :is([data-node='5679'], [data-node='5714'], [data-node='5749']) { line-height: 39px; }
-
-  @supports (grid-template-rows: subgrid) {
-    main#main [data-node='5676'] {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: repeat(6, auto) 1fr;
-      row-gap: 0;
-      align-items: stretch;
-    }
-    main#main [data-node='5676'] > * {
-      display: grid;
-      grid-row: span 7;
-      grid-template-rows: subgrid;
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 20px;
-    }
-  }
 }
 
 /* Планшет стоя: два пакета рядом, полный под ними во всю ширину. */
 @media (min-width: 601px) and (max-width: 860px) {
-  @supports (grid-template-rows: subgrid) {
-    main#main [data-node='5676'] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: none;
-    }
-    main#main [data-node='5747'] { grid-column: 1 / -1; margin-top: 20px; }
-  }
+  main#main#main#main [data-node='5676'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main#main [data-node='5747'] { grid-column: 1 / -1; }
 }
 
 /* Самые узкие карточки пакетов: цена в одну строку, подпись кнопки не обрезается.

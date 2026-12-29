@@ -94,6 +94,7 @@ body
 | Лента отзывов «Голоса» | `interactive/components/VoiceSlider.jsx`, тексты в `content/voices.js` |
 | Лента практик | `interactive/components/PracticeSlider.jsx`, `practiceCards.jsx` |
 | Раскрывающиеся списки | `interactive/components/Accordion.jsx`, `FounderAccordion.jsx`, вопросы в `content/faq.js` |
+| Карточки пакетов на «Практиках» | `interactive/components/PackageCards.jsx`, вид в `polish.css` |
 | Запись | `interactive/components/BookingForm.jsx`, `BookingFormats.jsx`, `bookingPanels.jsx`; настройки в `data/form-config.json` |
 | Тест | `interactive/components/QuizWizard.jsx`, вопросы в `content/quiz.js` |
 | Читалка | `interactive/reader/BookReaderPage.jsx`, `markdown.js`, `reader.css` |
