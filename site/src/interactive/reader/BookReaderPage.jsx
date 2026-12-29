@@ -214,7 +214,7 @@ export function BookReaderPage() {
   const edge = () => (bar.current?.getBoundingClientRect().height || 0) + 16
   const toBlock = ({ block, shift }) => {
     const node = article.current?.querySelector(`[data-block="${block}"]`)
-    if (node) window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - edge() + (shift || 0) * node.offsetHeight, behavior: 'instant' })
+    if (node) window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - edge() + (shift || 0) * node.getBoundingClientRect().height, behavior: 'instant' })
   }
 
   // смена главы: встаём в начало или на сохранённое место

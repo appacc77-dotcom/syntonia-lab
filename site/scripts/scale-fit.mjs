@@ -39,6 +39,12 @@ export const LAYOUTS = [951, 9023, 2692, 5008, 3199, 8230, 5950]
 const OWN = `:is(${LAYOUTS.map((n) => `[data-node='${n}']`).join(', ')})`
 /** Последняя ширина планшетной вёрстки (layouts.css): до неё они не масштабируются. */
 export const TABLET = 1199
+/** Больше этой ширины страница целиком, вместе с шапкой, увеличивается: на 2560 px вид как на 1920. */
+export const WIDE = 1920
+/** Ширина, на которой увеличение останавливается (коэффициент 2). */
+export const WIDE_MAX = 3840
+/** Шаг ступеней увеличения, px. Коэффициент берётся по нижней ширине ступени: окно не уже WIDE. */
+export const WIDE_STEP = 32
 /** Шаг ступеней, px. */
 export const STEP = 4
 
@@ -46,6 +52,7 @@ const round = (n) => Number(n.toFixed(4))
 let css = `/* Создан командой npm run scale:fit, руками не править. Параметры: scripts/scale-fit.mjs
    Настольный макет ${DESIGN} px пропорционально уменьшается от ${FROM} до ${DESIGN - 1} px.
    Мобильная вёрстка шириной ${PHONE} px пропорционально увеличивается от ${PHONE + 1} до ${FROM - 1} px.
+   Настольный вид ${WIDE} px пропорционально увеличивается от ${WIDE + 1} до ${WIDE_MAX} px (--wide-zoom).
    Описание: docs/RESPONSIVE.md
    --page-zoom       коэффициент страницы
    --page-zoom-back  обратный коэффициент для того, что должно остаться в своём размере */
@@ -69,6 +76,10 @@ const steps = (first, last, base) => {
 }
 steps(PHONE + 1, FROM - 1, PHONE)
 steps(FROM, DESIGN - 1, DESIGN)
+css += `@media (min-width: ${WIDE + 1}px) {\n  /* широкие экраны: увеличивается вся страница, шапка тоже */\n  main { zoom: var(--wide-zoom); }\n  /* то, что лежит в body рядом со страницей; --top и --edge меню измерены в пикселях экрана */\n  .site-menu-panel, .reader-ref-card, #nnotice { zoom: var(--wide-zoom); }\n  .site-menu[data-kind=account] .site-menu-panel { top: calc(var(--top) / var(--wide-zoom)); right: calc(var(--edge) / var(--wide-zoom)); max-height: calc((100dvh - var(--top)) / var(--wide-zoom) - 14px); }\n}\n`
+for (let from = WIDE; from <= WIDE_MAX; from += WIDE_STEP) {
+  css += `@media (min-width: ${Math.max(from, WIDE + 1)}px) { :root { --wide-zoom: ${round(from / WIDE)}; } }\n`
+}
 
 if (process.argv.includes('--check')) {
   if (!existsSync(OUT) || readFileSync(OUT, 'utf8') !== css) {

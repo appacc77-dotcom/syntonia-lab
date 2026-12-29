@@ -413,3 +413,61 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
   main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) .site-footer-bottom { flex-direction: column; gap: 12px; }
   main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) .site-footer-bottom ul { flex-flow: row wrap; gap: 4px 20px; }
 }
+/* Планшет лёжа и малые ноутбуки, 861–1199 px: правки по разбору ширины 1024 (lab-v39) */
+@media (min-width: 861px) and (max-width: 1199px) {
+  main#main#main#main#main [data-node='955'] { margin-left: -64px; }
+  main#main#main#main#main [data-node='5010'] { margin-left: -48px; }
+  main#main#main#main#main [data-node='5009'] { padding-inline: var(--g, 48px); }
+  main#main#main#main#main [data-node='1052'] { text-wrap: balance; }
+  main#main#main#main#main [data-node='1259'] { justify-content: flex-start; padding: 0; }
+  main#main#main#main#main .flex-row[class*='max-w-[624px]'] > div > div:first-child > p { text-wrap: balance; }
+  main#main#main#main#main .flex-row[class*='max-w-[624px]'] > div > div:first-child > p br { display: none; }
+  main#main#main#main#main [class*='max-w-[324px]'] { max-width: none; }
+  main#main#main#main#main .flex-row > .flex-row[class*='max-w-[624px]'] > .flex-col > :first-child { flex: 1 1 auto; }
+  main#main#main#main#main br:is([data-node='5680'] *, [data-node='5715'] *, [data-node='5750'] *) { display: none; }
+  main#main#main#main#main :is([data-node='3255'], [data-node='3268'], [data-node='3281'], [data-node='3294'])::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(30 22 12 / .5), transparent 45%); }
+  main#main#main#main#main [data-node='8376'] { flex-direction: column; gap: 10px; }
+  main#main#main#main#main:not(.reader) .site-footer-inner { padding-inline: 48px; max-width: none; margin: 0; }
+  main#main#main#main#main:not(.reader) .site-footer-inner > * { margin-inline: 0; max-width: none; }
+  main#main#main#main#main:not(.reader) .site-footer-brand p { white-space: nowrap; }
+  main#main#main#main#main:not(.reader) .site-footer-bottom ul { flex-wrap: nowrap; gap: 14px; white-space: nowrap; }
+  main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) .site-footer { zoom: var(--page-zoom-back); }
+  /* тест: высота из макета обрезала низ подвала */
+  main#main#main#main#main[data-node='5950'] { height: auto !important; }
+  main#main#main#main#main .site-footer-top nav a { white-space: nowrap; }
+}
+@media (min-width: 861px) and (max-width: 999px) {
+  main#main#main#main#main .banner-founder-bg { background-position-x: min(0px, calc(100vw - 970px)); }
+  main#main#main#main#main:not(.reader) .site-footer-bottom ul { flex-wrap: wrap; gap: 8px 20px; }
+}
+/* Оплата на всех ширинах от 861 px, кроме 1440: фон на всё окно, согласия крупнее (lab-v39) */
+@media (min-width: 861px) and (max-width: 1439px), (min-width: 1441px) {
+  main#main#main#main#main[data-node='10610'] { width: 100%; height: auto; min-height: max(900px, calc(100vh / var(--wide-zoom, var(--page-zoom, 1)))); background: #3a3323; }
+  main#main#main#main#main [data-node='10655'] p { font-size: 13px; line-height: 19px; max-width: none; }
+  main#main#main#main#main [data-node='10655'], main#main#main#main#main [data-node='10655'] > * { max-width: none; min-width: 0; height: auto; }
+  main#main#main#main#main :is([data-node='10656'], [data-node='10659']) { gap: 10px; align-items: flex-start; }
+  main#main#main#main#main :is([data-node='10657'], [data-node='10660']) { width: 18px; height: 18px; min-height: 18px; max-width: 18px; flex: none; border-radius: 4px; }
+}
+@media (min-width: 861px) and (max-width: 1439px) {
+  main#main#main#main#main [data-node='10655'] p { font-size: 14px; line-height: 20px; white-space: normal; flex: 1 1 0; width: 100%; }
+}
+@media (min-width: 861px) and (max-width: 1199px) {
+  main#main#main#main#main [data-node='10655'] p { font-size: 16px; line-height: 23px; }
+}
+@media (min-width: 1441px) {
+  main#main#main#main#main[data-node='10610'] > div[style*='width:1440px'] { left: calc((var(--W) - 1440px) / 2) !important; }
+}
+/* Широкие экраны, от 1441 px (lab-v39): заголовки по линии текста, фоны растут вместе с экраном.
+   --W ширина окна в единицах макета, --k отношение к 1440, --in отступ заголовков.
+   Увеличение от 1921 px (--wide-zoom) задаёт scripts/scale-fit.mjs. */
+@media (min-width: 1441px) {
+  main#main#main#main#main { --W: calc(100vw / var(--wide-zoom, 1)); --k: calc(var(--W) / 1440); --in: max(0px, min(calc(50% - 640px), calc(var(--W) - 1440px))); }
+  main#main#main#main#main :is([data-node='955'], [data-node='5010'], [data-node='5156'], [data-node='9025'], [data-node='3201']) { margin-left: var(--in); }
+  main#main#main#main#main [data-node='971'] { background-size: calc(2737 * var(--k)) auto; background-position: 0 calc(-203 * var(--k)); }
+  main#main#main#main#main [data-node='1184'] { background-size: calc(1612 * var(--k)) auto; background-position: calc(-39 * var(--k)) calc(-38 * var(--k)); }
+  main#main#main#main#main [data-node='5671'] { background-size: calc(3000 * var(--k)) auto; background-position: calc(-672 * var(--k)) calc(-124 * var(--k)); }
+  main#main#main#main#main [data-node='9046'] { background-size: calc(1544 * var(--k)) auto; background-position: calc(-104 * var(--k)) calc(-159 * var(--k)); }
+  main#main#main#main#main :is([data-node='1108'], [data-node='1182']) { margin-inline: auto; }
+  main#main#main#main#main [data-node='1256'] { left: calc(var(--W) * .073 - 105px); }
+  main#main#main#main#main .site-footer { background-size: auto, calc(2778 * var(--k)) auto; }
+}

@@ -1,6 +1,7 @@
 /* Создан командой npm run scale:fit, руками не править. Параметры: scripts/scale-fit.mjs
    Настольный макет 1440 px пропорционально уменьшается от 861 до 1439 px.
    Мобильная вёрстка шириной 600 px пропорционально увеличивается от 601 до 860 px.
+   Настольный вид 1920 px пропорционально увеличивается от 1921 до 3840 px (--wide-zoom).
    Описание: docs/RESPONSIVE.md
    --page-zoom       коэффициент страницы
    --page-zoom-back  обратный коэффициент для того, что должно остаться в своём размере */
@@ -224,3 +225,71 @@
 @media (min-width: 1429px) and (max-width: 1432px) { :root { --page-zoom: 0.9944; --page-zoom-back: 1.0056; } }
 @media (min-width: 1433px) and (max-width: 1436px) { :root { --page-zoom: 0.9972; --page-zoom-back: 1.0028; } }
 @media (min-width: 1437px) and (max-width: 1439px) { :root { --page-zoom: 0.9993; --page-zoom-back: 1.0007; } }
+@media (min-width: 1921px) {
+  /* широкие экраны: увеличивается вся страница, шапка тоже */
+  main { zoom: var(--wide-zoom); }
+  /* то, что лежит в body рядом со страницей; --top и --edge меню измерены в пикселях экрана */
+  .site-menu-panel, .reader-ref-card, #nnotice { zoom: var(--wide-zoom); }
+  .site-menu[data-kind=account] .site-menu-panel { top: calc(var(--top) / var(--wide-zoom)); right: calc(var(--edge) / var(--wide-zoom)); max-height: calc((100dvh - var(--top)) / var(--wide-zoom) - 14px); }
+}
+@media (min-width: 1921px) { :root { --wide-zoom: 1; } }
+@media (min-width: 1952px) { :root { --wide-zoom: 1.0167; } }
+@media (min-width: 1984px) { :root { --wide-zoom: 1.0333; } }
+@media (min-width: 2016px) { :root { --wide-zoom: 1.05; } }
+@media (min-width: 2048px) { :root { --wide-zoom: 1.0667; } }
+@media (min-width: 2080px) { :root { --wide-zoom: 1.0833; } }
+@media (min-width: 2112px) { :root { --wide-zoom: 1.1; } }
+@media (min-width: 2144px) { :root { --wide-zoom: 1.1167; } }
+@media (min-width: 2176px) { :root { --wide-zoom: 1.1333; } }
+@media (min-width: 2208px) { :root { --wide-zoom: 1.15; } }
+@media (min-width: 2240px) { :root { --wide-zoom: 1.1667; } }
+@media (min-width: 2272px) { :root { --wide-zoom: 1.1833; } }
+@media (min-width: 2304px) { :root { --wide-zoom: 1.2; } }
+@media (min-width: 2336px) { :root { --wide-zoom: 1.2167; } }
+@media (min-width: 2368px) { :root { --wide-zoom: 1.2333; } }
+@media (min-width: 2400px) { :root { --wide-zoom: 1.25; } }
+@media (min-width: 2432px) { :root { --wide-zoom: 1.2667; } }
+@media (min-width: 2464px) { :root { --wide-zoom: 1.2833; } }
+@media (min-width: 2496px) { :root { --wide-zoom: 1.3; } }
+@media (min-width: 2528px) { :root { --wide-zoom: 1.3167; } }
+@media (min-width: 2560px) { :root { --wide-zoom: 1.3333; } }
+@media (min-width: 2592px) { :root { --wide-zoom: 1.35; } }
+@media (min-width: 2624px) { :root { --wide-zoom: 1.3667; } }
+@media (min-width: 2656px) { :root { --wide-zoom: 1.3833; } }
+@media (min-width: 2688px) { :root { --wide-zoom: 1.4; } }
+@media (min-width: 2720px) { :root { --wide-zoom: 1.4167; } }
+@media (min-width: 2752px) { :root { --wide-zoom: 1.4333; } }
+@media (min-width: 2784px) { :root { --wide-zoom: 1.45; } }
+@media (min-width: 2816px) { :root { --wide-zoom: 1.4667; } }
+@media (min-width: 2848px) { :root { --wide-zoom: 1.4833; } }
+@media (min-width: 2880px) { :root { --wide-zoom: 1.5; } }
+@media (min-width: 2912px) { :root { --wide-zoom: 1.5167; } }
+@media (min-width: 2944px) { :root { --wide-zoom: 1.5333; } }
+@media (min-width: 2976px) { :root { --wide-zoom: 1.55; } }
+@media (min-width: 3008px) { :root { --wide-zoom: 1.5667; } }
+@media (min-width: 3040px) { :root { --wide-zoom: 1.5833; } }
+@media (min-width: 3072px) { :root { --wide-zoom: 1.6; } }
+@media (min-width: 3104px) { :root { --wide-zoom: 1.6167; } }
+@media (min-width: 3136px) { :root { --wide-zoom: 1.6333; } }
+@media (min-width: 3168px) { :root { --wide-zoom: 1.65; } }
+@media (min-width: 3200px) { :root { --wide-zoom: 1.6667; } }
+@media (min-width: 3232px) { :root { --wide-zoom: 1.6833; } }
+@media (min-width: 3264px) { :root { --wide-zoom: 1.7; } }
+@media (min-width: 3296px) { :root { --wide-zoom: 1.7167; } }
+@media (min-width: 3328px) { :root { --wide-zoom: 1.7333; } }
+@media (min-width: 3360px) { :root { --wide-zoom: 1.75; } }
+@media (min-width: 3392px) { :root { --wide-zoom: 1.7667; } }
+@media (min-width: 3424px) { :root { --wide-zoom: 1.7833; } }
+@media (min-width: 3456px) { :root { --wide-zoom: 1.8; } }
+@media (min-width: 3488px) { :root { --wide-zoom: 1.8167; } }
+@media (min-width: 3520px) { :root { --wide-zoom: 1.8333; } }
+@media (min-width: 3552px) { :root { --wide-zoom: 1.85; } }
+@media (min-width: 3584px) { :root { --wide-zoom: 1.8667; } }
+@media (min-width: 3616px) { :root { --wide-zoom: 1.8833; } }
+@media (min-width: 3648px) { :root { --wide-zoom: 1.9; } }
+@media (min-width: 3680px) { :root { --wide-zoom: 1.9167; } }
+@media (min-width: 3712px) { :root { --wide-zoom: 1.9333; } }
+@media (min-width: 3744px) { :root { --wide-zoom: 1.95; } }
+@media (min-width: 3776px) { :root { --wide-zoom: 1.9667; } }
+@media (min-width: 3808px) { :root { --wide-zoom: 1.9833; } }
+@media (min-width: 3840px) { :root { --wide-zoom: 2; } }

@@ -12,7 +12,7 @@
 | `appacc77-dotcom/syntonia-site` | боевой сайт | только после отдельного «да» владельца, см. [WORKFLOW.md](docs/WORKFLOW.md#перенос-на-боевой-сайт) |
 | `appacc77-dotcom/syntonia-book` | закрытый: полная рукопись книги | не переносить отсюда ничего в открытые репозитории |
 
-Состояние на lab-v38: перенос на боевой сайт на паузе до подтверждения владельца.
+Состояние на lab-v39: перенос на боевой сайт на паузе до подтверждения владельца.
 
 ## Правила владельца
 
@@ -107,7 +107,7 @@
 | [docs/TESTING.md](docs/TESTING.md) | план тестов по каждой ширине, автоматические и ручные проверки, критерии приёмки |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | git, метки, публикация, откат, перенос на боевой сайт |
 | [docs/BACKLOG.md](docs/BACKLOG.md) | открытые вопросы и предложенные доработки |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | история версий lab-v1 … lab-v38 |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | история версий lab-v1 … lab-v39 |
 | [docs/HEADER.md](docs/HEADER.md) | шапка, меню, подвал |
 | [docs/EFFECTS.md](docs/EFFECTS.md) | эффекты |
 | [docs/POLISH.md](docs/POLISH.md) | тон, шрифты, движение, структура (lab-v25) |
