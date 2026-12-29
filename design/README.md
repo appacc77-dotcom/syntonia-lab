@@ -5,13 +5,13 @@
 <!-- design:index начало, руками не править -->
 | Страница | На сайте | Ширины | Состояние |
 |---|---|---|---|
-| [Главная](index/) | [index.html](https://appacc77-dotcom.github.io/syntonia-lab/index.html) | 1440, 390, 820, 1024, 1080, 1920 | на сайте, кроме 1920 |
-| [Метод](method/) | [method.html](https://appacc77-dotcom.github.io/syntonia-lab/method.html) | 1440, 390, 820, 1024, 1080, 1920 | на сайте, кроме 1920 |
-| [Мастера](masters/) | [masters.html](https://appacc77-dotcom.github.io/syntonia-lab/masters.html) | 1440, 390, 820, 1024, 1080, 1920 | на сайте, кроме 1920 |
-| [Практики](practice/) | [practice.html](https://appacc77-dotcom.github.io/syntonia-lab/practice.html) | 1440, 390, 820, 1024, 1080, 1920 | на сайте, кроме 1920 |
-| [Библиотека](library/) | [library.html](https://appacc77-dotcom.github.io/syntonia-lab/library.html) | 1440, 390, 820, 1024, 1080, 1920 | на сайте, кроме 1920 |
-| [Запись](booking/) | [booking.html](https://appacc77-dotcom.github.io/syntonia-lab/booking.html) | 1440, 390, 820, 1024, 1080, 1920 | на сайте, кроме 1920 |
-| [Тест состояния](quiz/) | [quiz.html](https://appacc77-dotcom.github.io/syntonia-lab/quiz.html) | 1440, 390, 820, 1024, 1080, 1920 | на сайте, кроме 1920 |
+| [Главная](index/) | [index.html](https://appacc77-dotcom.github.io/syntonia-lab/index.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Метод](method/) | [method.html](https://appacc77-dotcom.github.io/syntonia-lab/method.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Мастера](masters/) | [masters.html](https://appacc77-dotcom.github.io/syntonia-lab/masters.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Практики](practice/) | [practice.html](https://appacc77-dotcom.github.io/syntonia-lab/practice.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Библиотека](library/) | [library.html](https://appacc77-dotcom.github.io/syntonia-lab/library.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Запись](booking/) | [booking.html](https://appacc77-dotcom.github.io/syntonia-lab/booking.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Тест состояния](quiz/) | [quiz.html](https://appacc77-dotcom.github.io/syntonia-lab/quiz.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
 | [Вход](login/) | [login.html](https://appacc77-dotcom.github.io/syntonia-lab/login.html) | — | ждём макет |
 | [Кабинет: профиль](account-profile/) | [account-profile.html](https://appacc77-dotcom.github.io/syntonia-lab/account-profile.html) | — | ждём макет |
 | [Кабинет: мои практики](account-practices/) | [account-practices.html](https://appacc77-dotcom.github.io/syntonia-lab/account-practices.html) | — | ждём макет |

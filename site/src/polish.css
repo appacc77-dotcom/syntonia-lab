@@ -234,3 +234,76 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
   main#main#main#main [data-node='5966'] { justify-content: center; gap: 8px; }
   main#main#main#main [data-node='5969'] { flex: 0 1 auto; width: auto; max-width: 200px; }
 }
+
+/* Телефоны, до 600 px: правки по разбору ширины 390 (lab-v36).
+   Пятый #main нужен, чтобы перебить правила lab-v35 и mobile.css. */
+@media (max-width: 600px) {
+  /* Практики: переносы, рассчитанные на широкую строку, оставляли на телефоне обрывки */
+  main#main#main#main#main br:is([data-node='5159'] *, [data-node='5793'] *, [data-node='5808'] *, [data-node='5680'] *, [data-node='5812'] *) { display: none; }
+  /* Главная */
+  main#main#main#main#main [data-node='1041'] { border-radius: 12px 12px 0 0; }
+  main#main#main#main#main [data-node='1046'] { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 8px; padding: 0; width: 100%; }
+  main#main#main#main#main [data-node='1046'] p { font-size: 18px; line-height: 28px; width: auto; flex: none; }
+  main#main#main#main#main [data-node='1050'] { display: none; }
+  main#main#main#main#main [data-node='1105'] { padding-inline: 20px; }
+  main#main#main#main#main [data-node='1185'] { padding-left: 0; }
+  main#main#main#main#main [data-node='1027'] { gap: 14px; }
+  main#main#main#main#main [data-node='1034'] { width: auto; flex: none; flex-direction: row; gap: 4px; }
+  main#main#main#main#main [data-node='1034']>p { flex: none; width: auto; white-space: nowrap; }
+  /* Мастера */
+  main#main#main#main#main [data-node='2715'] { background-repeat: no-repeat; background-position: 32% 40%; }
+  main#main#main#main#main :is([data-node='2824'],[data-node='2835'],[data-node='2846']),main#main#main#main#main :is([data-node='2824'],[data-node='2835'],[data-node='2846']) * { max-width: none; }
+  main#main#main#main#main :is([data-node='2824'],[data-node='2835'],[data-node='2846']) { min-height: 0; }
+  main#main#main#main#main :is([data-node='2822'],[data-node='2823'],[data-node='2706'],[data-node='2713']) { max-width: none; }
+  main#main#main#main#main [data-node='2823'] { height: auto; }
+  main#main#main#main#main :is([data-node='2825'],[data-node='2836'],[data-node='2847']) { background-size: cover; background-repeat: no-repeat; }
+  main#main#main#main#main [data-node='2825'] { background-position: 55% 50%; }
+  /* Библиотека */
+  main#main#main#main#main :is([data-node='3254'],[data-node='3267'],[data-node='3280'],[data-node='3293']) { max-width: none; min-height: 0; }
+  main#main#main#main#main :is([data-node='3254'],[data-node='3267'],[data-node='3280'],[data-node='3293'])>* { max-width: none; min-height: 0; }
+  main#main#main#main#main :is([data-node='3254'],[data-node='3267'],[data-node='3280'],[data-node='3293'])>*>p { max-width: none; height: auto; }
+  main#main#main#main#main :is([data-node='3255'],[data-node='3268'],[data-node='3281'],[data-node='3294']) { min-height: 88px; }
+  /* Практики: кнопка бесплатной карточки, строка с ценой, ровные промежутки */
+  main#main#main#main#main :is([data-node='5063'],[data-node='5083'],[data-node='5103'],[data-node='5123']) { width: max-content; max-width: 100%; }
+  main#main#main#main#main :is([data-node='5055'],[data-node='5075'],[data-node='5095'],[data-node='5115']) { gap: 14px; width: 100%; }
+  main#main#main#main#main [class*='w-[265.71px]'] { width: 100%; flex-wrap: nowrap; flex-direction: row; gap: 20px; align-items: center; }
+  main#main#main#main#main [class*='w-[265.71px]']>* { flex: none; }
+  main#main#main#main#main :is([data-node='5239'],[data-node='5300'],[data-node='5361'],[data-node='5488'],[data-node='5549'],[data-node='5610']) { margin-top: -32px; }
+  /* Запись */
+  main#main#main#main#main .booking-format-layer>div>p { font-size: 17px; line-height: 25px; }
+  main#main#main#main#main [data-node='8324']>:is(h3,p) { font-size: 24px; line-height: 34px; }
+  main#main#main#main#main [data-node='8376'] { flex-direction: column; gap: 12px; }
+  /* Оплата */
+  main#main#main#main#main [data-node='10648'] { text-wrap: balance; }
+  main#main#main#main#main :is([data-node='10656'],[data-node='10659']) { gap: 10px; }
+  main#main#main#main#main :is([data-node='10657'],[data-node='10660']) { width: 20px; height: 20px; min-height: 20px; max-width: 20px; flex: none; border-radius: 4px; }
+  /* Спасибо за запись */
+  main#main#main#main#main [data-node='9601'] { flex: 0 0 15px; width: 15px; }
+  main#main#main#main#main [data-node='9599'] { width: max-content; }
+  main#main#main#main#main [data-node='9599'] { gap: 6px; }
+  /* Safari набирает текст шире: ширина кнопок и заголовков по содержимому, стрелка не касается слова */
+  main#main#main#main#main :is([data-node='1028'], [data-node='5163'], [data-node='3259'] > :last-child, [data-node='3272'] > :last-child, [data-node='3285'] > :last-child) { width: max-content; }
+  main#main#main#main#main :is([data-node='1030'], [data-node='5165'], [data-node='3259'] > :last-child > div, [data-node='3272'] > :last-child > div, [data-node='3285'] > :last-child > div) { flex: 0 0 14px; width: 14px; }
+  main#main#main#main#main :is([data-node='3256'], [data-node='3269'], [data-node='3282']) { width: auto; max-width: none; }
+  main#main#main#main#main [data-node='2716'] div:has(> :is(h2, h3)) { flex: 1 1 0; width: auto; max-width: none; }
+}
+/* Спасибо за запись: уже 380 px кнопки стоят друг под другом */
+@media (min-width: 380px) and (max-width: 600px) {
+  main#main#main#main#main [data-node='9592'] { gap: 12px; flex-wrap: nowrap; }
+}
+@media (max-width: 389px) {
+  /* Запись: формат, время и цена в одну строку */
+  main#main#main#main#main [data-node='8324'] > :is(h3, p) { font-size: 21px; line-height: 30px; }
+}
+@media (max-width: 359px) {
+  main#main#main#main#main [data-node='8324'] > :is(h3, p) { font-size: 18px; line-height: 28px; letter-spacing: 0; }
+  /* Практики: цена помещается рядом с «Купить» и в Safari */
+  main#main#main#main#main [class*='w-[265.71px]'] { gap: 10px; }
+  main#main#main#main#main [class*='w-[265.71px]'] > :last-child, main#main#main#main#main [class*='w-[265.71px]'] > :last-child > :first-child { width: auto; }
+  main#main#main#main#main [class*='w-[265.71px]'] > :last-child { gap: 6px; }
+  main#main#main#main#main [class*='w-[265.71px]'] > :last-child p { font-size: 14px; }
+}
+/* Запись: на 320 px кегль остаётся меньше, как в lab-v35 */
+@media (max-width: 359px) {
+  main#main#main#main#main .booking-format-layer>div>p { font-size: 16px; line-height: 24px; }
+}

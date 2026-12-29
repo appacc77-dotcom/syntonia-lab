@@ -121,12 +121,12 @@ sudo apt-get install -y libavif16 libenchant-2-2 libevent-2.1-7t64 libgstreamer-
 
 | Страница | 1440 px | 390 px |
 |---|---|---|
-| index | 10548 | 14271 |
+| index | 10548 | 14097 |
 | method | 2737 | 3998 |
-| masters | 1820 | 4222 |
-| practice | 8561 | 17202 |
-| library | 3188 | 5151 |
-| booking | 2416 | 4867 |
+| masters | 1820 | 4182 |
+| practice | 8561 | 16168 |
+| library | 3188 | 5175 |
+| booking | 2416 | 4691 |
 | quiz | 1172 | 1806 |
 | library/book | 2928 | 4050 |
 | legal-terms | 13979 | 19850 |
