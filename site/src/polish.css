@@ -41,3 +41,9 @@ main [data-node][class~="text-accent-muted"][class~="text-[11px]"] { color: var(
   /* Подписи кнопок остаются в одну строку. */
   main#main [class~="text-[11px]"][class*="white-space:nowrap"] { white-space: nowrap; }
 }
+
+/* ===== Г. Структура ===== */
+/* Одиночная седьмая карточка практик и кодов стоит по центру ряда. */
+@media (min-width: 861px) {
+  main :is([data-node="5361"], [data-node="5610"]) { justify-content: center; }
+}

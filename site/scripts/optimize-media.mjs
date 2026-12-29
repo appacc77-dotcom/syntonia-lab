@@ -8,7 +8,8 @@
  * Исходники в assets/ не трогаются. Список копий — data/media-variants.json,
  * по нему publish.mjs меняет ссылки. Копия берётся, только если она легче исходника.
  *
- * Usage: node scripts/optimize-media.mjs [--force]
+ * Usage: node scripts/optimize-media.mjs [--force] [--only-graded]
+ *   --only-graded  пересобрать копии только для картинок из media-originals/ (после warm-grade.py)
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -18,6 +19,8 @@ import sharp from 'sharp'
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ASSETS = resolve(SITE, '../assets')
 const FORCE = process.argv.includes('--force')
+const ORIGINALS = resolve(SITE, 'media-originals')
+const GRADED = process.argv.includes('--only-graded') && existsSync(ORIGINALS) ? new Set(readdirSync(ORIGINALS)) : new Set()
 const MIN_BYTES = 40 * 1024
 // фактура кнопок: сами кнопки не шире 440 px
 const SMALL = { 'img-dcecf0bcc4.webp': { d: 900, m: 640 } }
@@ -36,7 +39,7 @@ for (const name of readdirSync(ASSETS).sort()) {
   const entry = {}
   for (const [key, width, quality] of [['d', cap.d, 84], ['m', cap.m, 76]]) {
     const out = join(ASSETS, `${stem}-${key}.webp`)
-    if (FORCE || !existsSync(out)) {
+    if (FORCE || GRADED.has(name) || !existsSync(out)) {
       await sharp(src).resize({ width, withoutEnlargement: true }).keepIccProfile()
         .webp({ quality, alphaQuality: 90, smartSubsample: true, effort: 6 }).toFile(out)
     }

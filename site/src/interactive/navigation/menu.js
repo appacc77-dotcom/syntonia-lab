@@ -12,7 +12,8 @@
  * Подробно: docs/HEADER.md
  */
 export const MENU = [
-  { id: 'home', href: '/', label: 'Главная', group: 'О проекте', header: true },
+  // «Главная» только в панели: в шапке на неё ведёт логотип.
+  { id: 'home', href: '/', label: 'Главная', group: 'О проекте' },
   { id: 'method', href: '/method.html', label: 'Метод', group: 'О проекте', header: true },
   { id: 'masters', href: '/masters.html', label: 'Мастера', group: 'О проекте', header: true },
   { id: 'quiz', href: '/quiz.html', label: 'Понять себя', group: 'Практика', header: true },
@@ -25,7 +26,7 @@ export const MENU = [
  * Сколько первых пунктов держатся в шапке вместе. Пункты после них уходят в бургер по одному с конца;
  * когда перестают помещаться и эти, уходят все сразу. Сейчас граница — «Понять себя».
  */
-export const KEEP_TOGETHER = 4
+export const KEEP_TOGETHER = 3
 
 /** Кнопка-призыв: стоит в шапке, на узком экране переезжает вниз панели. */
 export const CTA = { href: '/booking.html', label: 'Личная встреча' }
