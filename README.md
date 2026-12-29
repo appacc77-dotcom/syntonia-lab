@@ -4,6 +4,8 @@
 
 Агенту и разработчику: начать с [AGENTS.md](AGENTS.md). Документация по темам лежит в [docs/](docs/): [устройство](docs/ARCHITECTURE.md), [ширины и масштаб](docs/RESPONSIVE.md), [план проверок](docs/TESTING.md), [порядок выпуска](docs/WORKFLOW.md), [открытые вопросы](docs/BACKLOG.md), [история версий](docs/CHANGELOG.md).
 
+Макеты всех страниц по ширинам, для FigCraft и попиксельной сверки: [design/](design/README.md).
+
 ## Планшетная вёрстка · lab-v27
 
 Главная, метод, мастера, практики, библиотека, запись и тест на 601–1199 px имеют свою вёрстку: `site/src/layouts.css`. Масштаб остался у остальных страниц и у всех страниц на 1200–1439 px. Подробно: [docs/RESPONSIVE.md](docs/RESPONSIVE.md).
