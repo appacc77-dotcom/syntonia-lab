@@ -41,9 +41,9 @@ export function CheckoutConsent() {
           Как мы обрабатываем данные — в <a className={LINK} href={href('/legal-privacy.html')}>Политике конфиденциальности</a>.
         </p>
       </div>
-      {/* Stripe не подключён: data-note показывает сообщение вместо перехода (site-links.js) */}
+      {/* Платёжный сервис не подключён: data-note показывает сообщение вместо перехода (site-links.js) */}
       <button type="button" className={`consent-pay self-stretch min-h-[61px] w-full max-w-[456px] flex flex-row gap-space-s py-space-m px-space-l justify-center items-center rounded-(--radius-s) relative ${agreed ? 'cursor-pointer [background:url(/assets/img-dcecf0bcc4.png)_center_/_cover]' : 'bg-[#A9A48C]'}`}
-        data-node="10663" aria-disabled={!agreed} data-note={agreed ? 'Оплата появится после подключения Stripe' : undefined} onClick={pay}>
+        data-node="10663" aria-disabled={!agreed} data-note={agreed ? 'Оплата скоро появится' : undefined} onClick={pay}>
         <span className="text-text-on-image font-['Golos_Text'] text-[17px] font-normal leading-[29px] [white-space:nowrap] tracking-[0.03em]" data-node="10664">Перейти к оплате</span>
       </button>
     </>

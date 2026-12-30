@@ -22,7 +22,7 @@ export function Section03() {
         </div>
       </div>
       <CheckoutConsent />
-      <p className="self-stretch w-full max-w-[456px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px]" data-node="10669">Оплата проходит в защищённом окне Stripe. Кнопка активна после отметки о согласии с Условиями.</p>
+      <p className="self-stretch w-full max-w-[456px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px]" data-node="10669">Оплата проходит в защищённом окне платёжного сервиса. Кнопка активна после отметки о согласии с Условиями.</p>
       <div className="absolute left-[464px] top-6 w-8 h-[25px]" data-node="10670">
         <div className="absolute left-0 top-0 w-8 h-[25px] border-[1.73px] border-accent-muted" data-node="10671"></div>
       </div>
