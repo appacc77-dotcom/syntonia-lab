@@ -32,6 +32,10 @@
     .fx main [data-node="2820"] [data-assembly][data-arriving]:not(:focus-within) {
       --spread: 66px;
     }
+    /* Практики для мягкого входа: общая боковая амплитуда сайта, как у пакетов и форматов. */
+    .fx main .practice-track [data-assembly="sides"][data-arriving]:not(:focus-within) {
+      --spread: min(10vw, 144px);
+    }
   }
   /* Содержимое проявляется вместе с карточкой. Фотографии сохраняют свою глубину. */
   .fx main [data-assembly] :is(p,h2,h3,[data-node="2825"],[data-node="2836"],[data-node="2847"]) {

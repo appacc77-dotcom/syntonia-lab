@@ -13,6 +13,13 @@ function rotate(order, direction) {
   return direction === 'next' ? [...order.slice(1), order[0]] : [order[order.length - 1], ...order.slice(0, -1)]
 }
 
+// Текст карточки ведёт туда же, куда её кнопка. Для клавиатуры ссылкой остаётся кнопка.
+function openCard(event) {
+  const copy = event.target.closest('.practice-copy')
+  if (!copy || event.target.closest('a') || window.getSelection()?.toString()) return
+  copy.querySelector('a')?.click()
+}
+
 export function PracticeSlider() {
   const [order, setOrder] = useState(() => PRACTICE_CARDS.map((_, index) => index))
   const [previous, setPrevious] = useState(null)
@@ -35,10 +42,10 @@ export function PracticeSlider() {
 
   const cardsRow = (source) => (
     <div
-      className="practice-track w-full flex flex-row gap-space-xl items-start"
+      className="practice-track w-full flex flex-row gap-space-xl items-stretch"
     >
       {source.map((cardIndex) => (
-        <div key={cardIndex} className="practice-slide w-[296px] min-h-[470.72px] shrink-0">
+        <div key={cardIndex} className="practice-slide w-[296px] min-h-[470.72px] shrink-0 flex flex-col" onClick={openCard}>
           {PRACTICE_CARDS[cardIndex]}
         </div>
       ))}

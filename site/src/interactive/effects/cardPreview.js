@@ -6,7 +6,7 @@ const rows = [2820,3253,5178,5239,5300,5676]
 const selectors = rows.map(id => '[data-node="' + id + '"]').concat('.practice-track').join(',')
 const phases = {2: [180, 0], 3: [210, 90, 330], 4: [180, 270, 90, 360]}
 const profiles = {
-  default: { '.practice-track': 'cross', '3253': 'spiral', '2820': 'sides',
+  default: { '.practice-track': 'sides', '3253': 'spiral', '2820': 'sides',
     pair: 'pair', '5676': 'cascade', formats: 'b', voices: 'b' },
   a: { '3253': 'spiral', '2820': 'arc', pair: 'pair', '5676': 'sides' },
   b: { '3253': 'arc', '2820': 'sides', pair: 'spiral', '5676': 'arc' }
