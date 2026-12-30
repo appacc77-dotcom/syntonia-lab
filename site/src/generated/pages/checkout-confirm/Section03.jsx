@@ -1,4 +1,5 @@
 import { CheckoutConsent } from '../../../interactive/components/CheckoutConsent.jsx'
+import { OrderName, OrderPrice } from '../../../interactive/components/CheckoutOrder.jsx'
 // checkout-modal as React + Tailwind CSS v4. Theme: variable.export {format: "tailwind"}.
 export function Section03() {
   return (
@@ -10,7 +11,7 @@ export function Section03() {
       <div className="self-stretch min-h-[236px] w-full max-w-[456px] flex flex-col gap-space-m p-space-l items-start rounded-m bg-bg-surface relative [overflow:hidden]" data-node="10645">
         <div className="self-stretch min-h-[52px] w-full max-w-[408px] flex flex-col gap-space-xs items-start relative [overflow:hidden]" data-node="10646">
           <p className="self-stretch w-full max-w-[408px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] tracking-[0.16em] uppercase" data-node="10647">практика</p>
-          <p className="self-stretch w-full max-w-[408px] text-text-heading font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="10648">Код Боли. Возвращение к себе</p>
+          <p className="self-stretch w-full max-w-[408px] text-text-heading font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="10648"><OrderName /></p>
         </div>
         <div className="self-stretch min-h-[52px] w-full max-w-[408px] flex flex-col gap-space-xs items-start relative [overflow:hidden]" data-node="10649">
           <p className="self-stretch w-full max-w-[408px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] tracking-[0.16em] uppercase" data-node="10650">доступ</p>
@@ -18,7 +19,7 @@ export function Section03() {
         </div>
         <div className="self-stretch min-h-[52px] w-full max-w-[408px] flex flex-col gap-space-xs items-start relative [overflow:hidden]" data-node="10652">
           <p className="self-stretch w-full max-w-[408px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] tracking-[0.16em] uppercase" data-node="10653">к оплате</p>
-          <p className="self-stretch w-full max-w-[408px] text-text-heading font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="10654">$39 USD</p>
+          <p className="self-stretch w-full max-w-[408px] text-text-heading font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="10654"><OrderPrice /></p>
         </div>
       </div>
       <CheckoutConsent />

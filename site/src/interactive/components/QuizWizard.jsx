@@ -20,7 +20,7 @@ const IDS = {
   texts: [5987, 5991, 5995, 5999, 6003, 6007, 6011],
 }
 
-// Итог хранится до закрытия вкладки: со страницы подарка можно вернуться к нему (quiz.html#result).
+// Итог хранится до закрытия вкладки: со страницы оплаты можно вернуться к нему (quiz.html#result).
 const STORE = 'syntonia-quiz'
 const HASH = '#result'
 const readAnswers = () => {
@@ -73,7 +73,7 @@ export function QuizWizard() {
           </div>
           <div className="w-[275.23px] min-h-[20px] flex flex-row gap-1 items-center relative" data-node="5966">
             <div className="w-[14.23px] h-[14px] relative" data-node="5967"><div className="absolute left-0 top-0 w-[14.23px] h-[14px] bg-accent" data-node="5968"></div></div>
-            <p className="text-text-deep font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] text-center" data-node="5969">твой текущий код и практика в подарок</p>
+            <p className="text-text-deep font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] text-center" data-node="5969">твой текущий код и скидка 50% на практику</p>
           </div>
         </div>
         <div className="min-h-[497.5px] w-full max-w-[640px] flex flex-row p-8 justify-center items-start rounded-[16px] bg-bg-page relative [overflow:hidden]" data-node="5970">

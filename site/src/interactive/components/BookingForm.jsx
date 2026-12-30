@@ -25,6 +25,16 @@ const ERROR = "-mt-3 w-full text-[#9B3B2E] font-['Golos_Text'] text-[13px] font-
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE_RE = /^[+()\d\s-]{7,25}$/
+// Телефон начинается с +7: код появляется при входе в поле и исчезает, если номер не ввели.
+// Для другой страны +7 можно стереть.
+const phoneValue = (value) => (/^\+7\s*$/.test(value) ? '' : value.trim())
+const phoneTidy = (value) => {
+  const digits = value.replace(/\D/g, '')
+  // «+7 8 921…» и «8 921…» → «+7 921…»
+  if (/^\+7/.test(value) && /^7[78]\d{10}$/.test(digits)) return `+7 ${digits.slice(2)}`
+  if (/^8/.test(value) && /^8\d{10}$/.test(digits)) return `+7 ${digits.slice(1)}`
+  return phoneValue(value)
+}
 
 export function BookingForm({ formatOverride, formatSummary } = {}) {
   const href = useHref()
@@ -39,11 +49,19 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
     if (status.kind !== 'idle') setStatus({ kind: 'idle', text: '' })
   }
 
+  const onPhone = (event) => {
+    // вставили номер целиком после готового +7
+    const phone = event.target.value.replace(/^\+7\s*(?=\+)/, '')
+    set('phone')({ target: { value: phone } })
+  }
+  const startPhone = () => setValues((prev) => (prev.phone ? prev : { ...prev, phone: '+7 ' }))
+  const endPhone = () => setValues((prev) => ({ ...prev, phone: phoneTidy(prev.phone) }))
+
   const validate = () => {
     const next = {}
     if (values.name.trim().length < 2) next.name = 'Напишите, как к вам обращаться'
     if (!EMAIL_RE.test(values.email.trim())) next.email = 'Проверьте адрес электронной почты'
-    if (values.phone.trim() && !PHONE_RE.test(values.phone.trim())) next.phone = 'Проверьте номер телефона'
+    if (phoneValue(values.phone) && !PHONE_RE.test(phoneValue(values.phone))) next.phone = 'Проверьте номер телефона'
     if (values.comment.length > 2000) next.comment = 'Не больше 2000 символов'
     return next
   }
@@ -86,7 +104,7 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
       const body = encodeURIComponent([
         `Имя: ${values.name.trim()}`,
         `Email: ${values.email.trim()}`,
-        `Телефон: ${values.phone.trim() || '—'}`,
+        `Телефон: ${phoneTidy(values.phone) || '—'}`,
         `Формат: ${selectedFormat() || formConfig.format || '—'}`,
         `Комментарий: ${values.comment.trim() || '—'}`,
         '',
@@ -105,7 +123,7 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
         body: JSON.stringify({
           name: values.name.trim(),
           email: values.email.trim(),
-          phone: values.phone.trim(),
+          phone: phoneTidy(values.phone),
           comment: values.comment.trim(),
           format: selectedFormat() || formConfig.format || '',
           page: 'booking',
@@ -169,8 +187,8 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
         <div className={FIELD_BOX} data-node="8357">
           <input id="booking-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={25}
             aria-label="Телефон" className={FIELD_OVERLAY}
-            value={values.phone} onChange={set('phone')} {...invalid('phone')} />
-          <p className={`${HINT} ${values.phone ? 'invisible' : ''}`} data-node="8358" aria-hidden="true" data-a11y-dup="1">+1 (___) ___ ___ ___</p>
+            value={values.phone} onChange={onPhone} onFocus={startPhone} onBlur={endPhone} {...invalid('phone')} />
+          <p className={`${HINT} ${values.phone ? 'invisible' : ''}`} data-node="8358" aria-hidden="true" data-a11y-dup="1">+7 (___) ___-__-__</p>
           <div className={errors.phone ? FRAME_ERROR : FRAME}></div>
         </div>
         {errors.phone ? <p id="err-phone" className={ERROR} role="alert">{errors.phone}</p> : null}

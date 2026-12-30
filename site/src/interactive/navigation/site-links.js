@@ -17,7 +17,13 @@ const init=()=>{
   const u=new URL(a.href);if(u.origin!==location.origin)return
   const text=a.innerText.trim().toLowerCase()
   {
-   if(text==='выбрать точку входа')u.hash='request'
+   // запись: возвращает к первой карточке и выбирает её
+   const entry=text==='выбрать точку входа'&&$('[data-node="8244"]')
+   if(entry){
+    e.preventDefault();e.stopPropagation();entry.click()
+    entry.scrollIntoView({behavior:calm()?'instant':'smooth'});entry.focus({preventScroll:true})
+    return
+   }
    if(text==='как это работает')u.pathname=path('method.html').pathname
    if(text==='читать выпуск'){e.preventDefault();e.stopPropagation();note('Выпуск готовится к публикации');return}
    if(u.pathname.replace(/\/$/,'/index.html')===here&&(!u.hash||['#faq','#voices','#formats','#request'].includes(u.hash))){
