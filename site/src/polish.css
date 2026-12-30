@@ -405,7 +405,7 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
 }
 /* Подвал служебных страниц: настоящий размер, как на семи основных */
 @media (min-width: 601px) and (max-width: 860px) {
-  main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) .site-footer { zoom: var(--page-zoom-back); }
+  main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'], .practice-page)) .site-footer { zoom: var(--page-zoom-back); }
   main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) .site-footer-inner { padding-inline: 20px; }
   main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) .site-footer-inner > * { margin-inline: 40px; max-width: none; }
   main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) .site-footer-top { flex-wrap: nowrap; }
@@ -431,7 +431,7 @@ main#main#main#main .package-panel-inner > * { width: 100%; max-width: 100%; min
   main#main#main#main#main:not(.reader) .site-footer-inner > * { margin-inline: 0; max-width: none; }
   main#main#main#main#main:not(.reader) .site-footer-brand p { white-space: nowrap; }
   main#main#main#main#main:not(.reader) .site-footer-bottom ul { flex-wrap: nowrap; gap: 14px; white-space: nowrap; }
-  main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'])) .site-footer { zoom: var(--page-zoom-back); }
+  main#main#main#main#main:not(.reader):not(:is([data-node='951'], [data-node='9023'], [data-node='2692'], [data-node='5008'], [data-node='3199'], [data-node='8230'], [data-node='5950'], .practice-page)) .site-footer { zoom: var(--page-zoom-back); }
   /* тест: высота из макета обрезала низ подвала */
   main#main#main#main#main[data-node='5950'] { height: auto !important; }
   main#main#main#main#main .site-footer-top nav a { white-space: nowrap; }

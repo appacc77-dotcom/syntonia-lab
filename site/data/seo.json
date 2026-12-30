@@ -164,6 +164,18 @@
    "description": "Проверка заказа и оплата практики «Код Боли. Возвращение к себе».",
    "ogType": "website",
    "ogImage": "social/og-checkout-confirm.jpg"
+  },
+  "/practice-evening.html": {
+   "title": "Освобождение от чужого и лишнего — Syntonia",
+   "description": "Бесплатная аудиопрактика завершения дня, 9 минут: отпустить чужое напряжение и спокойно войти в вечер.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/package-full-life.html": {
+   "title": "Пакет «Жить в полную силу» — Syntonia",
+   "description": "7 глубоких практик Syntonia в одном пакете: доступ на 12 месяцев, состав и стоимость.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
   }
  }
 }

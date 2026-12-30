@@ -13,6 +13,8 @@ import { AccountProfilePage } from './pages/account-profile.jsx'
 import { PracticeDetailPage } from './pages/practice-detail.jsx'
 import { ThanksBookingPage } from './pages/thanks-booking.jsx'
 import { ThanksPurchasePage } from './pages/thanks-purchase.jsx'
+import { PracticeEveningPage } from '../interactive/pages/practice/FreePracticePage.jsx'
+import { PackageFullLifePage } from '../interactive/pages/practice/PackagePage.jsx'
 import { GiftPage } from '../interactive/pages/gift/GiftPage.jsx'
 import { NotFoundPage } from './pages/not-found.jsx'
 import { LegalTermsPage } from './pages/legal-terms.jsx'
@@ -36,6 +38,8 @@ export const ROUTES = {
   '/account-practices.html': AccountPracticesPage,
   '/account-history.html': AccountHistoryPage,
   '/account-profile.html': AccountProfilePage,
+  '/practice-evening.html': PracticeEveningPage,
+  '/package-full-life.html': PackageFullLifePage,
   '/practice-detail.html': PracticeDetailPage,
   '/thanks-booking.html': ThanksBookingPage,
   '/thanks-purchase.html': ThanksPurchasePage,

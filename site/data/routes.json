@@ -85,6 +85,16 @@
       "frame": "account-profile"
     },
     {
+      "route": "/practice-evening.html",
+      "page": "Practice",
+      "frame": "practice-free"
+    },
+    {
+      "route": "/package-full-life.html",
+      "page": "Practice",
+      "frame": "package"
+    },
+    {
       "route": "/practice-detail.html",
       "page": "Technical",
       "frame": "practice-detail"

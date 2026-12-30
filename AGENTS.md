@@ -91,6 +91,7 @@
 | Телефонная вёрстка | `site/src/mobile.css` |
 | Планшетная вёрстка семи основных страниц, 601–1199 px | `site/src/layouts.css` |
 | Масштаб остальных страниц на планшетах и всех страниц на 1200–1439 px | `site/scripts/scale-fit.mjs` → `site/src/scale.css` |
+| Страницы бесплатных практик и пакетов: тексты, цены, состав | `site/src/interactive/content/freePractices.js`, `packages.js`; вид в `site/src/interactive/pages/practice/` |
 | Читалка книги | `site/src/interactive/reader/` |
 | Текст книги | `book/kody-postroeniya-realnosti.md` |
 | Адреса, описания, соцсети страниц | `site/data/seo.json`, `site/data/routes.json` |

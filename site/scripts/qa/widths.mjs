@@ -63,7 +63,7 @@ export const VIEWPORTS = [
   { w: 2560, h: 1440, set: 'desktop', touch: false, name: 'QHD' },
 ]
 export const MAIN_PAGES = ['index', 'method', 'masters', 'practice', 'library', 'booking', 'quiz']
-export const ALL_PAGES = [...MAIN_PAGES, 'practice-detail', 'library/book', 'library/book-chapter-intro',
+export const ALL_PAGES = [...MAIN_PAGES, 'practice-detail', 'practice-evening', 'package-full-life', 'library/book', 'library/book-chapter-intro',
   'library/book-chapter', 'library/book-chapter-story', 'library/book-chapter-technique', 'login',
   'account-profile', 'account-practices', 'account-history', 'checkout-confirm', 'thanks-booking',
   'thanks-purchase', 'gift', 'legal-terms', 'legal-privacy', 'legal-consent', 'legal-refund', 'not-found']
@@ -307,7 +307,7 @@ const newContext = (v) => browser.newContext({ viewport: { width: v.w, height: v
  * поэтому переносы строк обязаны совпадать с опорной шириной. null — полоса без масштаба, сверять не с чем.
  * У основных страниц на 601–1199 px своя вёрстка (layouts.css), масштаб начинается с 1200.
  */
-const OWN = ['index', 'method', 'masters', 'practice', 'library', 'booking', 'quiz']
+const OWN = ['index', 'method', 'masters', 'practice', 'library', 'booking', 'quiz', 'practice-evening', 'package-full-life']
 export const reference = (w, page) => (OWN.includes(page) && w > 600 && w < 1200 ? null : w > 600 && w <= 860 ? 600 : w >= 861 && w < 1440 ? 1440 : null)
 const refLines = new Map()
 async function linesAt(name, w) {

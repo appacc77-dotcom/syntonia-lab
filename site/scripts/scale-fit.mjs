@@ -34,9 +34,9 @@ export const DESIGN = 1440
 export const FROM = 861
 /** Ширина, на которой мобильный слой выглядит собранно; шире неё он пропорционально увеличивается. */
 export const PHONE = 600
-/** Страницы со своей планшетной вёрсткой: data-node у main, тот же список в src/layouts.css. */
+/** Страницы со своей планшетной вёрсткой: data-node у main, тот же список в src/layouts.css. Страницы практик и пакетов (.practice-page) свёрстаны на все ширины сами. */
 export const LAYOUTS = [951, 9023, 2692, 5008, 3199, 8230, 5950]
-const OWN = `:is(${LAYOUTS.map((n) => `[data-node='${n}']`).join(', ')})`
+const OWN = `:is(${LAYOUTS.map((n) => `[data-node='${n}']`).join(', ')}, .practice-page)`
 /** Последняя ширина планшетной вёрстки (layouts.css): до неё они не масштабируются. */
 export const TABLET = 1199
 /** Больше этой ширины страница целиком, вместе с шапкой, увеличивается: на 2560 px вид как на 1920. */

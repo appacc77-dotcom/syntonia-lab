@@ -4,7 +4,7 @@ export function Section04() {
   const href = useHref()
   const route = useRoute()
   return (
-    <div className="relative min-h-[2000.98px] w-full flex flex-row justify-center items-start bg-bg-practice" data-node="5173">
+    <div id="deep" className="relative min-h-[2000.98px] w-full flex flex-row justify-center items-start bg-bg-practice" data-node="5173">
       <div className="flex-1 min-h-[2000.98px] w-full max-w-[1280px] flex flex-col gap-space-3xl pt-space-4xl items-start relative [overflow:hidden]" data-node="5174">
         <div className="self-stretch min-h-[163px] w-full max-w-[1280px] flex flex-col gap-4 py-space-m items-center relative" data-node="5175">
           <h2 className="text-text-primary font-['Literata'] text-[65px] font-light leading-[81px] [white-space:nowrap]" data-node="5176">Практики для глубокой работы</h2>

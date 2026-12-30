@@ -37,7 +37,7 @@ export function SiteHeader({ className = 'site-header-place' }) {
         <a className="site-header-logo" href={href('/')} aria-label="Syntonia — на главную" />
         <nav className="site-header-nav" aria-label="Разделы">
           {HEADER_ITEMS.map(({ id, href: to, label, short }) => (
-            <a key={id} data-item={id} href={href(to)} aria-current={isCurrent(route, to) ? 'page' : undefined}>
+            <a key={id} data-item={id} href={href(to)} aria-current={isCurrent(route, to) ? 'page' : to === '/practice.html' && /^\/(practice|package)-/.test(route) ? 'true' : undefined}>
               <span>{short ?? label}</span>
             </a>
           ))}
