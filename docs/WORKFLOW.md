@@ -99,3 +99,4 @@ git worktree add /tmp/lab-v25 lab-v25
 - Адрес сайта в сборке: `SITE_URL` и `BASE_PATH` в `site/scripts/publish.mjs`.
 - `noindex` стоит на всех страницах, снимать только с согласия владельца.
 - Откат: `git revert` до нужной метки `lab-vN`.
+- Ветка `hosting`: только готовый сайт, без исходников. Из неё будет публиковать Tuqo (подключение начато 2026-12-30, домен пока на GitHub Pages). Обновить после коммита в `main`: `bash site/scripts/publish-hosting.sh`. Руками ветку не править.
