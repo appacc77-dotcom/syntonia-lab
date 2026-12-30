@@ -143,6 +143,46 @@
       "route": "/checkout-confirm.html",
       "page": "Technical",
       "frame": "checkout-confirm"
+    },
+    {
+      "route": "/practice-anxiety.html",
+      "page": "Practice",
+      "frame": "practice-anxiety"
+    },
+    {
+      "route": "/practice-release.html",
+      "page": "Practice",
+      "frame": "practice-release"
+    },
+    {
+      "route": "/practice-strength.html",
+      "page": "Practice",
+      "frame": "practice-strength"
+    },
+    {
+      "route": "/practice-pain.html",
+      "page": "Practice",
+      "frame": "practice-pain"
+    },
+    {
+      "route": "/package-codes.html",
+      "page": "Practice",
+      "frame": "package-codes"
+    },
+    {
+      "route": "/package-space.html",
+      "page": "Practice",
+      "frame": "package-space"
+    },
+    {
+      "route": "/question.html",
+      "page": "Practice",
+      "frame": "question"
+    },
+    {
+      "route": "/payment-failed.html",
+      "page": "Practice",
+      "frame": "payment-failed"
     }
   ],
   "scales": {

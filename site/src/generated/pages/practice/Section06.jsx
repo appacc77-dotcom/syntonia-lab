@@ -53,7 +53,7 @@ export function Section06() {
               <p className="text-text-primary font-['Literata'] text-[48px] font-light leading-[57px] [white-space:nowrap]" data-node="5704">160 $</p>
               <p className="text-text-primary font-['Literata'] text-[29px] font-light leading-[39px] [white-space:nowrap]" data-node="5705">вместо 214 $</p>
             </div>
-            <a className="self-stretch min-h-[61px] w-full max-w-[341.33px] flex flex-row gap-space-s py-space-m px-space-l justify-center items-center rounded-(--radius-s) [background:url(/assets/img-dcecf0bcc4.png)_center_/_cover] relative no-underline" data-node="5706" href={href('/practice-detail.html')}>
+            <a className="self-stretch min-h-[61px] w-full max-w-[341.33px] flex flex-row gap-space-s py-space-m px-space-l justify-center items-center rounded-(--radius-s) [background:url(/assets/img-dcecf0bcc4.png)_center_/_cover] relative no-underline" data-node="5706" href={href('/package-codes.html')}>
               <p className="text-text-on-image font-['Golos_Text'] text-[17px] font-normal leading-[29px] [white-space:nowrap] tracking-[0.03em]" data-node="5707">Открыть пространство</p>
               <div className="w-full max-w-[14px] min-h-[14px] flex flex-row gap-[1.43px] justify-center items-center relative" data-node="5708">
                 <div className="w-[11.88px] h-[9.65px] relative" data-node="5709">
@@ -163,7 +163,7 @@ export function Section06() {
               <p className="text-text-primary font-['Literata'] text-[48px] font-light leading-[57px] [white-space:nowrap]" data-node="5782">360 $</p>
               <p className="text-text-primary font-['Literata'] text-[29px] font-light leading-[39px] [white-space:nowrap]" data-node="5783">вместо 460 $</p>
             </div>
-            <a className="self-stretch min-h-[61px] w-full max-w-[341.33px] flex flex-row gap-space-s py-space-m px-space-l justify-center items-center rounded-(--radius-s) [background:url(/assets/img-dcecf0bcc4.png)_center_/_cover] relative no-underline" data-node="5784" href={href('/practice-detail.html')}>
+            <a className="self-stretch min-h-[61px] w-full max-w-[341.33px] flex flex-row gap-space-s py-space-m px-space-l justify-center items-center rounded-(--radius-s) [background:url(/assets/img-dcecf0bcc4.png)_center_/_cover] relative no-underline" data-node="5784" href={href('/package-space.html')}>
               <p className="text-text-on-image font-['Golos_Text'] text-[17px] font-normal leading-[29px] [white-space:nowrap] tracking-[0.03em]" data-node="5785">Открыть пространство</p>
               <div className="w-full max-w-[14px] min-h-[14px] flex flex-row gap-[1.43px] justify-center items-center relative" data-node="5786">
                 <div className="w-[11.88px] h-[9.65px] relative" data-node="5787">

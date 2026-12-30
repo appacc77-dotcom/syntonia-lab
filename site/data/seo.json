@@ -176,6 +176,54 @@
    "description": "7 глубоких практик Syntonia в одном пакете: доступ на 12 месяцев, состав и стоимость.",
    "ogType": "website",
    "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-anxiety.html": {
+   "title": "Когда тревожно — Syntonia",
+   "description": "Бесплатная аудиопрактика, 11 минут: для балансировки нервной системы.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-release.html": {
+   "title": "Отпустить напряжение — Syntonia",
+   "description": "Бесплатная аудиопрактика телесного расслабления, 8 минут.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-strength.html": {
+   "title": "Вернуть себе силы — Syntonia",
+   "description": "Бесплатная аудиопрактика при усталости и выгорании, 14 минут.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-pain.html": {
+   "title": "Код Боли. Возвращение к себе — Syntonia",
+   "description": "Аудиопрактика Syntonia: мягкое принятие боли и путь к целостности.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/package-codes.html": {
+   "title": "Пакет «Коды построения реальности» — Syntonia",
+   "description": "7 кодов состояний в одном пакете: состав, доступ на 12 месяцев и стоимость.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/package-space.html": {
+   "title": "Пакет «Пространство практик Syntonia» — Syntonia",
+   "description": "15 практик в одном пакете: состав, доступ на 12 месяцев и стоимость.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/question.html": {
+   "title": "Задать вопрос — Syntonia",
+   "description": "Напишите школе Syntonia письмом на почту или через форму на сайте.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/payment-failed.html": {
+   "title": "Оплата не прошла — Syntonia",
+   "description": "Оплата не завершена: проверьте заказ и попробуйте ещё раз.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
   }
  }
 }

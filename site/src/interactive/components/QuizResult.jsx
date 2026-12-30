@@ -29,8 +29,17 @@ export function QuizResult({ answers, onRestart }) {
           </div>
           {code.text.map((text) => <p key={text} className="quiz-result-text">{text}</p>)}
           {second ? <p className="quiz-result-second">Рядом звучит: {CODES[second].name}</p> : null}
+          <div className="quiz-gift">
+            <div className={`quiz-gift-art ${code.art}`} data-in="" aria-hidden="true"></div>
+            <div>
+              <p className="quiz-offer-label">Практика в подарок</p>
+              <h3>{code.name}</h3>
+              <p>Аудиопрактика, около 25&nbsp;минут. Первый мягкий шаг к себе.</p>
+            </div>
+            <a className="quiz-result-gift" href={href(`/gift.html?code=${first}`)}>Открыть подарок</a>
+          </div>
           <div className="quiz-offer">
-            <p className="quiz-offer-label">Твоя практика</p>
+            <p className="quiz-offer-label">Полная практика</p>
             <h3>«{code.name.replace(' ', '\u00a0')}. {code.subtitle}»</h3>
             <p className="quiz-offer-meta">52 минуты, доступ 12 месяцев</p>
             <p className="quiz-offer-price"><strong>{OFFER.price}</strong> <s aria-label={`Обычная цена ${OFFER.full}`}>{OFFER.full}</s> <span>{OFFER.note}</span></p>

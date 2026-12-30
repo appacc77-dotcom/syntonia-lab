@@ -227,6 +227,10 @@
   "d": "img-ccc7781894-d.webp",
   "m": "img-ccc7781894-m.webp"
  },
+ "img-cover-anger.jpg": {
+  "d": "img-cover-anger-d.webp",
+  "m": "img-cover-anger-m.webp"
+ },
  "img-cover-body.jpg": {
   "d": "img-cover-body-d.webp",
   "m": "img-cover-body-m.webp"
@@ -239,13 +243,29 @@
   "d": "img-cover-evening-d.webp",
   "m": "img-cover-evening-m.webp"
  },
+ "img-cover-fear.jpg": {
+  "d": "img-cover-fear-d.webp",
+  "m": "img-cover-fear-m.webp"
+ },
+ "img-cover-future.jpg": {
+  "d": "img-cover-future-d.webp",
+  "m": "img-cover-future-m.webp"
+ },
  "img-cover-higher.jpg": {
   "d": "img-cover-higher-d.webp",
   "m": "img-cover-higher-m.webp"
  },
+ "img-cover-indig.jpg": {
+  "d": "img-cover-indig-d.webp",
+  "m": "img-cover-indig-m.webp"
+ },
  "img-cover-joy.jpg": {
   "d": "img-cover-joy-d.webp",
   "m": "img-cover-joy-m.webp"
+ },
+ "img-cover-lost.jpg": {
+  "d": "img-cover-lost-d.webp",
+  "m": "img-cover-lost-m.webp"
  },
  "img-cover-more.jpg": {
   "d": "img-cover-more-d.webp",
@@ -255,6 +275,14 @@
   "d": "img-cover-package-d.webp",
   "m": "img-cover-package-m.webp"
  },
+ "img-cover-pain.jpg": {
+  "d": "img-cover-pain-d.webp",
+  "m": "img-cover-pain-m.webp"
+ },
+ "img-cover-pride.jpg": {
+  "d": "img-cover-pride-d.webp",
+  "m": "img-cover-pride-m.webp"
+ },
  "img-cover-rift.jpg": {
   "d": "img-cover-rift-d.webp",
   "m": "img-cover-rift-m.webp"
@@ -262,6 +290,10 @@
  "img-cover-stand.jpg": {
   "d": "img-cover-stand-d.webp",
   "m": "img-cover-stand-m.webp"
+ },
+ "img-cover-warm.jpg": {
+  "d": "img-cover-warm-d.webp",
+  "m": "img-cover-warm-m.webp"
  },
  "img-d6bc203189.webp": {
   "d": "img-d6bc203189-d.webp",

@@ -25,6 +25,7 @@ const init=()=>{
     return
    }
    if(text==='как это работает')u.pathname=path('method.html').pathname
+   if(text==='задать вопрос')u.pathname=path('question.html').pathname
    if(text==='читать выпуск'){e.preventDefault();e.stopPropagation();note('Выпуск готовится к публикации');return}
    if(u.pathname.replace(/\/$/,'/index.html')===here&&(!u.hash||['#faq','#voices','#formats','#request'].includes(u.hash))){
     e.preventDefault();e.stopPropagation();closeMenu()

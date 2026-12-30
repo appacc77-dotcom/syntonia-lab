@@ -43,4 +43,7 @@ function FreePracticePage({ id }) {
   )
 }
 
+export const PracticeAnxietyPage = () => <FreePracticePage id="anxiety" />
+export const PracticeReleasePage = () => <FreePracticePage id="release" />
+export const PracticeStrengthPage = () => <FreePracticePage id="strength" />
 export const PracticeEveningPage = () => <FreePracticePage id="evening" />

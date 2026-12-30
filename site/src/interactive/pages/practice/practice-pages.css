@@ -96,3 +96,55 @@ main#main#main#main#main.practice-page { width: 100%; height: auto; min-height: 
   .practice-page { --pp-side: 16px; }
   .practice-page h1 { font-size: 28px; line-height: 36px; }
 }
+/* Черновик: пакеты «Коды» и «Пространство», платная практика, вопрос, оплата не прошла */
+.pp-cover-right { background-position: 78% center; }
+main#main#main#main#main.pp-dark { background: #3A3323; }
+.pp-dark .pp-back { color: #F2DBAB; }
+.pp-exclusive { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: center; margin-top: 32px; padding: 24px; border: 1px solid #8A8560; border-radius: 12px; background: #2B2720; color: #EADCC2; }
+.pp-exclusive .pp-thumb { border-radius: 4px; aspect-ratio: 4 / 3; }
+.practice-page .pp-exclusive h2 { margin: 0 0 12px; color: #FBF8F1; font-size: 32px; line-height: 42px; text-align: left; }
+.pp-exclusive .pp-label { color: #F2DBAB; }
+.pp-dark .pp-set { background: linear-gradient(#3A3323, #DFD3C3 42%); }
+.pp-dark .pp-set h2 { color: #FBF8F1; }
+.pp-set .pp-group { margin: 0 0 24px; color: #FBF8F1; font: 300 29px/38px Literata, serif; }
+.pp-set ul + .pp-group { margin-top: 64px; color: #3A2214; }
+.pp-quote { max-width: 860px; margin: 72px auto 0; color: #5A5A36; font: italic 300 32px/44px Literata, serif; text-align: center; text-wrap: balance; }
+.pp-gives-4 ol { grid-template-columns: repeat(4, 1fr); }
+.practice-page > .pp-notice { max-width: 640px; padding-top: 168px; text-align: center; }
+.pp-notice .pp-lead { margin-top: 16px; text-wrap: balance; }
+.pp-order { margin-top: 32px; padding: 24px; border-radius: 12px; background: #F4E9DA; text-align: left; }
+.pp-order .pp-label { margin-bottom: 4px; font-size: 13px; }
+.pp-order-name { color: #3A2214; font: 300 24px/32px Literata, serif; }
+.pp-order-name + .pp-label { margin-top: 16px; }
+.pp-order .order-full, .pp-order .order-note { font-size: 18px; color: #6B6357; }
+.pp-notice .pp-buy { justify-content: center; }
+.pp-notice .pp-back { margin: 0; text-decoration: underline; text-underline-offset: 4px; }
+.pp-notice .pp-back span { display: none; }
+.pp-notice a:not(.pp-button) { color: #5A5A36; text-underline-offset: 3px; }
+.pp-ask { text-align: left !important; }
+.pp-ask .pp-lead { text-wrap: pretty; }
+.pp-or { display: flex; align-items: center; gap: 16px; margin: 28px 0; color: #6B6357; font-size: 15px; }
+.pp-or::before, .pp-or::after { content: ''; flex: 1; height: 1px; background: #C9BEA4; }
+.pp-ask form { display: grid; gap: 20px; }
+.pp-ask label .pp-label { display: block; margin-bottom: 8px; font-size: 13px; }
+.pp-ask :is(input:not([type=checkbox]), textarea) { width: 100%; padding: 14px 16px; border: 1px solid #8A8560; border-radius: 4px; background: #FBF8F1; color: #3A2214; font: 400 16px/24px 'Golos Text', sans-serif; }
+.pp-ask :is(input, textarea)::placeholder { color: #6B6357; }
+.pp-ask :is(input, textarea):focus-visible { outline: 2px solid #5A5A36; outline-offset: 1px; }
+.pp-agree { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 23px; }
+.pp-agree input { flex: none; width: 20px; height: 20px; margin: 2px 0; accent-color: #5A5A36; }
+.pp-ask button { border: 0; cursor: pointer; }
+.pp-ask form .pp-note { min-height: 22px; margin: 0; }
+@media (max-width: 1199px) { .pp-gives-4 ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+  .pp-exclusive { grid-template-columns: 40% 1fr; gap: 28px; padding: 20px; }
+  .practice-page .pp-exclusive h2 { font-size: 26px; line-height: 35px; }
+  .pp-quote { margin-top: 56px; font-size: 26px; line-height: 37px; }
+}
+@media (max-width: 600px) {
+  .pp-exclusive { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 12px 12px 24px; }
+  .pp-exclusive > div:last-child { padding: 0 8px; }
+  .pp-gives-4 ol { grid-template-columns: minmax(0, 1fr); }
+  .pp-quote { margin-top: 40px; font-size: 22px; line-height: 32px; }
+  .practice-page > .pp-notice { padding-top: 124px; }
+  .pp-set .pp-group { font-size: 24px; line-height: 32px; }
+}
