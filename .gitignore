@@ -1,0 +1,10 @@
+# сборка React-исходников (см. site/)
+site/node_modules/
+site/dist/
+site/.ssr/
+# служебное
+.DS_Store
+*.log
+node_modules/
+# отчёты проверок
+.qa/
