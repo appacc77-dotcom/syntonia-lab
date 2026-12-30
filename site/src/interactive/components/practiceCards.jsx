@@ -4,7 +4,7 @@ export const PRACTICE_CARDS = [
   (
 <div className="flex-1 min-h-[470.72px] w-full max-w-[296px] flex flex-col items-start rounded-m bg-bg-page relative [overflow:hidden]" data-node="5049">
               <div className="self-stretch w-full max-w-[296px] min-h-[256px] flex flex-row px-[10px] items-start shrink-0 rounded-[var(--radius-m,_12px)_var(--radius-m,_12px)_0px_0px] [background:url(/assets/img-810105aa32.jpg)_-324px_-20px_/_620px_620px] [overflow:hidden]" data-node="5050" role="img" aria-label="Практика Syntonia"></div>
-              <div className="practice-copy flex-1 self-stretch w-full cursor-pointer min-h-[214.72px] w-full max-w-[296px] flex flex-col gap-space-m p-space-l items-start relative [overflow:hidden]" data-node="5051" data-fx-link="text">
+              <div className="practice-copy flex-1 self-stretch w-full cursor-pointer min-h-[214.72px] w-full max-w-[296px] flex flex-col gap-space-m p-space-l items-start relative [overflow:hidden]" data-node="5051">
                 <div className="w-58 min-h-[88px] flex flex-col gap-space-s items-start relative" data-node="5052">
                   <p className="text-text-primary font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="5053">Освобождение <br />от чужого и лишнего.</p>
                   <p className="text-text-deep font-['Golos_Text'] text-[16px] font-normal leading-[24px] [white-space:nowrap]" data-node="5054">Практика завершения дня</p>
@@ -38,7 +38,7 @@ export const PRACTICE_CARDS = [
   (
 <div className="flex-1 min-h-[466.72px] w-full max-w-[296px] flex flex-col items-start rounded-m bg-bg-page relative [overflow:hidden]" data-node="5069">
               <div className="self-stretch w-full max-w-[296px] min-h-[256px] flex flex-row px-[10px] items-start shrink-0 rounded-[var(--radius-m,_12px)_var(--radius-m,_12px)_0px_0px] [background:url(/assets/img-666aae85bc.png)_-186.09px_-46.26px_/_618.91px_348.32px] [overflow:hidden]" data-node="5070" role="img" aria-label="Практика Syntonia"></div>
-              <div className="practice-copy flex-1 self-stretch w-full cursor-pointer min-h-[210.72px] flex flex-col gap-space-m p-space-l items-start relative [overflow:hidden]" data-node="5071" data-fx-link="text">
+              <div className="practice-copy flex-1 self-stretch w-full cursor-pointer min-h-[210.72px] flex flex-col gap-space-m p-space-l items-start relative [overflow:hidden]" data-node="5071">
                 <div className="w-[219px] min-h-[84px] flex flex-col gap-space-s items-start relative" data-node="5072">
                   <p className="text-text-primary font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="5073">Когда тревожно</p>
                   <p className="text-text-deep font-['Golos_Text'] text-[16px] font-normal leading-[24px]" data-node="5074">Для балансировки нервной<br />системы</p>
@@ -72,7 +72,7 @@ export const PRACTICE_CARDS = [
   (
 <div className="flex-1 min-h-[470.72px] w-full max-w-[296px] flex flex-col items-start rounded-m bg-bg-page relative [overflow:hidden]" data-node="5089">
               <div className="self-stretch w-full max-w-[296px] min-h-[256px] flex flex-row px-[10px] items-start shrink-0 rounded-[var(--radius-m,_12px)_var(--radius-m,_12px)_0px_0px] [background:url(/assets/img-ae60a7f14c.png)_center_/_cover] [overflow:hidden]" data-node="5090" role="img" aria-label="Практика Syntonia"></div>
-              <div className="practice-copy flex-1 self-stretch w-full cursor-pointer min-h-[214.72px] flex flex-col gap-space-m p-space-l items-start relative [overflow:hidden]" data-node="5091" data-fx-link="text">
+              <div className="practice-copy flex-1 self-stretch w-full cursor-pointer min-h-[214.72px] flex flex-col gap-space-m p-space-l items-start relative [overflow:hidden]" data-node="5091">
                 <div className="w-[190px] min-h-[88px] flex flex-col gap-space-s items-start relative" data-node="5092">
                   <p className="text-text-primary font-['Literata'] text-[22px] font-light leading-[28px]" data-node="5093">Отпустить <br />напряжение</p>
                   <p className="text-text-deep font-['Golos_Text'] text-[16px] font-normal leading-[24px] [white-space:nowrap]" data-node="5094">Телесное расслабление</p>
@@ -106,7 +106,7 @@ export const PRACTICE_CARDS = [
   (
 <div className="flex-1 min-h-[466.72px] w-full max-w-[296px] flex flex-col items-start rounded-m bg-bg-page relative [overflow:hidden]" data-node="5109">
               <div className="self-stretch w-full max-w-[296px] min-h-[256px] flex flex-row px-[10px] items-start shrink-0 rounded-[var(--radius-m,_12px)_var(--radius-m,_12px)_0px_0px] [background:url(/assets/img-72e7b0b1b6.png)_center_/_cover] [overflow:hidden]" data-node="5110" role="img" aria-label="Практика Syntonia"></div>
-              <div className="practice-copy flex-1 self-stretch w-full cursor-pointer min-h-[210.72px] flex flex-col gap-space-m p-space-l items-start relative [overflow:hidden]" data-node="5111" data-fx-link="text">
+              <div className="practice-copy flex-1 self-stretch w-full cursor-pointer min-h-[210.72px] flex flex-col gap-space-m p-space-l items-start relative [overflow:hidden]" data-node="5111">
                 <div className="w-[215px] min-h-[84px] flex flex-col gap-space-s items-start relative" data-node="5112">
                   <p className="text-text-primary font-['Literata'] text-[22px] font-light leading-[28px] [white-space:nowrap]" data-node="5113">Вернуть себе силы</p>
                   <p className="text-text-deep font-['Golos_Text'] text-[16px] font-normal leading-[24px]" data-node="5114">При усталости, выгорании,<br />и пустоте</p>

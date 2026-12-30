@@ -37,9 +37,6 @@ html[data-pointer-scroll] .fx-header-hidden main > div:has(> .site-header):not(.
     mask: linear-gradient(105deg, #000 42%, rgba(0, 0, 0, 0.3) 50%, #000 58%) 0 0 / 300% 100% no-repeat;
     animation: fx-shimmer var(--fx-mid) var(--fx-ease) both;
   }
-  /* Текст карточки практики откликается как текстовая ссылка (motion.css); при наведении на саму кнопку карточка не тускнеет. */
-  .fx .practice-copy { transition: opacity 150ms ease; }
-  .fx .practice-copy:hover:not(:has(a:hover)) { opacity: 0.82; }
   .fx [data-fx-arrow] { transition: transform var(--fx-fast) var(--fx-ease); }
   .fx [data-fx-link]:hover > [data-fx-arrow] { transform: translateX(5px); }
   @keyframes fx-glint { to { transform: translateX(110%); } }
