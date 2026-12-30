@@ -599,3 +599,17 @@ main#main#main#main#main.gift-page { width: 100%; height: auto; min-height: 100v
   .gift h1 { font-size: 30px; line-height: 38px; }
   .gift-card h2 { font-size: 28px; line-height: 36px; }
 }
+
+/* ===== «Все выпуски»: карточки как у «Практик для мягкого входа» =====
+   Тонкая обводка, скругление 12 px, фото вплотную к краям, кнопки на одной линии. */
+main#main#main#main#main [data-node='3253'] { align-items: stretch; }
+main#main#main#main#main :is([data-node='3254'], [data-node='3267'], [data-node='3280'], [data-node='3293']) { gap: 0; border-radius: 12px; background: var(--color-bg-page); }
+main#main#main#main#main :is([data-node='3254'], [data-node='3267'], [data-node='3280'], [data-node='3293'])::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--color-accent-muted, #8A8560); pointer-events: none; }
+main#main#main#main#main :is([data-node='3254'], [data-node='3267'], [data-node='3280'], [data-node='3293']) > :last-child { flex: 1 0 auto; padding: 20px 24px 24px; gap: 16px; }
+main#main#main#main#main :is([data-node='3254'], [data-node='3267'], [data-node='3280'], [data-node='3293']) > :last-child > p { height: auto; min-height: 0; }
+main#main#main#main#main :is([data-node='3254'], [data-node='3267'], [data-node='3280'], [data-node='3293']) > :last-child > :last-child { margin-top: auto; }
+main#main#main#main#main :is([data-node='3255'], [data-node='3268'], [data-node='3281'], [data-node='3294']) { padding-inline: 24px; }
+/* На телефоне фото полноценной высоты, а не полоской; на 434–767 px кадр больше не повторяется. */
+@media (max-width: 767px) {
+  main#main#main#main#main :is([data-node='3255'], [data-node='3268'], [data-node='3281'], [data-node='3294']) { min-height: 220px; background-size: cover; background-position: center; background-repeat: no-repeat; }
+}
