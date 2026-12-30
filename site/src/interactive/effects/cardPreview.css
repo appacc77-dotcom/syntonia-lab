@@ -34,8 +34,8 @@
     .fx main [data-node="2820"] [data-assembly][data-arriving]:not(:focus-within) {
       --spread: 66px;
     }
-    /* Практики для мягкого входа: общая боковая амплитуда сайта, как у пакетов и форматов. */
-    .fx main .practice-track [data-assembly="sides"][data-arriving]:not(:focus-within) {
+    /* Практики для мягкого входа и «Все выпуски»: общая боковая амплитуда сайта, как у пакетов и форматов. */
+    .fx main :is(.practice-track, [data-node="3253"]) [data-assembly="sides"][data-arriving]:not(:focus-within) {
       --spread: min(10vw, 144px);
     }
   }
