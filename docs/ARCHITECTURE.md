@@ -97,7 +97,8 @@ body
 | Карточки пакетов на «Практиках» | `interactive/components/PackageCards.jsx`, вид в `polish.css` |
 | Запись | `interactive/components/BookingForm.jsx`, `BookingFormats.jsx`, `bookingPanels.jsx`; настройки в `data/form-config.json` |
 | Тест | `interactive/components/QuizWizard.jsx`, итог в `QuizResult.jsx`; вопросы в `content/quiz.js`, коды, тексты и правило подсчёта в `content/quizCodes.js` |
-| Подарок после теста | `interactive/pages/gift/GiftPage.jsx`, плеер `components/AudioPlayer.jsx`; код берётся из адреса `gift.html?code=pain`; файлы записей в `data/gift-audio.json` (`all` для одной общей или по одному на код), сами файлы в `site/public/audio/` |
+| Предложение после теста | цены в `content/quizOffer.js`, карточка в `components/QuizResult.jsx`, заказ на странице оплаты в `components/CheckoutOrder.jsx` (`?code=pain&offer=quiz`) |
+| Подарок (с lab-v51 без ссылок) | `interactive/pages/gift/GiftPage.jsx`, плеер `components/AudioPlayer.jsx`; код берётся из адреса `gift.html?code=pain`; файлы записей в `data/gift-audio.json` (`all` для одной общей или по одному на код), сами файлы в `site/public/audio/` |
 | Оплата | согласия и кнопка: `interactive/components/CheckoutConsent.jsx` |
 | Фото перед вопросами | `interactive/components/PhotoLine.jsx` |
 | Читалка | `interactive/reader/BookReaderPage.jsx`, `markdown.js`, `reader.css` |
