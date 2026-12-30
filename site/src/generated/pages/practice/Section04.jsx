@@ -36,7 +36,7 @@ export function Section04() {
                 </div>
               </div>
               <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5195">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5196" data-m3-link href={href('/checkout-confirm.html')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
+                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5196" data-m3-link href={href('/checkout-confirm.html?code=rift')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
                   <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5197">Купить</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5198">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5199">
@@ -83,7 +83,7 @@ export function Section04() {
                 </div>
               </div>
               <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5225">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5226" data-m3-link href={href('/checkout-confirm.html')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
+                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5226" data-m3-link href={href('/checkout-confirm.html?code=more')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
                   <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5227">Купить</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5228">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5229">
@@ -132,7 +132,7 @@ export function Section04() {
                 </div>
               </div>
               <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5256">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5257" data-m3-link href={href('/checkout-confirm.html')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
+                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5257" data-m3-link href={href('/checkout-confirm.html?code=closeness')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
                   <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5258">Купить</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5259">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5260">
@@ -179,7 +179,7 @@ export function Section04() {
                 </div>
               </div>
               <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5286">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5287" data-m3-link href={href('/checkout-confirm.html')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
+                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5287" data-m3-link href={href('/checkout-confirm.html?code=stand')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
                   <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5288">Купить</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5289">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5290">
@@ -228,7 +228,7 @@ export function Section04() {
                 </div>
               </div>
               <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5317">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5318" data-m3-link href={href('/checkout-confirm.html')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
+                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5318" data-m3-link href={href('/checkout-confirm.html?code=body')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
                   <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5319">Купить</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5320">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5321">
@@ -275,7 +275,7 @@ export function Section04() {
                 </div>
               </div>
               <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5347">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5348" data-m3-link href={href('/checkout-confirm.html')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
+                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative" data-node="5348" data-m3-link href={href('/checkout-confirm.html?code=higher')} aria-current={isCurrent(route, '/checkout-confirm.html') ? 'page' : undefined}>
                   <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5349">Купить</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5350">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5351">
@@ -324,7 +324,7 @@ export function Section04() {
                 </div>
               </div>
               <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5378">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5379" href={href('/checkout-confirm.html')}>
+                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5379" href={href('/checkout-confirm.html?code=joy')}>
                   <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5380">Купить</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5381">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5382">

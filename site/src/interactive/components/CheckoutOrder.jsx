@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
+import { DEEP } from '../content/deepPractices.js'
 import { CODES } from '../content/quizCodes.js'
 import { OFFER } from '../content/quizOffer.js'
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-/** Заказ из адреса: ?code=pain&offer=quiz. Без offer цена обычная, без кода остаётся «Код Боли», как в макете. */
+/** Заказ из адреса: ?code=pain&offer=quiz или ?code=joy (глубокие практики, всегда обычная цена). Без offer цена обычная, без кода остаётся «Код Боли», как в макете. */
 function useOrder() {
   const [order, setOrder] = useState({ id: 'pain', offer: false })
   // адрес известен только в браузере, в готовом HTML заказ по умолчанию
@@ -12,12 +13,15 @@ function useOrder() {
     const query = new URLSearchParams(window.location.search)
     const id = query.get('code')
     if (Object.hasOwn(CODES, id)) setOrder({ id, offer: query.get('offer') === 'quiz' })
+    else if (Object.hasOwn(DEEP, id)) setOrder({ id, offer: false })
   }, [])
   return order
 }
 
 export function OrderName() {
-  const code = CODES[useOrder().id]
+  const { id } = useOrder()
+  if (DEEP[id]) return DEEP[id]
+  const code = CODES[id]
   return `${code.name}. ${code.subtitle}`
 }
 
