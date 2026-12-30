@@ -66,7 +66,7 @@ export const MAIN_PAGES = ['index', 'method', 'masters', 'practice', 'library', 
 export const ALL_PAGES = [...MAIN_PAGES, 'practice-detail', 'library/book', 'library/book-chapter-intro',
   'library/book-chapter', 'library/book-chapter-story', 'library/book-chapter-technique', 'login',
   'account-profile', 'account-practices', 'account-history', 'checkout-confirm', 'thanks-booking',
-  'thanks-purchase', 'legal-terms', 'legal-privacy', 'legal-consent', 'legal-refund', 'not-found']
+  'thanks-purchase', 'gift', 'legal-terms', 'legal-privacy', 'legal-consent', 'legal-refund', 'not-found']
 
 const set = arg('set', 'all')
 const widths = arg('widths') ? arg('widths').split(',').map(Number) : null

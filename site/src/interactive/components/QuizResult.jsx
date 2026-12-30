@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { CODES, quizResult } from '../content/quizCodes.js'
-import formConfig from '../../../data/form-config.json'
+import { useHref } from '../links.jsx'
 
 /** Итог теста: код состояния, что он значит и следующий шаг. Размеры и цвета: .quiz-result в polish.css. */
 export function QuizResult({ answers, onRestart }) {
+  const href = useHref()
   const heading = useRef(null)
   const [first, second] = quizResult(answers)
   const code = CODES[first]
@@ -13,10 +14,6 @@ export function QuizResult({ answers, onRestart }) {
     window.scrollTo({ top: 0, behavior: 'instant' })
     heading.current?.focus({ preventScroll: true })
   }, [])
-
-  // способ выдачи практики не выбран: пока кнопка открывает письмо с названием кода
-  const gift = `mailto:${formConfig.fallbackEmail}?subject=${encodeURIComponent(`Практика в подарок: ${code.name}`)}`
-    + `&body=${encodeURIComponent(`Здравствуйте! Мой результат теста: ${code.name}. Хочу получить практику в подарок.`)}`
 
   return (
     <div className="quiz-result">
@@ -32,7 +29,7 @@ export function QuizResult({ answers, onRestart }) {
           {code.text.map((text) => <p key={text} className="quiz-result-text">{text}</p>)}
           {second ? <p className="quiz-result-second">Рядом звучит: {CODES[second].name}</p> : null}
           <div className="quiz-result-actions">
-            <a className="quiz-result-gift" href={gift}>Получить практику в подарок</a>
+            <a className="quiz-result-gift" href={href(`/gift.html?code=${first}`)}>Получить практику в подарок</a>
             <button type="button" className="quiz-result-restart" onClick={onRestart}>Пройти заново</button>
           </div>
           <p className="quiz-result-note">Тест помогает заметить своё состояние. Это не диагноз.</p>

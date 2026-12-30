@@ -123,6 +123,12 @@
    "ogType": "website",
    "ogImage": "social/og-thanks-purchase.jpg"
   },
+  "/gift.html": {
+   "title": "Практика в подарок — Syntonia",
+   "description": "Практика в подарок после теста состояния: запись и подсказки, как её слушать.",
+   "ogType": "website",
+   "ogImage": "social/og-quiz.jpg"
+  },
   "/not-found.html": {
    "title": "Страница не найдена — Syntonia",
    "description": "Такой страницы нет: возможно, ссылка устарела или в адресе опечатка.",

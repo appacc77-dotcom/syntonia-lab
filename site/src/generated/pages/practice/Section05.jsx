@@ -3,7 +3,7 @@ import { useHref } from '../../../interactive/links.jsx'
 export function Section05() {
   const href = useHref()
   return (
-    <div className="relative min-h-[2077.98px] w-full flex flex-row justify-center items-start bg-bg-practice" data-node="5422">
+    <div id="codes" className="relative min-h-[2077.98px] w-full flex flex-row justify-center items-start bg-bg-practice" data-node="5422">
       <div className="flex-1 min-h-[2077.98px] w-full max-w-[1280px] flex flex-col gap-space-3xl pt-space-4xl items-start relative [overflow:hidden]" data-node="5423">
         <div className="self-stretch min-h-[176px] w-full max-w-[1280px] flex flex-col gap-4 py-space-m items-center relative" data-node="5424">
           <h2 className="text-text-primary font-['Literata'] text-[75px] font-light leading-[94px] [white-space:nowrap]" data-node="5425">Коды состояний</h2>

@@ -100,6 +100,11 @@
       "frame": "thanks-purchase"
     },
     {
+      "route": "/gift.html",
+      "page": "Technical",
+      "frame": "gift"
+    },
+    {
       "route": "/not-found.html",
       "page": "Technical",
       "frame": "not-found"

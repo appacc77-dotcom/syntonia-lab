@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { QUIZ } from '../content/quiz.js'
 import { QuizResult } from './QuizResult.jsx'
 
@@ -20,20 +20,40 @@ const IDS = {
   texts: [5987, 5991, 5995, 5999, 6003, 6007, 6011],
 }
 
+// Итог хранится до закрытия вкладки: со страницы подарка можно вернуться к нему (quiz.html#result).
+const STORE = 'syntonia-quiz'
+const HASH = '#result'
+const readAnswers = () => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORE))
+    const valid = Array.isArray(saved) && saved.length === QUIZ.length
+      && saved.every((value, i) => Number.isInteger(value) && value >= 0 && value < QUIZ[i].options.length)
+    return valid ? saved : null
+  } catch { return null }
+}
+const saveAnswers = (answers) => {
+  try { answers ? sessionStorage.setItem(STORE, JSON.stringify(answers)) : sessionStorage.removeItem(STORE) } catch { /* приватный режим */ }
+  history.replaceState(null, '', location.pathname + location.search + (answers ? HASH : ''))
+}
+
 export function QuizWizard() {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState(() => QUIZ.map(() => null))
   const [result, setResult] = useState(false)
+  useEffect(() => {
+    const saved = window.location.hash === HASH ? readAnswers() : null
+    if (saved) { setAnswers(saved); setResult(true) }
+  }, [])
   const current = QUIZ[step]
   const progress = Math.round((step / QUIZ.length) * 100)
   const select = (index) => setAnswers((prev) => prev.map((value, i) => i === step ? index : value))
   const answered = answers[step] !== null
   const next = () => {
     if (!answered) return
-    if (step === QUIZ.length - 1) setResult(true)
+    if (step === QUIZ.length - 1) { saveAnswers(answers); setResult(true) }
     else setStep((value) => value + 1)
   }
-  const restart = () => { setAnswers(QUIZ.map(() => null)); setStep(0); setResult(false) }
+  const restart = () => { saveAnswers(null); setAnswers(QUIZ.map(() => null)); setStep(0); setResult(false) }
   if (result) return <QuizResult answers={answers} onRestart={restart} />
   return (
     <div className="w-[640px] min-h-[618.5px] flex flex-col gap-6 items-center relative [overflow:hidden]" data-node="5952">

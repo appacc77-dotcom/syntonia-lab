@@ -13,6 +13,7 @@ import { AccountProfilePage } from './pages/account-profile.jsx'
 import { PracticeDetailPage } from './pages/practice-detail.jsx'
 import { ThanksBookingPage } from './pages/thanks-booking.jsx'
 import { ThanksPurchasePage } from './pages/thanks-purchase.jsx'
+import { GiftPage } from '../interactive/pages/gift/GiftPage.jsx'
 import { NotFoundPage } from './pages/not-found.jsx'
 import { LegalTermsPage } from './pages/legal-terms.jsx'
 import { LegalPrivacyPage } from './pages/legal-privacy.jsx'
@@ -38,6 +39,7 @@ export const ROUTES = {
   '/practice-detail.html': PracticeDetailPage,
   '/thanks-booking.html': ThanksBookingPage,
   '/thanks-purchase.html': ThanksPurchasePage,
+  '/gift.html': GiftPage,
   '/not-found.html': NotFoundPage,
   '/legal-terms.html': LegalTermsPage,
   '/legal-privacy.html': LegalPrivacyPage,

@@ -546,3 +546,56 @@ main#main#main#main#main[data-node='5950']:has(.quiz-result) { height: auto !imp
 main#main#main#main#main#main .consent-error { color: #9B3B2E; font-size: 13px; line-height: 18px; }
 .consent-pay { border: 0; }
 .consent-pay[aria-disabled='true'] { cursor: default; }
+/* Подарок после теста: gift.html (lab-v44) */
+main#main#main#main#main.gift-page { width: 100%; height: auto; min-height: 100vh; }
+.gift { box-sizing: border-box; flex: 1 0 auto; width: 100%; max-width: 1008px; margin: 0 auto; padding: 160px 24px 96px; display: flex; flex-direction: column; align-items: center; color: #433D34; font-family: 'Golos Text', sans-serif; }
+.gift * { box-sizing: border-box; }
+.gift-top { margin-bottom: 40px; text-align: center; }
+.gift-label { color: #5A5A36; font-size: 13px; line-height: 20px; letter-spacing: .16em; text-transform: uppercase; }
+.gift h1 { margin-top: 16px; color: #3A2214; font: 300 48px/60px Literata, serif; }
+.gift-lead { max-width: 640px; margin-top: 12px; font-size: 20px; line-height: 32px; text-wrap: balance; }
+.gift-card { display: flex; width: 100%; overflow: hidden; border: 1px solid #C9BEA4; border-radius: 16px; }
+.gift-art { flex: none; width: 350px; background-position: 50% 15%; background-size: cover; }
+.gift-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 40px; }
+.gift-card h2 { color: #3A2214; font: 300 38px/46px Literata, serif; }
+.gift-subtitle { margin-top: 4px; color: #6B6357; font: 300 22px/28px Literata, serif; }
+.gift ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: gift; font-size: 16px; line-height: 25px; }
+.gift li { display: flex; gap: 14px; counter-increment: gift; text-wrap: pretty; }
+.gift li::before { content: counter(gift); flex: none; width: 14px; color: #5A5A36; font: 300 20px/25px Literata, serif; }
+.gift-next { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; margin-top: 24px; padding: 28px 40px; border: 1px solid #C9BEA4; border-radius: 16px; }
+.gift-next h2 { color: #3A2214; font: 300 24px/32px Literata, serif; }
+.gift-next p { margin-top: 4px; font-size: 16px; line-height: 25px; }
+.gift-button { flex: none; padding: 14px 24px; border-radius: 4px; background: #5A5A36; color: #FBF8F1; font-size: 16px; line-height: 20px; text-align: center; text-decoration: none; }
+.gift-back { margin-top: 14px; padding: 10px; color: #5A5A36; font-size: 15px; line-height: 24px; text-decoration: none; }
+.audio-player { display: flex; align-items: center; gap: 16px; min-height: 82px; padding: 14px 18px; border: 1px solid #5A5A36; border-radius: 12px; }
+.audio-play { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #5A5A36; color: #FBF8F1; cursor: pointer; }
+.audio-play:disabled { opacity: .45; cursor: default; }
+.audio-seek { flex: 1; min-width: 0; height: 44px; margin: 0; appearance: none; background: linear-gradient(90deg, #5A5A36 var(--done), #C9BEA4 var(--done)) center / 100% 4px no-repeat; cursor: pointer; }
+.audio-seek::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #5A5A36; }
+.audio-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #5A5A36; }
+.audio-time { flex: none; color: #5A5A36; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.audio-empty { color: #6B6357; font-size: 16px; line-height: 24px; }
+.audio-play:focus-visible, .audio-seek:focus-visible { outline: 2px solid #5A5A36; outline-offset: 3px; }
+@media (max-width: 860px) {
+  .gift-art { width: 210px; }
+  .gift-body { padding: 28px; }
+  .gift-next { padding: 28px; }
+}
+@media (max-width: 600px) {
+  .gift { padding: 150px 24px 56px; }
+  .gift-top { margin-bottom: 24px; }
+  .gift h1 { margin-top: 10px; font-size: 34px; line-height: 42px; }
+  .gift-lead { font-size: 17px; line-height: 26px; }
+  .gift-card { flex-direction: column; }
+  .gift-art { width: 100%; height: 260px; }
+  .gift-body { gap: 20px; padding: 24px 20px 28px; }
+  .gift-card h2 { font-size: 32px; line-height: 40px; }
+  .audio-player { gap: 12px; min-height: 72px; padding: 12px; }
+  .audio-play { width: 48px; height: 48px; }
+  .gift-next { flex-direction: column; align-items: stretch; padding: 24px 20px; }
+}
+@media (max-width: 359px) {
+  .gift { padding-inline: 16px; }
+  .gift h1 { font-size: 30px; line-height: 38px; }
+  .gift-card h2 { font-size: 28px; line-height: 36px; }
+}
