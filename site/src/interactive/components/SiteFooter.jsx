@@ -14,7 +14,7 @@ const CONTACTS = [
   ['Telegram', null],
   ['Instagram', null],
   ['YouTube', null],
-  ['hello@syntonia.com', 'mailto:hello@syntonia.com'],
+  ['hello@syntonia.ru', 'mailto:hello@syntonia.ru'],
 ]
 const LEGAL = [
   ['Условия использования и продажи', '/legal-terms.html'],

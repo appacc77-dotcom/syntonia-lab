@@ -1,13 +1,13 @@
 # Порядок выпуска
 
-Git, метки версий, публикация, проверка опубликованного, откат и перенос на боевой сайт. Правила работы: [AGENTS.md](../AGENTS.md). Проверки: [TESTING.md](TESTING.md).
+Git, метки версий, публикация, проверка опубликованного, откат и домен. Правила работы: [AGENTS.md](../AGENTS.md). Проверки: [TESTING.md](TESTING.md).
 
 ## Репозитории и адреса
 
 | Что | Репозиторий | Адрес |
 |---|---|---|
-| Рабочая версия | `appacc77-dotcom/syntonia-lab` | https://appacc77-dotcom.github.io/syntonia-lab/ |
-| Боевой сайт | `appacc77-dotcom/syntonia-site` | https://appacc77-dotcom.github.io/syntonia-site/ |
+| Боевой сайт | `appacc77-dotcom/syntonia-lab` | https://syntonia.ru/ |
+| Прежний сайт, архив | `appacc77-dotcom/syntonia-site` | https://appacc77-dotcom.github.io/syntonia-site/ |
 | Рукопись книги | `appacc77-dotcom/syntonia-book`, закрытый | не публикуется |
 
 GitHub Pages публикует корень ветки `main` автоматически после каждой отправки. Отдельной ветки для публикации нет.
@@ -41,7 +41,7 @@ git push origin main lab-vN
 gh run list --commit $(git rev-parse HEAD) --json databaseId -q '.[0].databaseId'
 gh run watch <номер> --exit-status --interval 5
 ls assets/main-*                                   # имена собранных файлов
-curl -s https://appacc77-dotcom.github.io/syntonia-lab/ | grep -o 'main-[A-Za-z0-9_-]*\.\(js\|css\)' | sort -u
+curl -s https://syntonia.ru/ | grep -o 'main-[A-Za-z0-9_-]*\.\(js\|css\)' | sort -u
 ```
 
 Имена на сайте должны совпасть с именами в `assets/`. Если не совпали, публикация ещё идёт или страница отдана из кэша: повторить через минуту.
@@ -50,7 +50,7 @@ curl -s https://appacc77-dotcom.github.io/syntonia-lab/ | grep -o 'main-[A-Za-z0
 
 ```sh
 cd site
-npm run qa:widths -- --url https://appacc77-dotcom.github.io/syntonia-lab/ --widths 390,820,1024,1440 --no-shots
+npm run qa:widths -- --url https://syntonia.ru/ --widths 390,820,1024,1440 --no-shots
 ```
 
 ## Откат
@@ -89,30 +89,13 @@ git worktree add /tmp/lab-v25 lab-v25
 - В открытом репозитории только введение и коды 1–3. Полная рукопись остаётся в закрытом `syntonia-book`.
 - Разметка файла: [book/README.md](../book/README.md).
 
-## Перенос на боевой сайт
+## Публикация на syntonia.ru
 
-Состояние: **на паузе**. Запрошен владельцем после lab-v25 и остановлен им же до разбора планшетных ширин. В `syntonia-site` ничего не менялось. Возобновлять только после прямого подтверждения.
+Боевой сайт публикуется прямо из `syntonia-lab`, решение владельца от 2026-12-30. Перенос в `syntonia-site` отменён, тот репозиторий остаётся архивом. Каждая отправка в `main` сразу видна посетителям, поэтому превью и подтверждение обязательны до неё.
 
-Порядок, когда подтверждение получено:
-
-1. Убедиться, что переносимая версия прошла критерии приёмки из [TESTING.md](TESTING.md#критерии-приёмки-выпуска), включая проверку на настоящих устройствах.
-2. Склонировать `syntonia-site`, поставить на текущем состоянии метку `pre-lab-vN` для отката.
-3. Перенести из `syntonia-lab`: папку `site/` (без `node_modules`, `dist`, `.ssr`, `.qa`, `.gates`), `book/`, `docs/`, `AGENTS.md`.
-4. Заменить адрес публикации с `/syntonia-lab` на адрес боевого сайта в файлах:
-   - `site/scripts/publish.mjs`: `SITE_URL`, `BASE_PATH`;
-   - `site/data/seo.json`;
-   - `site/scripts/check-dist.mjs`;
-   - `site/scripts/gates/live.mjs`;
-   - `site/package.json`;
-   - `README.md`, ссылки в `docs/`.
-   Проверка: `rg -n "syntonia-lab" --glob '!assets' --glob '!*.html'` не должна ничего найти.
-5. Решить с владельцем три вопроса и записать ответы:
-   - открывать ли сайт поисковикам (сейчас стоит `noindex`);
-   - куда отправлять заявки (`site/data/form-config.json`: поставить `demo: false`; при `endpoint: null` форма открывает готовое письмо на `hello@syntonia.com` в почтовой программе);
-   - записи подарочных практик: вписать файлы в `site/data/gift-audio.json` (страница `gift.html` готова).
-6. `cd site && npm ci && npm run deploy`, затем полный прогон проверок.
-7. Показать владельцу снимки 390, 820, 1024, 1440 px боевой сборки.
-8. Коммит, метка `site-vN`, отправка, проверка опубликованного.
-9. Откат при проблеме: `git revert` до `pre-lab-vN`.
-
-Чего не делать при переносе: не переносить историю коммитов рабочей версии, не копировать собранные HTML и `assets/main-*` из `syntonia-lab` (в них зашит другой адрес), не трогать настройки Pages и домен без подтверждения.
+- Домен: файл `CNAME` в корне репозитория (не удалять) и настройка Pages.
+- DNS у REG.RU: четыре A-записи `@` на 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 и CNAME `www` на `appacc77-dotcom.github.io.`
+- Почта hello@syntonia.ru на «Почта-1» REG.RU: записи MX, SPF, DKIM и DMARC не трогать.
+- Адрес сайта в сборке: `SITE_URL` и `BASE_PATH` в `site/scripts/publish.mjs`.
+- `noindex` стоит на всех страницах, снимать только с согласия владельца.
+- Откат: `git revert` до нужной метки `lab-vN`.

@@ -1,9 +1,9 @@
 // Проверка ленты «Голоса» на главной с включёнными эффектами.
-// node scripts/qa/voices.mjs [--url http://127.0.0.1:5511/syntonia-lab] [--browser chromium|webkit] [--widths 390,820,1024,1440]
+// node scripts/qa/voices.mjs [--url http://127.0.0.1:5511] [--browser chromium|webkit] [--widths 390,820,1024,1440]
 import * as playwright from 'playwright'
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback }
-const url = arg('url', 'http://127.0.0.1:5511/syntonia-lab')
+const url = arg('url', 'http://127.0.0.1:5511')
 const widths = arg('widths', '320,390,820,1024,1440,1920').split(',').map(Number)
 const browser = await playwright[arg('browser', 'chromium')].launch()
 let failed = 0

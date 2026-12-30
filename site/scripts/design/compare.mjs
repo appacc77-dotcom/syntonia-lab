@@ -3,7 +3,7 @@
  * design:compare — попиксельная сверка сайта с эталонами из FigCraft.
  *
  *   npm run design:compare -- --pages booking --widths 1440,390
- *   npm run design:compare -- --url https://appacc77-dotcom.github.io/syntonia-lab/
+ *   npm run design:compare -- --url https://syntonia.ru/
  *   npm run design:compare -- --accept      записать текущую разницу как принятую (design/baseline.json)
  *
  * Без --url проверяется сборка в корне репозитория (сначала npm run deploy).

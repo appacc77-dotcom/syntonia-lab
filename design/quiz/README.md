@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Состояние | на сайте, кроме 1920 |
-| На сайте | [quiz.html](https://appacc77-dotcom.github.io/syntonia-lab/quiz.html) |
+| На сайте | [quiz.html](https://syntonia.ru/quiz.html) |
 | Макет | [quiz.figcraft](quiz.figcraft) |
 
 ![Все ширины](preview.jpg)

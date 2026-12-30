@@ -241,7 +241,7 @@ export function Fixture027() {
                 <p className="text-text-on-dark font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap]" data-node="4216">Telegram</p>
                 <p className="text-text-on-dark font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap]" data-node="4217">Instagram</p>
                 <p className="text-text-on-dark font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap]" data-node="4218">YouTube</p>
-                <p className="text-text-on-dark font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap]" data-node="4219">hello@syntonia.com</p>
+                <p className="text-text-on-dark font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap]" data-node="4219">hello@syntonia.ru</p>
               </div>
             </div>
           </div>

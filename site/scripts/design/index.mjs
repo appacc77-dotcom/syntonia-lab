@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DESIGN, dirOf, fileOf, flag, hasFile, readRegistry, refOf, sha } from './lib.mjs'
 
-const SITE = 'https://appacc77-dotcom.github.io/syntonia-lab/'
+const SITE = 'https://syntonia.ru/'
 const START = '<!-- design:index начало, руками не править -->'
 const END = '<!-- design:index конец -->'
 const CHECK = flag('check')

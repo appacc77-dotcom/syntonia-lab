@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Состояние | на сайте, кроме 1920 |
-| На сайте | [index.html](https://appacc77-dotcom.github.io/syntonia-lab/index.html) |
+| На сайте | [index.html](https://syntonia.ru/index.html) |
 | Макет | [index.figcraft](index.figcraft) |
 
 ![Все ширины](preview.jpg)

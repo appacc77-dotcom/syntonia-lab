@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Состояние | ждём макет |
-| На сайте | [not-found.html](https://appacc77-dotcom.github.io/syntonia-lab/not-found.html) |
+| На сайте | [not-found.html](https://syntonia.ru/not-found.html) |
 
 Сюда нужен файл `not-found.figcraft`: одна страница, рядом рамки всех ширин. Сейчас есть вёрстка на 1440 и 390; нужны хотя бы 820 и 1024.
 Порядок: [../README.md](../README.md#добавить-макет-новой-страницы).

@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Состояние | на сайте, кроме 1920 |
-| На сайте | [booking.html](https://appacc77-dotcom.github.io/syntonia-lab/booking.html) |
+| На сайте | [booking.html](https://syntonia.ru/booking.html) |
 | Макет | [booking.figcraft](booking.figcraft) |
 
 ![Все ширины](preview.jpg)

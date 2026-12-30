@@ -7,7 +7,7 @@
  *     (raw-имя из React-исходников → финальное оптимизированное имя в assets/).
  *  2. CSS: url(/assets/..) → url(../assets/..), url(/fonts/..) → url(../fonts/..) (переносимость).
  *  3. SEO-слой production: canonical/og:url/og:image/robots в каждый HTML (профиль public).
- *  4. 404.html — копия not-found.html с абсолютными путями /syntonia-lab/... (Pages отдаёт её
+ *  4. 404.html — копия not-found.html с абсолютными путями /... (Pages отдаёт её
  *     на любой глубине URL, поэтому относительные пути там не работают).
  *  4b. Картинки: лёгкие копии, мобильные варианты, загрузка по прокрутке (media-rewrite.mjs).
  *  5. Шрифты/ассеты не перезаписываются, если не изменились; старые хэши css/js удаляются.
@@ -26,8 +26,8 @@ const args = process.argv.slice(2)
 const OUT = args.includes('--out') ? resolve(args[args.indexOf('--out') + 1]) : REPO
 const DRY = args.includes('--dry')
 
-const SITE_URL = 'https://appacc77-dotcom.github.io/syntonia-lab'
-const BASE_PATH = '/syntonia-lab'
+const SITE_URL = 'https://syntonia.ru'
+const BASE_PATH = ''
 
 const fail = (msg) => { console.error(`publish: FAIL — ${msg}`); process.exit(1) }
 if (!existsSync(DIST)) fail('нет site/dist (сначала npm run build в site/)')

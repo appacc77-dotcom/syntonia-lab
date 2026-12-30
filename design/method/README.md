@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Состояние | на сайте, кроме 1920 |
-| На сайте | [method.html](https://appacc77-dotcom.github.io/syntonia-lab/method.html) |
+| На сайте | [method.html](https://syntonia.ru/method.html) |
 | Макет | [method.figcraft](method.figcraft) |
 
 ![Все ширины](preview.jpg)

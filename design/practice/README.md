@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Состояние | на сайте, кроме 1920 |
-| На сайте | [practice.html](https://appacc77-dotcom.github.io/syntonia-lab/practice.html) |
+| На сайте | [practice.html](https://syntonia.ru/practice.html) |
 | Макет | [practice.figcraft](practice.figcraft) |
 
 ![Все ширины](preview.jpg)

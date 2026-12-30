@@ -62,7 +62,7 @@ export function Section01() {
             </div>
           </div>
         </div>
-        <p className="self-stretch w-full max-w-[640px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] text-center" data-node="9605">Не видите письма? Проверьте папку «Спам» или напишите нам: hello@syntonia.com</p>
+        <p className="self-stretch w-full max-w-[640px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] text-center" data-node="9605">Не видите письма? Проверьте папку «Спам» или напишите нам: hello@syntonia.ru</p>
       </div>
     </div>
   );

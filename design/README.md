@@ -5,26 +5,26 @@
 <!-- design:index начало, руками не править -->
 | Страница | На сайте | Ширины | Состояние |
 |---|---|---|---|
-| [Главная](index/) | [index.html](https://appacc77-dotcom.github.io/syntonia-lab/index.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
-| [Метод](method/) | [method.html](https://appacc77-dotcom.github.io/syntonia-lab/method.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
-| [Мастера](masters/) | [masters.html](https://appacc77-dotcom.github.io/syntonia-lab/masters.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
-| [Практики](practice/) | [practice.html](https://appacc77-dotcom.github.io/syntonia-lab/practice.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
-| [Библиотека](library/) | [library.html](https://appacc77-dotcom.github.io/syntonia-lab/library.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
-| [Запись](booking/) | [booking.html](https://appacc77-dotcom.github.io/syntonia-lab/booking.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
-| [Тест состояния](quiz/) | [quiz.html](https://appacc77-dotcom.github.io/syntonia-lab/quiz.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
-| [Вход](login/) | [login.html](https://appacc77-dotcom.github.io/syntonia-lab/login.html) | — | ждём макет |
-| [Кабинет: профиль](account-profile/) | [account-profile.html](https://appacc77-dotcom.github.io/syntonia-lab/account-profile.html) | — | ждём макет |
-| [Кабинет: мои практики](account-practices/) | [account-practices.html](https://appacc77-dotcom.github.io/syntonia-lab/account-practices.html) | — | ждём макет |
-| [Кабинет: история](account-history/) | [account-history.html](https://appacc77-dotcom.github.io/syntonia-lab/account-history.html) | — | ждём макет |
-| [Карточка практики](practice-detail/) | [practice-detail.html](https://appacc77-dotcom.github.io/syntonia-lab/practice-detail.html) | — | ждём макет |
-| [Оформление покупки](checkout-confirm/) | [checkout-confirm.html](https://appacc77-dotcom.github.io/syntonia-lab/checkout-confirm.html) | — | ждём макет |
-| [Спасибо за заявку](thanks-booking/) | [thanks-booking.html](https://appacc77-dotcom.github.io/syntonia-lab/thanks-booking.html) | — | ждём макет |
-| [Спасибо за покупку](thanks-purchase/) | [thanks-purchase.html](https://appacc77-dotcom.github.io/syntonia-lab/thanks-purchase.html) | — | ждём макет |
-| [Страница 404](not-found/) | [not-found.html](https://appacc77-dotcom.github.io/syntonia-lab/not-found.html) | — | ждём макет |
-| [Условия использования](legal-terms/) | [legal-terms.html](https://appacc77-dotcom.github.io/syntonia-lab/legal-terms.html) | — | ждём макет |
-| [Политика конфиденциальности](legal-privacy/) | [legal-privacy.html](https://appacc77-dotcom.github.io/syntonia-lab/legal-privacy.html) | — | ждём макет |
-| [Политика возвратов](legal-refund/) | [legal-refund.html](https://appacc77-dotcom.github.io/syntonia-lab/legal-refund.html) | — | ждём макет |
-| [Согласие на обработку данных](legal-consent/) | [legal-consent.html](https://appacc77-dotcom.github.io/syntonia-lab/legal-consent.html) | — | ждём макет |
+| [Главная](index/) | [index.html](https://syntonia.ru/index.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Метод](method/) | [method.html](https://syntonia.ru/method.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Мастера](masters/) | [masters.html](https://syntonia.ru/masters.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Практики](practice/) | [practice.html](https://syntonia.ru/practice.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Библиотека](library/) | [library.html](https://syntonia.ru/library.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Запись](booking/) | [booking.html](https://syntonia.ru/booking.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Тест состояния](quiz/) | [quiz.html](https://syntonia.ru/quiz.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте, кроме 1920 |
+| [Вход](login/) | [login.html](https://syntonia.ru/login.html) | — | ждём макет |
+| [Кабинет: профиль](account-profile/) | [account-profile.html](https://syntonia.ru/account-profile.html) | — | ждём макет |
+| [Кабинет: мои практики](account-practices/) | [account-practices.html](https://syntonia.ru/account-practices.html) | — | ждём макет |
+| [Кабинет: история](account-history/) | [account-history.html](https://syntonia.ru/account-history.html) | — | ждём макет |
+| [Карточка практики](practice-detail/) | [practice-detail.html](https://syntonia.ru/practice-detail.html) | — | ждём макет |
+| [Оформление покупки](checkout-confirm/) | [checkout-confirm.html](https://syntonia.ru/checkout-confirm.html) | — | ждём макет |
+| [Спасибо за заявку](thanks-booking/) | [thanks-booking.html](https://syntonia.ru/thanks-booking.html) | — | ждём макет |
+| [Спасибо за покупку](thanks-purchase/) | [thanks-purchase.html](https://syntonia.ru/thanks-purchase.html) | — | ждём макет |
+| [Страница 404](not-found/) | [not-found.html](https://syntonia.ru/not-found.html) | — | ждём макет |
+| [Условия использования](legal-terms/) | [legal-terms.html](https://syntonia.ru/legal-terms.html) | — | ждём макет |
+| [Политика конфиденциальности](legal-privacy/) | [legal-privacy.html](https://syntonia.ru/legal-privacy.html) | — | ждём макет |
+| [Политика возвратов](legal-refund/) | [legal-refund.html](https://syntonia.ru/legal-refund.html) | — | ждём макет |
+| [Согласие на обработку данных](legal-consent/) | [legal-consent.html](https://syntonia.ru/legal-consent.html) | — | ждём макет |
 <!-- design:index конец -->
 
 «Кроме 1920» означает, что макет для большого экрана одобрен, но на сайт ещё не перенесён.
@@ -87,7 +87,7 @@ npm run design:new -- --id payment --name "Оплата" --file ~/Desktop/Опл
 |---|---|
 | `npm run design:compare` | все страницы и ширины |
 | `npm run design:compare -- --pages booking --widths 1440,390` | выборочно |
-| `npm run design:compare -- --url https://appacc77-dotcom.github.io/syntonia-lab/` | опубликованный сайт |
+| `npm run design:compare -- --url https://syntonia.ru/` | опубликованный сайт |
 | `npm run design:compare -- --accept` | принять текущую разницу после просмотра |
 | `npm run design:index -- --check` | файлы на месте, эталоны соответствуют макетам |
 

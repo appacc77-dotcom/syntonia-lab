@@ -1,5 +1,5 @@
 {
- "note": "SEO-тексты маршрутов m2. siteUrl намеренно null: абсолютные canonical/og:url/og:image добавляет публикационный слой m3 (staging → https://appacc77-dotcom.github.io/syntonia-lab).",
+ "note": "SEO-тексты маршрутов m2. siteUrl намеренно null: абсолютные canonical/og:url/og:image добавляет публикационный слой m3 (staging → https://syntonia.ru).",
  "site": {
   "name": "Syntonia",
   "locale": "ru_RU",

@@ -5,7 +5,7 @@
  *
  * Usage:
  *   M2_REFERENCE=/abs/artifacts/reference/<figSha> node scripts/gates/live.mjs \
- *     [--url https://appacc77-dotcom.github.io/syntonia-lab] [--route /practice.html] [--json out.json]
+ *     [--url https://syntonia.ru] [--route /practice.html] [--json out.json]
  *
  * Exit: 0 — все маршруты 200, пиксельные метрики в порогах, без ошибок страницы; 1 — иначе.
  */
@@ -22,7 +22,7 @@ const argOf = (name, fallback = null) => {
   const i = args.indexOf(`--${name}`)
   return i >= 0 ? args[i + 1] : fallback
 }
-const LIVE = (argOf('url', process.env.LIVE_URL) || 'https://appacc77-dotcom.github.io/syntonia-lab').replace(/\/$/, '')
+const LIVE = (argOf('url', process.env.LIVE_URL) || 'https://syntonia.ru').replace(/\/$/, '')
 const ONLY_ROUTE = argOf('route')
 const JSON_OUT = argOf('json')
 const REFERENCE = process.env.M2_REFERENCE || argOf('reference')

@@ -149,7 +149,7 @@ npm run qa:widths -- --pages all --no-shots         # все 25 страниц, 
 npm run qa:widths -- --set tablet                   # только планшетные ширины
 npm run qa:widths -- --widths 820,1024 --pages index,practice --out .qa/check
 npm run qa:widths -- --browser webkit --widths 390,768,820,1024,1180,1440
-npm run qa:widths -- --url https://appacc77-dotcom.github.io/syntonia-lab/   # опубликованный сайт
+npm run qa:widths -- --url https://syntonia.ru/   # опубликованный сайт
 ```
 
 | Параметр | Значение |

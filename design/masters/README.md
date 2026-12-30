@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Состояние | на сайте, кроме 1920 |
-| На сайте | [masters.html](https://appacc77-dotcom.github.io/syntonia-lab/masters.html) |
+| На сайте | [masters.html](https://syntonia.ru/masters.html) |
 | Макет | [masters.figcraft](masters.figcraft) |
 
 ![Все ширины](preview.jpg)
