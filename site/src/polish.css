@@ -613,3 +613,17 @@ main#main#main#main#main :is([data-node='3255'], [data-node='3268'], [data-node=
 @media (max-width: 767px) {
   main#main#main#main#main :is([data-node='3255'], [data-node='3268'], [data-node='3281'], [data-node='3294']) { min-height: 220px; background-size: cover; background-position: center; background-repeat: no-repeat; }
 }
+
+/* Тест: предложение купить практику по своему коду */
+.quiz-offer { display: flex; flex-direction: column; align-items: flex-start; padding: 20px; border: 1px solid #8A8560; border-radius: 12px; }
+.quiz-offer-label { color: #5A5A36; font-size: 12px; line-height: 18px; letter-spacing: .14em; text-transform: uppercase; }
+.quiz-offer h3 { margin-top: 6px; color: #3A2214; font: 300 20px/27px Literata, serif; text-wrap: balance; }
+.quiz-offer-meta { margin-top: 4px; color: #6B6357; font-size: 14px; line-height: 21px; }
+.quiz-offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 12px 0 16px; color: #6B6357; font-size: 14px; line-height: 21px; }
+.quiz-offer-price strong { color: #3A2214; font: 300 30px/38px Literata, serif; }
+.quiz-offer-price s { font-size: 18px; }
+.quiz-offer .quiz-result-gift { align-self: stretch; }
+.quiz-offer + .quiz-result-restart { align-self: flex-start; }
+@media (max-width: 600px) { .quiz-offer + .quiz-result-restart { align-self: center; } }
+/* Длинное «Растерянности» не рвётся на 320 px. */
+@media (max-width: 359px) { .quiz-result-name { font-size: 27px; line-height: 35px; } }

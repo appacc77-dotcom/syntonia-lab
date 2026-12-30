@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 import { CODES, quizResult } from '../content/quizCodes.js'
 import { useHref } from '../links.jsx'
 
+// Практика по коду после теста: половина обычной цены.
+const OFFER = { price: '$19.50', full: '$39' }
+
 /** Итог теста: код состояния, что он значит и следующий шаг. Размеры и цвета: .quiz-result в polish.css. */
 export function QuizResult({ answers, onRestart }) {
   const href = useHref()
@@ -28,10 +31,14 @@ export function QuizResult({ answers, onRestart }) {
           </div>
           {code.text.map((text) => <p key={text} className="quiz-result-text">{text}</p>)}
           {second ? <p className="quiz-result-second">Рядом звучит: {CODES[second].name}</p> : null}
-          <div className="quiz-result-actions">
-            <a className="quiz-result-gift" href={href(`/gift.html?code=${first}`)}>Получить практику в подарок</a>
-            <button type="button" className="quiz-result-restart" onClick={onRestart}>Пройти заново</button>
+          <div className="quiz-offer">
+            <p className="quiz-offer-label">Твоя практика</p>
+            <h3>«{code.name.replace(' ', '\u00a0')}. {code.subtitle}»</h3>
+            <p className="quiz-offer-meta">52 минуты, доступ 12 месяцев</p>
+            <p className="quiz-offer-price"><strong>{OFFER.price}</strong> <s aria-label={`Обычная цена ${OFFER.full}`}>{OFFER.full}</s> <span>скидка 50% после теста</span></p>
+            <a className="quiz-result-gift" href={href(`/checkout-confirm.html?code=${first}`)}>Купить практику</a>
           </div>
+          <button type="button" className="quiz-result-restart" onClick={onRestart}>Пройти заново</button>
           <p className="quiz-result-note">Тест помогает заметить своё состояние. Это не диагноз.</p>
         </div>
       </div>
