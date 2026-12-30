@@ -2,10 +2,10 @@
  "_note": "Канал доставки заявок booking согласован с владельцем сайта 2026-11-19: mailto (fallbackEmail). Форма валидирует ввод, затем открывает почтовый клиент с готовым письмом; в интерфейсе есть ссылки «Открыть письмо / написать». Смена на POST-канал (Formspree/Getform, Telegram-бот через Worker, Apps Script, свой endpoint) — вписать endpoint; код отправки уже готов.",
  "_demo": "true: форма только проверяет поля. false: при endpoint null открывает готовое письмо на fallbackEmail.",
  "demo": false,
- "endpoint": null,
+ "endpoint": "https://api.tuqo.ru/f/cec7402f-c932-4ccc-81a4-b9fc16bedf14",
  "method": "POST",
  "_honeypot": "имя поля-ловушки из панели приёма заявок (Tuqo: Формы → Настройки и код)",
- "honeypot": "",
+ "honeypot": "_hp_e920aa5341",
  "_consent": "true: перед кнопкой стоит обязательная неотмеченная галочка согласия",
  "consent": true,
  "format": "",
@@ -13,5 +13,5 @@
  "unavailableText": "Форма временно недоступна — напишите нам, и мы свяжемся с вами.",
  "formatNode": "8325",
  "fallbackEmail": "hello@syntonia.ru",
- "channel": "mailto"
+ "channel": "tuqo"
 }
