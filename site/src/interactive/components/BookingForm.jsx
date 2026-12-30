@@ -26,6 +26,17 @@ const ERROR = "-mt-3 w-full text-[#9B3B2E] font-['Golos_Text'] text-[13px] font-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE_RE = /^[+()\d\s-]{7,25}$/
 
+// Когда открыли форму, по часам сервера: если у посетителя часы спешат, приём счёл бы заявку спамом
+async function openedTime(openedAt) {
+  const elapsed = performance.now() - openedAt
+  let now = Date.now()
+  try {
+    const head = await fetch(window.location.pathname, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(3000) })
+    now = Date.parse(head.headers.get('date')) || now
+  } catch { /* остаются часы посетителя */ }
+  return String(Math.round(now - elapsed))
+}
+
 export function BookingForm({ formatOverride, formatSummary } = {}) {
   const href = useHref()
   const [values, setValues] = useState({ name: '', email: '', phone: '', comment: '' })
@@ -36,7 +47,7 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
   // служебные поля приёма: время открытия формы (антиспам) и номер заявки (повтор не создаёт дубль)
   const openedAt = useRef(0)
   const requestId = useRef('')
-  useEffect(() => { openedAt.current = Date.now() }, [])
+  useEffect(() => { openedAt.current = performance.now() }, [])
 
   const set = (field) => (event) => {
     setValues((prev) => ({ ...prev, [field]: event.target.value }))
@@ -109,6 +120,7 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
       requestId.current = window.crypto?.randomUUID?.()
         || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (window.crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16))
     }
+    const submitTime = await openedTime(openedAt.current)
     try {
       const response = await fetch(formConfig.endpoint, {
         method: formConfig.method || 'POST',
@@ -121,7 +133,7 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
           format: selectedFormat() || formConfig.format || '',
           ...(formConfig.consent ? { consent: 'Согласие на обработку персональных данных дано' } : {}),
           form: 'Запись на сессию',
-          _submit_time: String(openedAt.current),
+          _submit_time: submitTime,
           _request_id: requestId.current,
           ...(formConfig.honeypot ? { [formConfig.honeypot]: '' } : {}),
         }),
