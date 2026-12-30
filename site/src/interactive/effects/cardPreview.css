@@ -25,6 +25,8 @@
   .fx main [data-sample="b"] .format-tab:nth-child(2) { --from: -72px; }
   .fx main [data-sample="b"] .format-tab:nth-child(4) { --from: 72px; }
   .fx main [data-sample="b"] :is(.format-tab:nth-child(5),.voice-card:nth-child(even)) { --from: 144px; }
+  /* Одиночная карточка поднимается снизу: ряд не должен срезать её нижний край. */
+  .fx main [data-node="5361"]:has([data-assembly]) { overflow: visible !important; }
   @media (width > 860px) {
     .fx main :is([data-node="5043"], [data-node="5048"], [data-node="3253"]):has([data-assembly]) {
       overflow: visible !important;
@@ -144,6 +146,7 @@
       --side: calc(.48 * var(--alternate)) !important;
       --edge: .35 !important;
     }
+    .fx main [data-node="5361"] > [data-assembly][data-arriving]:not(:focus-within) { --offset: 0px; }
     .fx main .practice-track [data-assembly][data-arriving]:not(:focus-within) {
       opacity: 1;
       transform: none;

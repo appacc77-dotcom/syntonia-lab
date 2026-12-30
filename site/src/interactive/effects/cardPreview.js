@@ -2,7 +2,7 @@ import './cardPreview.css'
 
 // Не заменяем штатное листание и порядок элементов.
 // «Коды состояний» не участвуют в сборке: у иллюстраций есть fx-paint.
-const rows = [2820,3253,5178,5239,5300,5676]
+const rows = [2820,3253,5178,5239,5300,5361,5676]
 const selectors = rows.map(id => '[data-node="' + id + '"]').concat('.practice-track').join(',')
 const phases = {2: [180, 0], 3: [210, 90, 330], 4: [180, 270, 90, 360]}
 const profiles = {
@@ -47,10 +47,12 @@ export function cardPreview(root) {
     // Даже принудительный режим сравнения не должен двигать «Коды состояний».
     if (row.closest('[data-node="5422"]')) continue
     const cards = [...row.children].filter(el => el.dataset.node !== '2821')
-    if (cards.length < 2) continue
     const key = row.matches('.practice-track') ? '.practice-track' : row.dataset.node
+    // «Вернуться к радости» стоит в ряду одна: тихо поднимается, без бокового хода.
+    const single = key === '5361'
+    if (cards.length < 2 && !single) continue
     const preset = options[key] || profiles.default[key] || (cards.length === 2 ? options.pair : null)
-    const profile = preview === 'cross' ? (key === '.practice-track' ? 'cross' : 'circle') : preview || preset
+    const profile = single ? 'sides' : preview === 'cross' ? (key === '.practice-track' ? 'cross' : 'circle') : preview || preset
     if (!profile) continue
     const cross = profile === 'cross' && cards.length === 4
     const mode = profile === 'cross' ? 'circle' : profile
@@ -59,7 +61,7 @@ export function cardPreview(root) {
     const curved = stack || mode === 'orbit'
     const circle = mode === 'circle' && !!phases[cards.length]
     cards.forEach((box, i) => {
-      const side = (i - (cards.length - 1) / 2) * 2 / (cards.length - 1)
+      const side = single ? 0 : (i - (cards.length - 1) / 2) * 2 / (cards.length - 1)
       const delay = mode === 'cascade' ? i * .15
         : vortex ? .09 * (1 - Math.abs(side)) : Math.abs(side) * (curved ? .065 : .14)
       box.dataset.assembly = mode
