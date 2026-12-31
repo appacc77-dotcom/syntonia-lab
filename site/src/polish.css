@@ -645,9 +645,10 @@ main#main#main#main#main [data-node='5967'] { flex: none; background-image: url(
   main#main#main#main#main br:is([data-node='5159'] *) { display: none; }
 }
 /* Черновик: подарок в результате теста */
-.quiz-gift { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: center; padding: 16px; border-radius: 12px; background: #2B2720; color: #EADCC2; }
+.quiz-gift { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px; border-radius: 12px; background: #2B2720; color: #EADCC2; }
 .quiz-gift-art { height: 104px; border-radius: 8px; background-position: center; background-size: cover; }
 .quiz-gift .quiz-offer-label { color: #F2DBAB; }
 .quiz-gift h3 { margin: 2px 0 4px; color: #FBF8F1; font: 300 22px/29px Literata, serif; }
 .quiz-gift p:last-child { font-size: 14px; line-height: 20px; }
 .quiz-gift .quiz-result-gift { grid-column: 1 / -1; }
+@media (max-width: 389px) { .quiz-gift { grid-template-columns: 64px minmax(0, 1fr); gap: 14px 12px; padding: 14px; } .quiz-gift-art { height: 84px; } .quiz-gift h3 { font-size: 19px; line-height: 26px; } }
