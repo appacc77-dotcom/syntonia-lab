@@ -1,32 +1,19 @@
 import { PACKAGES } from '../../content/packages.js'
+import { CODE_PAGES, CODE_SAFETY } from '../../content/codePages.js'
 import { CODES } from '../../content/quizCodes.js'
 import { OFFER } from '../../content/quizOffer.js'
 import { BackLink, Cover, PpButton, PracticeShell } from './PracticeShell.jsx'
 
-/** Страница платной практики. Пока одна: тексты «Что меняется» в макете есть только для Кода Боли. */
-const DETAILS = {
-  pain: {
-    lead: 'Мягкое принятие боли и путь к целостности.',
-    quote: 'Боль порождает новую боль — пока остаётся тем, из чего ты смотришь на жизнь.',
-    title: 'Что меняется, когда боль исцеляется глубинно?',
-    gives: [
-      ['Тяжесть отпускает', 'Боль перестаёт управлять твоими реакциями и решениями.'],
-      ['Узел распускается', 'Сценарий, который повторялся годами, теряет над тобой силу.'],
-      ['Место для нового', 'Для других реакций, других отношений, другого ощущения себя.'],
-      ['Возвращается опора', 'Контакт с собой и чувство внутренней целостности.'],
-    ],
-  },
-}
-
+/** Страница платной практики, одна на все семь кодов. Тексты: content/codePages.js. */
 function CodePage({ id }) {
   const code = CODES[id]
-  const item = DETAILS[id]
+  const item = CODE_PAGES[id]
   return (
     <PracticeShell>
       <div className="pp-in">
         <BackLink to="/practice.html#codes" />
         <div className="pp-hero">
-          <Cover art="bg-[url(/assets/img-cover-pain.jpg)]" />
+          <Cover art={item.cover ?? `${code.art} pp-cover-figure`} />
           <div className="pp-info">
             <p className="pp-label">Код состояния · 52&nbsp;минуты</p>
             <h1>{code.name}</h1>
@@ -46,6 +33,7 @@ function CodePage({ id }) {
               <li key={title}><span className="pp-number" aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p>{text}</p></li>
             ))}
           </ol>
+          <p className="pp-safety">{CODE_SAFETY}</p>
         </section>
       </div>
       <section className="pp-sand">
@@ -67,3 +55,9 @@ function CodePage({ id }) {
 }
 
 export const PracticePainPage = () => <CodePage id="pain" />
+export const PracticeWarmthPage = () => <CodePage id="warm" />
+export const PracticeFearPage = () => <CodePage id="fear" />
+export const PracticeAngerPage = () => <CodePage id="anger" />
+export const PracticeIndignationPage = () => <CodePage id="indig" />
+export const PracticePridePage = () => <CodePage id="pride" />
+export const PracticeConfusionPage = () => <CodePage id="lost" />

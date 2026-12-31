@@ -34,9 +34,9 @@ export function Section05() {
                   </div>
                 </div>
               </div>
-              <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5444">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5445" href={href('/checkout-confirm.html?code=warm')}>
-                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5446">Купить</p>
+              <div className="w-[265.71px] [&>*]:shrink-0 min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5444">
+                <a className="w-[114px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5445" href={href('/practice-warmth.html')}>
+                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5446">Подробнее</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5447">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5448">
                       <div className="absolute left-0 top-[2.45px] w-[4.06px] h-[2.17px] border-[1.1px] border-text-on-image" data-node="5449"></div>
@@ -81,9 +81,9 @@ export function Section05() {
                   </div>
                 </div>
               </div>
-              <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5474">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5475" href={href('/checkout-confirm.html?code=pain')}>
-                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5476">Купить</p>
+              <div className="w-[265.71px] [&>*]:shrink-0 min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5474">
+                <a className="w-[114px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5475" href={href('/practice-pain.html')}>
+                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5476">Подробнее</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5477">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5478">
                       <div className="absolute left-0 top-[2.45px] w-[4.06px] h-[2.17px] border-[1.1px] border-text-on-image" data-node="5479"></div>
@@ -130,9 +130,9 @@ export function Section05() {
                   </div>
                 </div>
               </div>
-              <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5505">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5506" href={href('/checkout-confirm.html?code=fear')}>
-                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5507">Купить</p>
+              <div className="w-[265.71px] [&>*]:shrink-0 min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5505">
+                <a className="w-[114px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5506" href={href('/practice-fear.html')}>
+                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5507">Подробнее</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5508">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5509">
                       <div className="absolute left-0 top-[2.45px] w-[4.06px] h-[2.17px] border-[1.1px] border-text-on-image" data-node="5510"></div>
@@ -177,9 +177,9 @@ export function Section05() {
                   </div>
                 </div>
               </div>
-              <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5535">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5536" href={href('/checkout-confirm.html?code=anger')}>
-                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5537">Купить</p>
+              <div className="w-[265.71px] [&>*]:shrink-0 min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5535">
+                <a className="w-[114px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5536" href={href('/practice-anger.html')}>
+                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5537">Подробнее</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5538">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5539">
                       <div className="absolute left-0 top-[2.45px] w-[4.06px] h-[2.17px] border-[1.1px] border-text-on-image" data-node="5540"></div>
@@ -226,9 +226,9 @@ export function Section05() {
                   </div>
                 </div>
               </div>
-              <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5566">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5567" href={href('/checkout-confirm.html?code=indig')}>
-                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5568">Купить</p>
+              <div className="w-[265.71px] [&>*]:shrink-0 min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5566">
+                <a className="w-[114px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5567" href={href('/practice-indignation.html')}>
+                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5568">Подробнее</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5569">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5570">
                       <div className="absolute left-0 top-[2.45px] w-[4.06px] h-[2.17px] border-[1.1px] border-text-on-image" data-node="5571"></div>
@@ -273,9 +273,9 @@ export function Section05() {
                   </div>
                 </div>
               </div>
-              <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5596">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5597" href={href('/checkout-confirm.html?code=pride')}>
-                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5598">Купить</p>
+              <div className="w-[265.71px] [&>*]:shrink-0 min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5596">
+                <a className="w-[114px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5597" href={href('/practice-pride.html')}>
+                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5598">Подробнее</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5599">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5600">
                       <div className="absolute left-0 top-[2.45px] w-[4.06px] h-[2.17px] border-[1.1px] border-text-on-image" data-node="5601"></div>
@@ -322,9 +322,9 @@ export function Section05() {
                   </div>
                 </div>
               </div>
-              <div className="w-[265.71px] min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5627">
-                <a className="w-[84.55px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5628" href={href('/checkout-confirm.html?code=lost')}>
-                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5629">Купить</p>
+              <div className="w-[265.71px] [&>*]:shrink-0 min-h-[32.72px] flex flex-row gap-space-xl items-center relative" data-node="5627">
+                <a className="w-[114px] min-h-[32.72px] flex flex-row gap-[5.86px] py-[5.86px] px-[11.72px] justify-center items-center rounded-[2.93px] [background:url(/assets/img-dcecf0bcc4-170x66.webp)_center_/_cover] relative no-underline" data-node="5628" href={href('/practice-confusion.html')}>
+                  <p className="text-text-on-image font-['Golos_Text'] text-[12.45px] font-normal leading-[21px] [white-space:nowrap] tracking-[0.03em]" data-node="5629">Подробнее</p>
                   <div className="w-full max-w-[10.25px] min-h-[10.25px] flex flex-row gap-[1.05px] justify-center items-center relative" data-node="5630">
                     <div className="w-[8.7px] h-[7.07px] relative" data-node="5631">
                       <div className="absolute left-0 top-[2.45px] w-[4.06px] h-[2.17px] border-[1.1px] border-text-on-image" data-node="5632"></div>

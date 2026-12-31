@@ -13,7 +13,7 @@ import { AccountProfilePage } from './pages/account-profile.jsx'
 import { PracticeDetailPage } from './pages/practice-detail.jsx'
 import { ThanksBookingPage } from './pages/thanks-booking.jsx'
 import { ThanksPurchasePage } from './pages/thanks-purchase.jsx'
-import { PracticePainPage } from '../interactive/pages/practice/CodePage.jsx'
+import { PracticePainPage, PracticeWarmthPage, PracticeFearPage, PracticeAngerPage, PracticeIndignationPage, PracticePridePage, PracticeConfusionPage } from '../interactive/pages/practice/CodePage.jsx'
 import { PaymentFailedPage } from '../interactive/pages/practice/NoticePages.jsx'
 import { PracticeAnxietyPage, PracticeReleasePage, PracticeStrengthPage, PracticeEveningPage } from '../interactive/pages/practice/FreePracticePage.jsx'
 import { PackageCodesPage, PackageSpacePage, PackageFullLifePage } from '../interactive/pages/practice/PackagePage.jsx'
@@ -44,6 +44,12 @@ export const ROUTES = {
   '/practice-release.html': PracticeReleasePage,
   '/practice-strength.html': PracticeStrengthPage,
   '/practice-pain.html': PracticePainPage,
+  '/practice-warmth.html': PracticeWarmthPage,
+  '/practice-fear.html': PracticeFearPage,
+  '/practice-anger.html': PracticeAngerPage,
+  '/practice-indignation.html': PracticeIndignationPage,
+  '/practice-pride.html': PracticePridePage,
+  '/practice-confusion.html': PracticeConfusionPage,
   '/package-codes.html': PackageCodesPage,
   '/package-space.html': PackageSpacePage,
   '/payment-failed.html': PaymentFailedPage,

@@ -201,6 +201,42 @@
    "ogType": "website",
    "ogImage": "social/og-practice.jpg"
   },
+  "/practice-warmth.html": {
+   "title": "Код Тепла. Активация — Syntonia",
+   "description": "Аудиопрактика Syntonia: внутреннее тепло как источник силы.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-fear.html": {
+   "title": "Код Страха. Право двигаться вперёд — Syntonia",
+   "description": "Аудиопрактика Syntonia: освободиться от страха и вернуть движение.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-anger.html": {
+   "title": "Код Гнева. Сила без борьбы — Syntonia",
+   "description": "Аудиопрактика Syntonia: энергия гнева — в созидание и ясность.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-indignation.html": {
+   "title": "Код Негодования. Перестать спорить с прошлым — Syntonia",
+   "description": "Аудиопрактика Syntonia: отпустить внутренний спор и освободиться от прошлого.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-pride.html": {
+   "title": "Код Гордыни. Выход из внутреннего холода — Syntonia",
+   "description": "Аудиопрактика Syntonia: смягчить внутреннюю дистанцию и вернуть живой контакт.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
+  "/practice-confusion.html": {
+   "title": "Код Растерянности. Возвращение ясности — Syntonia",
+   "description": "Аудиопрактика Syntonia: собрать внимание и увидеть следующий шаг.",
+   "ogType": "website",
+   "ogImage": "social/og-practice.jpg"
+  },
   "/package-codes.html": {
    "title": "Пакет «Коды построения реальности» — Syntonia",
    "description": "7 кодов состояний в одном пакете: состав, доступ на 12 месяцев и стоимость.",

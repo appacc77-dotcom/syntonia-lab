@@ -653,3 +653,13 @@ main#main#main#main#main [data-node='5967'] { flex: none; background-image: url(
 .quiz-gift .quiz-result-gift { grid-column: 1 / -1; }
 @media (max-width: 389px) { .quiz-gift { grid-template-columns: 64px minmax(0, 1fr); gap: 14px 12px; padding: 14px; } .quiz-gift-art { height: 84px; } .quiz-gift h3 { font-size: 19px; line-height: 26px; } }
 @media (max-width: 359px) { .quiz-gift h3 { font-size: 17px; line-height: 24px; } }
+/* Практики, коды состояний: «Подробнее» длиннее «Купить». На узких телефонах кнопка под строкой с ценой, на 768–819 px промежуток меньше */
+@media (max-width: 389px) {
+  main#main#main#main#main #codes [class*='w-[265.71px]'] { flex-flow: column-reverse; align-items: stretch; gap: 14px; }
+  main#main#main#main#main #codes [class*='w-[265.71px]'] > * { width: 100%; max-width: none; }
+  main#main#main#main#main #codes [class*='w-[265.71px]'] > :last-child { justify-content: flex-start; }
+}
+@media (min-width: 768px) and (max-width: 819px) {
+  main#main#main#main#main #codes [class*='w-[265.71px]'] { gap: 12px; }
+  main#main#main#main#main #codes [class*='w-[265.71px]'] > a { width: max-content; padding-inline: 12px; }
+}

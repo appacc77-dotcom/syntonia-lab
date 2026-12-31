@@ -63,7 +63,7 @@ export const VIEWPORTS = [
   { w: 2560, h: 1440, set: 'desktop', touch: false, name: 'QHD' },
 ]
 export const MAIN_PAGES = ['index', 'method', 'masters', 'practice', 'library', 'booking', 'quiz']
-export const ALL_PAGES = [...MAIN_PAGES, 'practice-detail', 'practice-evening', 'package-full-life', 'practice-anxiety', 'practice-release', 'practice-strength', 'practice-pain', 'package-codes', 'package-space', 'payment-failed', 'library/book', 'library/book-chapter-intro',
+export const ALL_PAGES = [...MAIN_PAGES, 'practice-detail', 'practice-evening', 'package-full-life', 'practice-anxiety', 'practice-release', 'practice-strength', 'practice-pain', 'practice-warmth', 'practice-fear', 'practice-anger', 'practice-indignation', 'practice-pride', 'practice-confusion', 'package-codes', 'package-space', 'payment-failed', 'library/book', 'library/book-chapter-intro',
   'library/book-chapter', 'library/book-chapter-story', 'library/book-chapter-technique', 'login',
   'account-profile', 'account-practices', 'account-history', 'checkout-confirm', 'thanks-booking',
   'thanks-purchase', 'gift', 'legal-terms', 'legal-privacy', 'legal-consent', 'legal-refund', 'not-found']

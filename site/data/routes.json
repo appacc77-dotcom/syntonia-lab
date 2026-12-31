@@ -165,6 +165,36 @@
       "frame": "practice-pain"
     },
     {
+      "route": "/practice-warmth.html",
+      "page": "Practice",
+      "frame": "practice-warmth"
+    },
+    {
+      "route": "/practice-fear.html",
+      "page": "Practice",
+      "frame": "practice-fear"
+    },
+    {
+      "route": "/practice-anger.html",
+      "page": "Practice",
+      "frame": "practice-anger"
+    },
+    {
+      "route": "/practice-indignation.html",
+      "page": "Practice",
+      "frame": "practice-indignation"
+    },
+    {
+      "route": "/practice-pride.html",
+      "page": "Practice",
+      "frame": "practice-pride"
+    },
+    {
+      "route": "/practice-confusion.html",
+      "page": "Practice",
+      "frame": "practice-confusion"
+    },
+    {
       "route": "/package-codes.html",
       "page": "Practice",
       "frame": "package-codes"
