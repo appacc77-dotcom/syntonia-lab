@@ -208,7 +208,6 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
       <div className="self-stretch min-h-[90px] w-full max-w-[607.5px] flex flex-col gap-space-m items-start relative" data-node="8352">
         <div className="w-22 min-h-[20px] flex flex-row gap-space-s items-start relative" data-node="8353">
           <label htmlFor="booking-phone" className={LABEL} data-node="8354">Телефон</label>
-          <div className={DOT} data-node="8355"></div>
         </div>
         <div className={FIELD_BOX} data-node="8357">
           <input id="booking-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={25}
