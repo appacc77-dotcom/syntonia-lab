@@ -14,7 +14,7 @@ import { PracticeDetailPage } from './pages/practice-detail.jsx'
 import { ThanksBookingPage } from './pages/thanks-booking.jsx'
 import { ThanksPurchasePage } from './pages/thanks-purchase.jsx'
 import { PracticePainPage } from '../interactive/pages/practice/CodePage.jsx'
-import { PaymentFailedPage, QuestionPage } from '../interactive/pages/practice/NoticePages.jsx'
+import { PaymentFailedPage } from '../interactive/pages/practice/NoticePages.jsx'
 import { PracticeAnxietyPage, PracticeReleasePage, PracticeStrengthPage, PracticeEveningPage } from '../interactive/pages/practice/FreePracticePage.jsx'
 import { PackageCodesPage, PackageSpacePage, PackageFullLifePage } from '../interactive/pages/practice/PackagePage.jsx'
 import { GiftPage } from '../interactive/pages/gift/GiftPage.jsx'
@@ -46,7 +46,6 @@ export const ROUTES = {
   '/practice-pain.html': PracticePainPage,
   '/package-codes.html': PackageCodesPage,
   '/package-space.html': PackageSpacePage,
-  '/question.html': QuestionPage,
   '/payment-failed.html': PaymentFailedPage,
   '/practice-evening.html': PracticeEveningPage,
   '/package-full-life.html': PackageFullLifePage,

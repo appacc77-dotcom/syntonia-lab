@@ -175,11 +175,6 @@
       "frame": "package-space"
     },
     {
-      "route": "/question.html",
-      "page": "Practice",
-      "frame": "question"
-    },
-    {
       "route": "/payment-failed.html",
       "page": "Practice",
       "frame": "payment-failed"

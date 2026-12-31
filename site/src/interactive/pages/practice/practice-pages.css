@@ -96,7 +96,7 @@ main#main#main#main#main.practice-page { width: 100%; height: auto; min-height: 
   .practice-page { --pp-side: 16px; }
   .practice-page h1 { font-size: 28px; line-height: 36px; }
 }
-/* Черновик: пакеты «Коды» и «Пространство», платная практика, вопрос, оплата не прошла */
+/* Пакеты «Коды» и «Пространство», платная практика, оплата не прошла */
 .pp-cover-right { background-position: 78% center; }
 main#main#main#main#main.pp-dark { background: #3A3323; }
 .pp-dark .pp-back { color: #F2DBAB; }
@@ -121,19 +121,6 @@ main#main#main#main#main.pp-dark { background: #3A3323; }
 .pp-notice .pp-back { margin: 0; text-decoration: underline; text-underline-offset: 4px; }
 .pp-notice .pp-back span { display: none; }
 .pp-notice a:not(.pp-button) { color: #5A5A36; text-underline-offset: 3px; }
-.pp-ask { text-align: left !important; }
-.pp-ask .pp-lead { text-wrap: pretty; }
-.pp-or { display: flex; align-items: center; gap: 16px; margin: 28px 0; color: #6B6357; font-size: 15px; }
-.pp-or::before, .pp-or::after { content: ''; flex: 1; height: 1px; background: #C9BEA4; }
-.pp-ask form { display: grid; gap: 20px; }
-.pp-ask label .pp-label { display: block; margin-bottom: 8px; font-size: 13px; }
-.pp-ask :is(input:not([type=checkbox]), textarea) { width: 100%; padding: 14px 16px; border: 1px solid #8A8560; border-radius: 4px; background: #FBF8F1; color: #3A2214; font: 400 16px/24px 'Golos Text', sans-serif; }
-.pp-ask :is(input, textarea)::placeholder { color: #6B6357; }
-.pp-ask :is(input, textarea):focus-visible { outline: 2px solid #5A5A36; outline-offset: 1px; }
-.pp-agree { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 23px; }
-.pp-agree input { flex: none; width: 20px; height: 20px; margin: 2px 0; accent-color: #5A5A36; }
-.pp-ask button { border: 0; cursor: pointer; }
-.pp-ask form .pp-note { min-height: 22px; margin: 0; }
 @media (max-width: 1199px) { .pp-gives-4 ol { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) {
   .pp-exclusive { grid-template-columns: 40% 1fr; gap: 28px; padding: 20px; }

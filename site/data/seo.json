@@ -213,12 +213,6 @@
    "ogType": "website",
    "ogImage": "social/og-practice.jpg"
   },
-  "/question.html": {
-   "title": "Задать вопрос — Syntonia",
-   "description": "Напишите школе Syntonia письмом на почту или через форму на сайте.",
-   "ogType": "website",
-   "ogImage": "social/og-practice.jpg"
-  },
   "/payment-failed.html": {
    "title": "Оплата не прошла — Syntonia",
    "description": "Оплата не завершена: проверьте заказ и попробуйте ещё раз.",
