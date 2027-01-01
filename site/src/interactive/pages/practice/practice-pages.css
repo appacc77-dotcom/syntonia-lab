@@ -21,7 +21,7 @@ main#main#main#main#main.practice-page { width: 100%; height: auto; min-height: 
 .pp-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 32px; }
 .pp-price { font-size: 36px; line-height: 44px; white-space: nowrap; }
 .pp-price small { margin-left: 4px; color: #6B6357; font-size: 20px; }
-.pp-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 20px; border-radius: 4px; color: #FBF8F1; font-size: 16px; line-height: 24px; letter-spacing: .03em; text-decoration: none; }
+.pp-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 20px; border-radius: 4px; color: #FBF8F1; font-size: 16px; line-height: 24px; letter-spacing: .03em; text-decoration: none; }
 .pp-gives { padding-top: 72px; }
 .pp-gives ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .pp-gives li { padding-top: 16px; border-top: 1px solid #C9BEA4; }
@@ -36,7 +36,7 @@ main#main#main#main#main.practice-page { width: 100%; height: auto; min-height: 
 .pp-set { width: 100%; padding: 88px 0 96px; background: linear-gradient(#DFD3C3, #3A3323); }
 .pp-set h2 { text-align: left; }
 .pp-set ul { --cols: 3; --gap: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
-.pp-set li { display: flex; flex-direction: column; overflow: hidden; width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - .01px); border-radius: 12px; background: #FBF8F1; }
+.pp-set li { display: flex; flex-direction: column; overflow: clip; width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - .01px); border-radius: 12px; background: #FBF8F1; }
 .pp-thumb { aspect-ratio: 404 / 252; background-position: center; background-size: cover; }
 .pp-set li > div:last-child { display: flex; flex: 1; flex-direction: column; padding: 22px 24px 20px; }
 .pp-set h3 { font-size: 22px; line-height: 28px; }
@@ -78,7 +78,7 @@ main#main#main#main#main.practice-page { width: 100%; height: auto; min-height: 
   .pp-back { margin: 112px 0 10px; }
   .pp-hero, .pp-narrow .pp-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 12px 12px 28px; }
   .pp-info { padding: 0 8px; }
-  .pp-cover, .pp-narrow .pp-cover { height: 300px; }
+  .pp-cover, .pp-narrow .pp-cover { height: max(300px, 66vw); }
   .pp-subtitle { font-size: 23px; line-height: 32px; }
   .pp-lead { margin-top: 16px; }
   .pp-note, .pp-buy { margin-top: 24px; }
@@ -135,6 +135,6 @@ main#main#main#main#main.pp-dark { background: #3A3323; }
   .pp-quote { margin-top: 40px; font-size: 22px; line-height: 32px; }
   .practice-page > .pp-notice { padding-top: 124px; }
   .pp-set .pp-group { font-size: 24px; line-height: 32px; }
-  .pp-cover-figure { background-position: center 12%; }
+  .pp-cover-figure { background-position: center 6%; }
   .pp-safety { margin: 32px 0 0; text-align: left; }
 }

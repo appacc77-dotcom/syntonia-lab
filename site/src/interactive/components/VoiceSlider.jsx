@@ -78,7 +78,7 @@ export function VoiceSlider({ items }) {
       <div className="voice-controls w-full flex flex-row items-center justify-between gap-8">
         <div className="flex flex-row gap-1 items-center" role="tablist" aria-label="Слайды отзывов">
           {items.map((item, i) => (
-            <button key={item.author + i} type="button" role="tab" aria-selected={i === index} aria-label={`Отзыв ${i + 1}`} onClick={() => open(i)} className="w-[21px] h-[15px] transition-opacity hover:opacity-80">
+            <button key={item.author + i} type="button" role="tab" aria-selected={i === index} aria-label={`Отзыв ${i + 1}`} onClick={() => open(i)} className="w-[21px] h-[15px] cursor-pointer transition-opacity hover:opacity-80">
               <img src={asset(i === index ? '/icons/vec/dot-leaf-active.svg' : '/icons/vec/dot-leaf-idle.svg')} alt="" aria-hidden="true" className="w-[21px] h-[15px] block" />
             </button>
           ))}

@@ -565,7 +565,7 @@ main#main#main#main#main.gift-page { width: 100%; height: auto; min-height: 100v
 .gift-next { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; margin-top: 24px; padding: 28px 40px; border: 1px solid #C9BEA4; border-radius: 16px; }
 .gift-next h2 { color: #3A2214; font: 300 24px/32px Literata, serif; }
 .gift-next p { margin-top: 4px; font-size: 16px; line-height: 25px; }
-.gift-button { flex: none; padding: 14px 24px; border-radius: 4px; background: #5A5A36; color: #FBF8F1; font-size: 16px; line-height: 20px; text-align: center; text-decoration: none; }
+.gift-button { position: relative; flex: none; padding: 14px 24px; border-radius: 4px; background: #5A5A36; color: #FBF8F1; font-size: 16px; line-height: 20px; text-align: center; text-decoration: none; }
 .gift-back { margin-top: 14px; padding: 10px; color: #5A5A36; font-size: 15px; line-height: 24px; text-decoration: none; }
 .audio-player { display: flex; align-items: center; gap: 16px; min-height: 82px; padding: 14px 18px; border: 1px solid #5A5A36; border-radius: 12px; }
 .audio-play { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #5A5A36; color: #FBF8F1; cursor: pointer; }
