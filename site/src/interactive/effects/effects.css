@@ -15,12 +15,12 @@ html[data-pointer-scroll] .fx-header-hidden main > div:has(> .site-header):not(.
 .fx-header-hidden main > div:has(> .site-header):not(.reader-header, :has(:focus-visible)) { transform: translateY(calc(-100% - 16px)); }
 
 /* ===== Копия фона: двигается она, а не текст ===== */
-.fx :is([data-node="953"], [data-node="2694"], [data-node="3200"], [data-node="5009"], [data-node="5951"], [data-node="8231"], [data-node="9024"]), .fx :is([data-node="1022"], [data-node="5155"]), .fx :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="3231"], [data-node="3255"], [data-node="3268"], [data-node="3281"], [data-node="3294"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"], [data-node="9046"]), .fx :is([data-node="1107"], [data-node="1184"], [data-node="5671"]) {
+.fx :is([data-node="953"], [data-node="2694"], [data-node="3200"], [data-node="5009"], [data-node="5951"], [data-node="8231"], [data-node="9024"]), .fx :is([data-node="1022"], [data-node="5155"]), .fx :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="3231"], [data-node="3255"], [data-node="3268"], [data-node="3281"], [data-node="3294"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"], [data-node="9046"]), .fx :is([data-node="1107"], [data-node="1184"], [data-node="5671"]), .fx :is(.pp-cover, .pp-thumb) {
   isolation: isolate;
   overflow: clip !important;
   &::before { content: ''; position: absolute; inset: 0; z-index: -1; background: inherit; pointer-events: none; }
 }
-.fx :is([data-node="1041"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"]) { position: relative; }
+.fx :is([data-node="1041"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"], .pp-cover, .pp-thumb) { position: relative; }
 
 /* ===== Отклик ссылок и кнопок (метку data-fx-link ставит SiteEffects) ===== */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -37,6 +37,8 @@ html[data-pointer-scroll] .fx-header-hidden main > div:has(> .site-header):not(.
     mask: linear-gradient(105deg, #000 42%, rgba(0, 0, 0, 0.3) 50%, #000 58%) 0 0 / 300% 100% no-repeat;
     animation: fx-shimmer var(--fx-mid) var(--fx-ease) both;
   }
+  /* отклик один: общее побледнение ссылок из motion.css поверх него не нужно */
+  .fx a[data-fx-link]:hover { opacity: 1; }
   .fx [data-fx-arrow] { transition: transform var(--fx-fast) var(--fx-ease); }
   .fx [data-fx-link]:hover > [data-fx-arrow] { transform: translateX(5px); }
   @keyframes fx-glint { to { transform: translateX(110%); } }
@@ -57,6 +59,7 @@ html[data-pointer-scroll] .fx-header-hidden main > div:has(> .site-header):not(.
       animation: fx-breathe 7s ease-in-out infinite alternate;
     }
   }
+  .fx .pp-cover::before { animation: fx-settle var(--fx-slow) var(--fx-ease) backwards; }
   .fx main h1, .fx main h1 + p, .fx main h1 + p + :is(p, a), .fx :is([data-node="957"], [data-node="958"], [data-node="2700"]) { animation: fx-rise var(--fx-mid) var(--fx-ease) backwards; }
   .fx main h1 + p, .fx [data-node='957'] { animation-delay: 150ms; }
   .fx main h1 + p + :is(p, a), .fx :is([data-node="958"], [data-node="2700"]) { animation-delay: 300ms; }
@@ -72,7 +75,7 @@ html[data-pointer-scroll] .fx-header-hidden main > div:has(> .site-header):not(.
 
   @supports (animation-timeline: view()) {
     /* ===== Глубина фото ===== */
-    .fx :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="3231"], [data-node="3255"], [data-node="3268"], [data-node="3281"], [data-node="3294"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"], [data-node="9046"]) {
+    .fx :is([data-node="966"], [data-node="971"], [data-node="1041"], [data-node="1105"], [data-node="1254"], [data-node="1272"], [data-node="2825"], [data-node="2836"], [data-node="2847"], [data-node="3212"], [data-node="3231"], [data-node="3255"], [data-node="3268"], [data-node="3281"], [data-node="3294"], [data-node="5050"], [data-node="5070"], [data-node="5090"], [data-node="5110"], [data-node="5180"], [data-node="5210"], [data-node="5241"], [data-node="5271"], [data-node="5302"], [data-node="5332"], [data-node="5363"], [data-node="9046"], .pp-thumb) {
       view-timeline: --fx-photo block;
       &::before { animation: fx-depth linear both; animation-timeline: --fx-photo; animation-range: entry 0% exit 40%; }
     }

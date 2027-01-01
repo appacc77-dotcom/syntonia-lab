@@ -103,7 +103,7 @@ function useLinkTouch(root) {
     const node = root.current
     const onOver = (e) => {
       let link = e.target.closest?.('a, button, [role="button"]')
-      if (!link || link.dataset.fxLink || link.closest('footer')) return
+      if (!link || link.disabled || link.dataset.fxLink || link.closest('footer')) return
       const isLink = link.tagName === 'A'
       const inHeader = link.closest('.site-header')
       if (!isLink && !inHeader && link.type !== 'submit' && (link.offsetWidth > 300 || link.matches('[role="tab"], [aria-expanded]'))) return
