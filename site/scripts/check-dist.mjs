@@ -9,6 +9,9 @@
  *     `url(/assets/...)` — инертный текст имени класса, его не проверяем;
  *  4. бюджет бандла: main-*.js gzip ≤ 300 КБ.
  *
+ *  5. отправка заявок включена только с заполненными данными оператора (data/operator.json), ИНН необязателен,
+ *     но если вписан, проверяется по контрольным цифрам. Посмотреть черновик без них: SYNTONIA_DRAFT=1 npm run deploy.
+ *
  * Exit: 0 PASS, 1 FAIL, 2 ERROR.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
@@ -47,6 +50,19 @@ for (const route of routes) {
     const value = m[2]
     if (value.startsWith('/') && !value.startsWith('//')) problems.push(`${file}: ${m[1]}="${value}"`)
   }
+}
+
+const json = (name) => JSON.parse(readFileSync(join(SITE, 'data', name), 'utf8'))
+/** ИНН физлица и ИП: 12 цифр, две последние контрольные. */
+const innOk = (inn) => {
+  const d = [...String(inn)].map(Number), w = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]
+  const sum = (k) => w.slice(11 - k).reduce((s, v, i) => s + v * d[i], 0) % 11 % 10
+  return /^\d{12}$/.test(inn) && sum(10) === d[10] && sum(11) === d[11]
+}
+if (json('form-config.json').endpoint && !process.env.SYNTONIA_DRAFT) {
+  const operator = json('operator.json')
+  for (const key of ['name', 'address', 'term', 'published']) if (!operator[key]) problems.push(`operator.json: не заполнено ${key}`)
+  if (operator.inn && !innOk(operator.inn)) problems.push('operator.json: ИНН неверный (12 цифр, контрольные не сходятся)')
 }
 
 const assets = readdirSync(ASSETS)

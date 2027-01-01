@@ -6,7 +6,7 @@
  * Компонент заменяет статический блок из кодогенерации (data-node="8337"…"8380"), сохраняя
  * разметку и классы один-в-один, чтобы пиксельная сверка с Figma не менялась.
  */
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useHref } from '../links.jsx'
 import formConfig from '../../../data/form-config.json'
 
@@ -36,12 +36,28 @@ const phoneTidy = (value) => {
   return phoneValue(value)
 }
 
+// Когда открыли форму, по часам сервера: если у посетителя часы спешат, приём счёл бы заявку спамом
+async function openedTime(openedAt) {
+  const elapsed = performance.now() - openedAt
+  let now = Date.now()
+  try {
+    const head = await fetch(window.location.pathname, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(3000) })
+    now = Date.parse(head.headers.get('date')) || now
+  } catch { /* остаются часы посетителя */ }
+  return String(Math.round(now - elapsed))
+}
+
 export function BookingForm({ formatOverride, formatSummary } = {}) {
   const href = useHref()
   const [values, setValues] = useState({ name: '', email: '', phone: '', comment: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState({ kind: 'idle', text: '' })
+  const [consent, setConsent] = useState(false)
   const formRef = useRef(null)
+  // служебные поля приёма: время открытия формы (антиспам) и номер заявки (повтор не создаёт дубль)
+  const openedAt = useRef(0)
+  const requestId = useRef('')
+  useEffect(() => { openedAt.current = performance.now() }, [])
 
   const set = (field) => (event) => {
     setValues((prev) => ({ ...prev, [field]: event.target.value }))
@@ -63,6 +79,7 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
     if (!EMAIL_RE.test(values.email.trim())) next.email = 'Проверьте адрес электронной почты'
     if (phoneValue(values.phone) && !PHONE_RE.test(phoneValue(values.phone))) next.phone = 'Проверьте номер телефона'
     if (values.comment.length > 2000) next.comment = 'Не больше 2000 символов'
+    if (formConfig.consent && !consent) next.consent = 'Отметьте согласие, чтобы отправить заявку'
     return next
   }
 
@@ -80,8 +97,10 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
     setErrors(found)
     if (Object.keys(found).length) {
       setStatus({ kind: 'error', text: 'Проверьте выделенные поля' })
-      const first = formRef.current?.querySelector('[aria-invalid="true"]')
-      if (first) first.focus()
+      // ищем по имени: отметка aria-invalid появится только после перерисовки
+      const first = formRef.current?.querySelector(`[name="${Object.keys(found)[0]}"]`)
+      first?.focus({ preventScroll: true })
+      first?.scrollIntoView({ block: 'center' })
       return
     }
     // honeypot: заполненное скрытое поле — бот; тихо «успех», но ничего не отправляем
@@ -116,6 +135,12 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
       return
     }
     setStatus({ kind: 'sending', text: 'Отправляем…' })
+    if (!requestId.current) {
+      // randomUUID есть только на https; на http собираем номер сами
+      requestId.current = window.crypto?.randomUUID?.()
+        || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ (window.crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16))
+    }
+    const submitTime = await openedTime(openedAt.current)
     try {
       const response = await fetch(formConfig.endpoint, {
         method: formConfig.method || 'POST',
@@ -126,15 +151,18 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
           phone: phoneTidy(values.phone),
           comment: values.comment.trim(),
           format: selectedFormat() || formConfig.format || '',
-          page: 'booking',
-          _subject: 'Заявка с сайта Syntonia',
+          ...(formConfig.consent ? { consent: 'Согласие на обработку персональных данных дано' } : {}),
+          form: 'Запись на сессию',
+          _submit_time: submitTime,
+          _request_id: requestId.current,
+          ...(formConfig.honeypot ? { [formConfig.honeypot]: '' } : {}),
         }),
       })
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       setStatus({ kind: 'success', text: 'Спасибо! Заявка отправлена.' })
       window.location.assign(href(formConfig.successRoute || '/thanks-booking.html'))
     } catch {
-      setStatus({ kind: 'error', text: 'Не удалось отправить. Проверьте связь и попробуйте ещё раз.' })
+      setStatus({ kind: 'error', text: `Не удалось отправить. Попробуйте ещё раз или напишите на ${formConfig.fallbackEmail}.` })
     }
   }
 
@@ -182,7 +210,6 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
       <div className="self-stretch min-h-[90px] w-full max-w-[607.5px] flex flex-col gap-space-m items-start relative" data-node="8352">
         <div className="w-22 min-h-[20px] flex flex-row gap-space-s items-start relative" data-node="8353">
           <label htmlFor="booking-phone" className={LABEL} data-node="8354">Телефон</label>
-          <div className={DOT} data-node="8355"></div>
         </div>
         <div className={FIELD_BOX} data-node="8357">
           <input id="booking-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={25}
@@ -211,6 +238,24 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
 
       <div className="self-stretch min-h-[326px] w-full max-w-[607.5px] flex flex-col gap-space-2xl items-start relative" data-node="8366">
         <div className="self-stretch min-h-[88px] w-full max-w-[607.5px] flex flex-col gap-space-s items-start relative" data-node="8367">
+          {formConfig.consent ? (
+            <div className="self-stretch w-full pb-3">
+              <div className="flex flex-row gap-3 items-start">
+                <input id="booking-consent" name="consent" type="checkbox" required checked={consent}
+                  onChange={(event) => {
+                    setConsent(event.target.checked)
+                    setErrors((prev) => ({ ...prev, consent: '' }))
+                    if (status.kind !== 'idle') setStatus({ kind: 'idle', text: '' })
+                  }}
+                  className={`shrink-0 w-6 h-6 m-0 cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${errors.consent ? 'outline-2 outline-offset-2 outline-[#9B3B2E]' : ''}`}
+                  {...invalid('consent')} />
+                <label htmlFor="booking-consent" className="cursor-pointer text-text-primary font-['Golos_Text'] text-[15px] font-normal leading-[24px]">
+                  Даю <a className="underline underline-offset-4 text-accent" href={href('/legal-consent.html')} target="_blank" rel="noopener">согласие на обработку персональных данных</a>
+                </label>
+              </div>
+              {errors.consent ? <p id="err-consent" className={ERROR.replace('-mt-3', 'mt-2')} role="alert">{errors.consent}</p> : null}
+            </div>
+          ) : null}
           <div className="self-stretch min-h-[60px] w-full max-w-[607.5px] flex flex-row py-4 justify-center items-center rounded-[4px] bg-accent relative [overflow:hidden]" data-node="8368">
             <button type="submit" disabled={status.kind === 'sending'}
               className="self-stretch flex-1 w-full max-w-[607.5px] py-0 px-0 border-0 bg-transparent cursor-pointer disabled:opacity-70">
@@ -219,7 +264,9 @@ export function BookingForm({ formatOverride, formatSummary } = {}) {
               </span>
             </button>
           </div>
-          <p className="self-stretch w-full max-w-[607.5px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] text-center" data-node="8370">Нажимая “Отправить заявку”, вы соглашаетесь с условиями обработки данных.</p>
+          {formConfig.consent ? null : (
+            <p className="self-stretch w-full max-w-[607.5px] text-text-secondary font-['Golos_Text'] text-[13px] font-normal leading-[20px] [white-space:nowrap] text-center" data-node="8370">Нажимая “Отправить заявку”, вы соглашаетесь с условиями обработки данных.</p>
+          )}
           <p role="status" aria-live="polite" className={`self-stretch w-full max-w-[607.5px] text-[13px] leading-[20px] ${status.kind === 'error' ? 'text-[#9B3B2E]' : 'text-text-primary'} ${status.text ? '' : 'sr-only'}`}>
             {status.text}
             {status.kind === 'mailto' ? (
