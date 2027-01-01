@@ -5,7 +5,7 @@
       "name": "Главная",
       "route": "index.html",
       "status": "на сайте",
-      "source": "6a60b7db2e41279fd49420e79dd118073f1cc932bc5e05bca80199dc561fdc51",
+      "source": "0a6bd079c61459209a78ce297a64e78ce64419c91ee075082cca8c927adde292",
       "frames": [
         {
           "width": 1440,
@@ -83,7 +83,7 @@
       "name": "Мастера",
       "route": "masters.html",
       "status": "на сайте",
-      "source": "871c4e32f20a10b56c04e940e4eacf66d097ea0bdcbc9d0a0f9410c5379c9609",
+      "source": "b77e706b68dffc2e4f36ee238ea506e84eb286fbb964a24b16426b94a008a406",
       "frames": [
         {
           "width": 1440,
@@ -122,7 +122,7 @@
       "name": "Практики",
       "route": "practice.html",
       "status": "на сайте",
-      "source": "3d177a3836915a3c4dae30531017b9c56cfab0f556c14feeffaaea3c50d67a58",
+      "source": "58748643990902f3a35209cd8ed9fbc2287224167ca2c3a81ae3145f7c104d54",
       "frames": [
         {
           "width": 1440,
