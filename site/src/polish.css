@@ -663,3 +663,30 @@ main#main#main#main#main [data-node='5967'] { flex: none; background-image: url(
   main#main#main#main#main #codes [class*='w-[265.71px]'] { gap: 12px; }
   main#main#main#main#main #codes [class*='w-[265.71px]'] > a { width: max-content; padding-inline: 12px; }
 }
+
+/* Фокус фото в карточках практик, где фото стоит над текстом (до 1199 px). Рамка там
+   низкая, а фото вертикальные: при общем кадре «25% сверху» у людей срезало головы.
+   --photo-focus читают mobile.css и layouts.css; на 1200 px и шире кадр из макета. */
+[data-node='5241'] { --photo-focus: center 56%; }
+[data-node='5429'] { --photo-focus: center 4%; }
+[data-node='5490'] { --photo-focus: center 14%; }
+[data-node='5520'] { --photo-focus: center 3%; }
+[data-node='5551'] { --photo-focus: center 8%; }
+[data-node='5581'] { --photo-focus: center 3%; }
+[data-node='5612'] { --photo-focus: center 15%; }
+/* Большие телефоны и малые планшеты: рамка фото растёт вместе с шириной карточки. */
+@media (min-width: 431px) and (max-width: 600px) {
+  main#main#main#main#main .flex-row[class*='max-w-[624px]'] > [class*='max-w-[236px]'] { aspect-ratio: 3 / 2; }
+}
+
+/* Короткие страницы на высоком окне (iPad Pro стоя): подвал стоит у нижнего края,
+   без полосы фона под ним. Высота делится на масштаб страницы из scale.css. */
+@media (min-width: 861px) {
+  main#main#main#main#main:is([data-node='9123'], [data-node='9186'], [data-node='9312'], [data-node='9375'], [data-node='9438'], [data-node='9564'], [data-node='9756'], [data-node='9845'], .gift-page) { min-height: max(var(--short-min, 1261px), calc(100vh / var(--wide-zoom, var(--page-zoom, 1)))); }
+  main#main#main#main#main[data-node='9564'] { --short-min: 1324px; }
+  main#main#main#main#main.gift-page { --short-min: 0px; }
+  main#main#main#main#main:is([data-node='9123'], [data-node='9186'], [data-node='9312'], [data-node='9375'], [data-node='9438'], [data-node='9564'], [data-node='9756'], [data-node='9845'], .gift-page) > .site-footer { margin-top: auto; }
+  main.reader { display: flex; flex-direction: column; min-height: 100vh; }
+  main.reader > .reader-steps { width: 100%; }
+  main.reader > .site-footer { margin-top: auto; }
+}

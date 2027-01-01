@@ -126,7 +126,7 @@
     /* пары карточек: фото сверху, текст снизу */
     .flex-row:has(> .flex-row[class*='max-w-[624px]']) { flex-direction: row; justify-content: center; align-items: stretch; gap: var(--gap); }
     .flex-row[class*='max-w-[624px]'] { flex: 1 1 0; flex-direction: column; max-width: none; }
-    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[236px]'] { max-width: none; width: 100%; flex: none; min-height: 250px; border-radius: 12px 12px 0 0; background-size: cover !important; background-position: center 25% !important; }
+    .flex-row[class*='max-w-[624px]'] > [class*='max-w-[236px]'] { max-width: none; width: 100%; flex: none; min-height: 250px; border-radius: 12px 12px 0 0; background-size: cover !important; background-position: var(--photo-focus, center 25%) !important; }
     .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] { max-width: none; width: 100%; flex: 1; min-height: 0; padding: 24px; gap: 20px; }
     .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] :is(p, h2, h3):not([class*='max-w-[']) { max-width: 100%; }
     .flex-row[class*='max-w-[624px]'] .flex-row[class*='max-w-[324px]'] { max-width: 100%; }

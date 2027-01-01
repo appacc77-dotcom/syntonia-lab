@@ -310,7 +310,7 @@
   main#main .flex-row[class*='max-w-[624px]'] > [class*='max-w-[236px]'] {
     max-width: 100%;
     min-height: 240px;
-    background-position: center 25% !important;
+    background-position: var(--photo-focus, center 25%) !important;
     background-size: cover !important;
   }
   main#main .flex-row[class*='max-w-[624px]'] > [class*='max-w-[388px]'] {
