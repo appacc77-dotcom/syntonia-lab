@@ -24,7 +24,9 @@ const GRADED = process.argv.includes('--only-graded') && existsSync(ORIGINALS) ?
 const MIN_BYTES = 40 * 1024
 // фактура кнопок: сами кнопки не шире 440 px
 // портрет на главной занимает всю ширину экрана, оригинал из файла Syntonia 2880 px
-const SMALL = { 'img-dcecf0bcc4.webp': { d: 900, m: 640 }, 'img-d8dfd795ce.jpg': { d: 2560, m: 1080, q: 78 } }
+// три широких фото главной увеличены с 1280 до 2560 px программой Real-ESRGAN (65 %) вместе с обычным увеличением (35 %)
+const SMALL = { 'img-dcecf0bcc4.webp': { d: 900, m: 640 }, 'img-d8dfd795ce.jpg': { d: 2560, m: 1080, q: 78 },
+  'img-815aa456cd.jpg': { d: 2560, m: 1080, q: 78 }, 'img-0d49458ee5.jpg': { d: 2560, m: 1080, q: 78 }, 'img-5ea791f73f.jpg': { d: 2560, m: 1080, q: 78 } }
 
 const variants = {}
 let before = 0
