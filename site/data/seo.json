@@ -154,8 +154,8 @@
    "ogImage": "social/og-legal-refund.jpg"
   },
   "/legal-consent.html": {
-   "title": "Согласия на обработку данных — Syntonia",
-   "description": "Согласие на обработку данных, email- и SMS-рассылку, участие в квизе и запись встречи.",
+   "title": "Согласие на обработку данных — Syntonia",
+   "description": "Согласие на обработку персональных данных для ответа на заявку и согласования встречи.",
    "ogType": "article",
    "ogImage": "social/og-legal-consent.jpg"
   },
