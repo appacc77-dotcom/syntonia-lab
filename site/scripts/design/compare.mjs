@@ -16,13 +16,13 @@
  * сглаживаются иначе, там брать --band 4. При подозрении снимок повторяется: размытие стекла изредка сбоит.
  * Ширины из pending в design/pages.json показываются, но ошибкой не считаются.
  */
-import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { extname, join, normalize, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import pixelmatch from 'pixelmatch'
 import { chromium } from 'playwright'
 import sharp from 'sharp'
 import { arg, DESIGN, flag, hasFile, list, pick, readRegistry, refOf, ROOT } from './lib.mjs'
+import { serve } from './serve.mjs'
 
 const OUT = resolve(arg('out') || join(ROOT, '.qa/design'))
 const GROW = Number(arg('grow') ?? 0.3), BAND = Number(arg('band') ?? 0.1), STEP = 100
@@ -31,17 +31,8 @@ const BASE = join(DESIGN, 'baseline.json')
 const baseline = existsSync(BASE) ? JSON.parse(readFileSync(BASE, 'utf8')) : {}
 mkdirSync(OUT, { recursive: true })
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.md': 'text/plain; charset=utf-8' }
 let server, url = arg('url')
-if (!url) {
-  server = createServer((req, res) => {
-    const file = join(ROOT, normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)))
-    if (!file.startsWith(ROOT) || !existsSync(file) || !extname(file)) { res.writeHead(404).end(); return }
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file))
-  })
-  await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
-  url = `http://127.0.0.1:${server.address().port}/`
-}
+if (!url) { server = await serve(); url = server.url }
 if (!url.endsWith('/')) url += '/'
 
 const rgba = (input) => sharp(input, { limitInputPixels: false }).ensureAlpha().raw().toBuffer({ resolveWithObject: true })

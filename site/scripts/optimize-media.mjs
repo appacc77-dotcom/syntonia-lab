@@ -23,7 +23,8 @@ const ORIGINALS = resolve(SITE, 'media-originals')
 const GRADED = process.argv.includes('--only-graded') && existsSync(ORIGINALS) ? new Set(readdirSync(ORIGINALS)) : new Set()
 const MIN_BYTES = 40 * 1024
 // фактура кнопок: сами кнопки не шире 440 px
-const SMALL = { 'img-dcecf0bcc4.webp': { d: 900, m: 640 } }
+// портрет на главной занимает всю ширину экрана, оригинал из файла Syntonia 2880 px
+const SMALL = { 'img-dcecf0bcc4.webp': { d: 900, m: 640 }, 'img-d8dfd795ce.jpg': { d: 2560, m: 1080, q: 78 } }
 
 const variants = {}
 let before = 0
@@ -37,7 +38,7 @@ for (const name of readdirSync(ASSETS).sort()) {
   const stem = name.replace(/\.[a-z]+$/, '')
   const cap = SMALL[name] || { d: 2200, m: 1080 }
   const entry = {}
-  for (const [key, width, quality] of [['d', cap.d, 84], ['m', cap.m, 76]]) {
+  for (const [key, width, quality] of [['d', cap.d, cap.q ?? 84], ['m', cap.m, 76]]) {
     const out = join(ASSETS, `${stem}-${key}.webp`)
     if (FORCE || GRADED.has(name) || !existsSync(out)) {
       await sharp(src).resize({ width, withoutEnlargement: true }).keepIccProfile()

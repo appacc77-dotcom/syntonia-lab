@@ -10,6 +10,7 @@
     "qa:voices": "node scripts/qa/voices.mjs",
     "qa:motion": "node scripts/qa/motion.mjs",
     "design:new": "node scripts/design/new.mjs",
+    "design:capture": "node scripts/design/capture.mjs",
     "design:refs": "node scripts/design/refs.mjs",
     "design:index": "node scripts/design/index.mjs",
     "design:compare": "node scripts/design/compare.mjs",

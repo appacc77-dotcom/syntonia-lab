@@ -72,6 +72,7 @@
 | `npm run qa:motion` | проверка движения, шапки и меню |
 | `npm run design:compare` | попиксельная сверка сайта с макетами |
 | `npm run design:refs` | обновить эталоны из файлов FigCraft |
+| `npm run design:capture` | пересобрать макеты по сайту, если они отстали |
 | `npm run design:new` | раздел для макета новой страницы |
 | `npm run gate:a11y` | проверка доступности |
 | `node scripts/check-book.mjs` | проверка файла книги |

@@ -4,11 +4,8 @@
       "id": "index",
       "name": "Главная",
       "route": "index.html",
-      "status": "на сайте, кроме 1920",
-      "pending": [
-        1920
-      ],
-      "source": "ae9f0f6747013f89aa6a5d7cd6f72abfb8cfcef21c4457c996a5ddf4a087900b",
+      "status": "на сайте",
+      "source": "6a60b7db2e41279fd49420e79dd118073f1cc932bc5e05bca80199dc561fdc51",
       "frames": [
         {
           "width": 1440,
@@ -17,27 +14,27 @@
         },
         {
           "width": 820,
-          "height": 10307,
+          "height": 10248,
           "name": "Главная 820 · планшет стоя"
         },
         {
           "width": 1024,
-          "height": 10670,
+          "height": 10642,
           "name": "Главная 1024 · планшет лёжа"
         },
         {
           "width": 1080,
-          "height": 10646,
+          "height": 10618,
           "name": "Главная 1080 · планшет лёжа"
         },
         {
           "width": 1920,
-          "height": 10582,
+          "height": 10768,
           "name": "Главная 1920 · большой экран"
         },
         {
           "width": 390,
-          "height": 14097,
+          "height": 14229,
           "name": "Главная 390 · телефон"
         }
       ]
@@ -46,11 +43,8 @@
       "id": "method",
       "name": "Метод",
       "route": "method.html",
-      "status": "на сайте, кроме 1920",
-      "pending": [
-        1920
-      ],
-      "source": "f329633da5a0536487406c75b8a77dd6ab5cf1cc0e9b712f6e37b3c04975bd4a",
+      "status": "на сайте",
+      "source": "e4c5d13bccc05857ad77b7a2734b37486f1669ba3c2bd3e70d69ef0017abdeaa",
       "frames": [
         {
           "width": 1440,
@@ -64,17 +58,17 @@
         },
         {
           "width": 1024,
-          "height": 2765,
+          "height": 2737,
           "name": "Метод 1024 · планшет лёжа"
         },
         {
           "width": 1080,
-          "height": 2765,
+          "height": 2737,
           "name": "Метод 1080 · планшет лёжа"
         },
         {
           "width": 1920,
-          "height": 2737,
+          "height": 2937,
           "name": "Метод 1920 · большой экран"
         },
         {
@@ -88,11 +82,8 @@
       "id": "masters",
       "name": "Мастера",
       "route": "masters.html",
-      "status": "на сайте, кроме 1920",
-      "pending": [
-        1920
-      ],
-      "source": "606d0ae84e57751e705d72343b65e7f73a8da48bd23191b767c831a8dfc93143",
+      "status": "на сайте",
+      "source": "871c4e32f20a10b56c04e940e4eacf66d097ea0bdcbc9d0a0f9410c5379c9609",
       "frames": [
         {
           "width": 1440,
@@ -106,17 +97,17 @@
         },
         {
           "width": 1024,
-          "height": 2037,
+          "height": 2009,
           "name": "Мастера 1024 · планшет лёжа"
         },
         {
           "width": 1080,
-          "height": 2016,
+          "height": 1988,
           "name": "Мастера 1080 · планшет лёжа"
         },
         {
           "width": 1920,
-          "height": 1820,
+          "height": 1981,
           "name": "Мастера 1920 · большой экран"
         },
         {
@@ -130,11 +121,8 @@
       "id": "practice",
       "name": "Практики",
       "route": "practice.html",
-      "status": "на сайте, кроме 1920",
-      "pending": [
-        1920
-      ],
-      "source": "4974ad6d5262b576604db6ee8ed75303cfaa57e7a499f690dec6937a85a76db8",
+      "status": "на сайте",
+      "source": "3d177a3836915a3c4dae30531017b9c56cfab0f556c14feeffaaea3c50d67a58",
       "frames": [
         {
           "width": 1440,
@@ -148,64 +136,62 @@
         },
         {
           "width": 1024,
-          "height": 10151,
+          "height": 10099,
           "name": "Практики 1024 · планшет лёжа"
         },
         {
           "width": 1080,
-          "height": 10151,
+          "height": 10099,
           "name": "Практики 1080 · планшет лёжа"
         },
         {
           "width": 1920,
-          "height": 8629,
+          "height": 8661,
           "name": "Практики 1920 · большой экран"
         },
         {
           "width": 390,
-          "height": 16168,
+          "height": 16202,
           "name": "Практики 390 · телефон"
         }
-      ]
+      ],
+      "statesOpen": ".package-toggle"
     },
     {
       "id": "library",
       "name": "Библиотека",
       "route": "library.html",
-      "status": "на сайте, кроме 1920",
-      "pending": [
-        1920
-      ],
-      "source": "0c28f93563da3a925f969a369617ced3d3a05a522df3d732333056a9dc133cb4",
+      "status": "на сайте",
+      "source": "ffdf60f4727e316065961067d4084bb7e2637a705d454d55046d8dcd17a575dd",
       "frames": [
         {
           "width": 1440,
-          "height": 3188,
+          "height": 3244,
           "name": "Библиотека 1440 · golden (эталон)"
         },
         {
           "width": 820,
-          "height": 3589,
+          "height": 3661,
           "name": "Библиотека 820 · планшет стоя"
         },
         {
           "width": 1024,
-          "height": 3230,
+          "height": 3259,
           "name": "Библиотека 1024 · планшет лёжа"
         },
         {
           "width": 1080,
-          "height": 3230,
+          "height": 3259,
           "name": "Библиотека 1080 · планшет лёжа"
         },
         {
           "width": 1920,
-          "height": 3188,
+          "height": 3424,
           "name": "Библиотека 1920 · большой экран"
         },
         {
           "width": 390,
-          "height": 5175,
+          "height": 5847,
           "name": "Библиотека 390 · телефон"
         }
       ]
@@ -214,11 +200,8 @@
       "id": "booking",
       "name": "Запись",
       "route": "booking.html",
-      "status": "на сайте, кроме 1920",
-      "pending": [
-        1920
-      ],
-      "source": "96f61265120f78164d7b9a902be3dda6780b191146a0fdb0bbb73942031b6d6c",
+      "status": "на сайте",
+      "source": "f1c9892fc9a371d0e8d89a51a8f69eee2e29ee2593293d968a914b3050c2fd8d",
       "frames": [
         {
           "width": 1440,
@@ -227,22 +210,22 @@
         },
         {
           "width": 820,
-          "height": 2768,
+          "height": 2803,
           "name": "Запись 820 · планшет стоя"
         },
         {
           "width": 1024,
-          "height": 2545,
+          "height": 2581,
           "name": "Запись 1024 · планшет лёжа"
         },
         {
           "width": 1080,
-          "height": 2516,
+          "height": 2552,
           "name": "Запись 1080 · планшет лёжа"
         },
         {
           "width": 1920,
-          "height": 2416,
+          "height": 2527,
           "name": "Запись 1920 · большой экран"
         },
         {
@@ -256,11 +239,8 @@
       "id": "quiz",
       "name": "Тест состояния",
       "route": "quiz.html",
-      "status": "на сайте, кроме 1920",
-      "pending": [
-        1920
-      ],
-      "source": "3f092eb7c2188da9407aeec9ce63f8d8340f36852c4ba3a90400e20b44d09f52",
+      "status": "на сайте",
+      "source": "7149464de57068c1eff4aa4aadc9945674e259882bbd02b5465f9c9e2a722b84",
       "frames": [
         {
           "width": 1440,
@@ -274,17 +254,17 @@
         },
         {
           "width": 1024,
-          "height": 1172,
+          "height": 1269,
           "name": "Тест состояния 1024 · планшет лёжа"
         },
         {
           "width": 1080,
-          "height": 1172,
+          "height": 1269,
           "name": "Тест состояния 1080 · планшет лёжа"
         },
         {
           "width": 1920,
-          "height": 1172,
+          "height": 1361,
           "name": "Тест состояния 1920 · большой экран"
         },
         {
