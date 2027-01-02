@@ -99,6 +99,8 @@ body
 | Тест | `interactive/components/QuizWizard.jsx`, итог в `QuizResult.jsx`; вопросы в `content/quiz.js`, коды, тексты и правило подсчёта в `content/quizCodes.js` |
 | Предложение после теста | цены в `content/quizOffer.js`, карточка в `components/QuizResult.jsx`, заказ на странице оплаты в `components/CheckoutOrder.jsx` (`?code=pain&offer=quiz`) |
 | Подарок после теста | `interactive/pages/gift/GiftPage.jsx`, плеер `components/AudioPlayer.jsx`; код берётся из адреса `gift.html?code=pain`, какая бесплатная практика ему подходит: `content/quizGift.js`; тексты и запись практики: `content/freePractices.js`, файлы записей в `site/public/audio/` |
+| Плеер | `interactive/components/AudioPlayer.jsx`, вид `mini` для списков кабинета. Пока везде одна тестовая запись: `content/testAudio.js`, файл `site/public/audio/test-forest.mp3` ([Forest and Stream #1](https://bigsoundbank.com/forest-and-stream-1-s2713.html), Pierre Sibanarco, CC0; отрезок 1:16) |
+| Личный кабинет | `interactive/pages/account/`, вид в `account.css`, пример данных в `content/account.js`. Сервера входа нет: формы ничего не отправляют, имя и покупки вымышленные. Пустые виды: `?state=empty`; коллекция `account-package.html?id=full-life` или `codes`; практика `practice-detail.html?id=pain` |
 | Оплата | согласия и кнопка: `interactive/components/CheckoutConsent.jsx` |
 | Фото перед вопросами | `interactive/components/PhotoLine.jsx` |
 | Читалка | `interactive/reader/BookReaderPage.jsx`, `markdown.js`, `reader.css` |
@@ -110,13 +112,13 @@ body
 
 ## Страницы
 
-26 адресов, список в `site/data/routes.json`. Заголовки и описания в `site/data/seo.json`.
+42 адреса, список в `site/data/routes.json`. Заголовки и описания в `site/data/seo.json`.
 
 | Группа | Страницы |
 |---|---|
 | Основные | `index`, `method`, `masters`, `practice`, `library`, `booking`, `quiz`, `gift` |
 | Книга | `library/book` (читалка), `library/book-chapter-intro`, `library/book-chapter`, `library/book-chapter-story`, `library/book-chapter-technique` |
-| Кабинет и покупка | `login`, `account-profile`, `account-practices`, `account-history`, `checkout-confirm`, `thanks-booking`, `thanks-purchase`, `practice-detail` |
+| Кабинет и покупка | `login`, `account-profile`, `account-practices`, `account-history`, `account-package`, `checkout-confirm`, `thanks-booking`, `thanks-purchase`, `practice-detail` |
 | Правовые | `legal-terms`, `legal-privacy`, `legal-consent`, `legal-refund` |
 | Служебные | `not-found`, `404` |
 

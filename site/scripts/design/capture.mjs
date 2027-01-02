@@ -37,6 +37,9 @@ function forFigcraft(svg) {
   return svg.replace(twice, '$1').replace(/<rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)" \/><\/clipPath>/g, round)
 }
 
+/** Файл новой страницы начинают с копии чужого макета: имена рамок меняются на свои. */
+const nameOf = (page, old, width) => old.startsWith(page.name) ? old : `${page.name} ${width}${old.includes(' · ') ? ` · ${old.split(' · ').slice(1).join(' · ')}` : ''}`
+
 async function shoot(page, width, name, open) {
   const view = await browser.newPage({ viewport: { width, height: width < 600 ? 844 : 1000 }, reducedMotion: 'reduce' })
   try {
@@ -85,7 +88,7 @@ for (const { page, file, id: title, open } of jobs) {
       if (made.warnings?.length) console.log(`design:capture — ${title} ${width}: ${JSON.stringify(made.warnings).slice(0, 300)}`)
       await app.tool('select', { ids: [id] })
       await app.run('edit.delete')
-      await app.tool('set_properties', { ids: [made.id], props: { name: old.name } })
+      await app.tool('set_properties', { ids: [made.id], props: { name: nameOf(page, old.name, width) } })
       console.log(`design:capture — ${title} ${width}: высота ${Math.round(old.height)} → ${height}`)
     }
     await app.run('file.rename', { name: title })
@@ -168,7 +171,11 @@ async function exportPage(name) {
       const i = await load(urlOf(split(mask)[0])); if (!i) return o
       const c = canvasFor(w, h); if (bg) { c.fillStyle = s.backgroundColor; c.fillRect(0, 0, w, h) }
       for (const l of layers) if (urlOf(l)) { const j = await load(urlOf(l)); if (j) c.drawImage(j, ...place(j, s.backgroundSize, s.backgroundPosition, w, h)) }
-      c.globalCompositeOperation = 'destination-in'; c.drawImage(i, ...place(i, s.maskSize || 'auto', s.maskPosition || '0% 0%', w, h))
+      else { const g = gradient(l, w, h); if (g?.st) { const q = c.createLinearGradient(w / 2 - g.dx, h / 2 - g.dy, w / 2 + g.dx, h / 2 + g.dy); g.st.forEach(t => q.addColorStop(Math.min(1, Math.max(0, t.o)), t.rgb)); c.fillStyle = q; c.fillRect(0, 0, w, h) } }
+      // маска плиткой (рисунок звука в плеере) собирается на своём холсте
+      const m = canvasFor(w, h), [mx, my, mw, mh] = place(i, s.maskSize || 'auto', s.maskPosition || '0% 0%', w, h)
+      for (let X = mx; X < w; X += mw) { m.drawImage(i, X, my, mw, mh); if (s.maskRepeat !== 'repeat-x') break }
+      c.globalCompositeOperation = 'destination-in'; c.drawImage(m.canvas, 0, 0, w, h)
       return shape(x, y, w, h, r, `fill="${pattern(c)}"`)
     }
     if (s.boxShadow !== 'none') for (const l of split(s.boxShadow)) {
@@ -260,7 +267,8 @@ async function exportPage(name) {
     o = await pseudo(el, '::before') + ''  ? o + await pseudo(el, '::before') : o
     if (el.tagName === 'IMG' && q.width) { const i = await load(el.currentSrc || el.src); if (i) { const c = canvasFor(q.width, q.height), f = s.objectFit; c.drawImage(i, ...place(i, f === 'cover' || f === 'contain' ? f : '100% 100%', s.objectPosition, q.width, q.height)); o += shape(x, y, q.width, q.height, rad(s, q.width, q.height), `id="Фото" fill="${pattern(c)}"`) } }
     if (el.tagName === 'VIDEO') { log.push('видео'); if (el.poster) { const i = await load(el.poster); if (i) { const c = canvasFor(q.width, q.height); c.drawImage(i, ...place(i, 'cover', s.objectPosition, q.width, q.height)); o += shape(x, y, q.width, q.height, rad(s, q.width, q.height), `id="Фото" fill="${pattern(c)}"`) } } }
-    if (/^(INPUT|TEXTAREA)$/.test(el.tagName) && !['checkbox', 'radio', 'hidden'].includes(el.type)) { const t = el.value || el.placeholder; if (t) { const ps = el.value ? s : getComputedStyle(el, '::placeholder'), [as, de] = font(s), lh = parseFloat(s.lineHeight) || (as + de), y0 = el.tagName === 'TEXTAREA' ? y + parseFloat(s.paddingTop) + parseFloat(s.borderTopWidth) : y + (q.height - lh) / 2
+    if (el.type === 'range' && !maskOf(s)) o += `<circle cx="${n(x + 7 + (q.width - 14) * (el.value - el.min) / (el.max - el.min))}" cy="${n(y + q.height / 2)}" r="7" fill="#5A5A36"/>`
+    if (/^(INPUT|TEXTAREA)$/.test(el.tagName) && !['checkbox', 'radio', 'hidden', 'range'].includes(el.type)) { const t = el.value || el.placeholder; if (t) { const ps = el.value ? s : getComputedStyle(el, '::placeholder'), [as, de] = font(s), lh = parseFloat(s.lineHeight) || (as + de), y0 = el.tagName === 'TEXTAREA' ? y + parseFloat(s.paddingTop) + parseFloat(s.borderTopWidth) : y + (q.height - lh) / 2
       const words = t.split(' '), ls = ['']; const mw = q.width - 2 * parseFloat(s.paddingLeft); for (const v of words) { const z = (ls.at(-1) + ' ' + v).trim(); if (cx.measureText(z).width > mw && ls.at(-1)) ls.push(v); else ls[ls.length - 1] = z }
       o += textOut(ls.map((v, i) => ({ x: x + parseFloat(s.paddingLeft) + parseFloat(s.borderLeftWidth), y: y0 + lh * i + (lh - as - de) / 2 + as, t: v })), { fontFamily: s.fontFamily, fontSize: s.fontSize, fontWeight: s.fontWeight, fontStyle: s.fontStyle, letterSpacing: s.letterSpacing, textDecorationLine: 'none', color: ps.color }, t) } }
     const hides = /hidden|clip|auto|scroll/.test(s.overflowX + s.overflowY) && s.display !== 'contents' && el !== document.body

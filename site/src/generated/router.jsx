@@ -6,11 +6,12 @@ import { PracticePage } from './pages/practice.jsx'
 import { QuizPage } from './pages/quiz.jsx'
 import { BookingPage } from './pages/booking.jsx'
 import { MethodPage } from './pages/method.jsx'
-import { LoginPage } from './pages/login.jsx'
-import { AccountPracticesPage } from './pages/account-practices.jsx'
-import { AccountHistoryPage } from './pages/account-history.jsx'
-import { AccountProfilePage } from './pages/account-profile.jsx'
-import { PracticeDetailPage } from './pages/practice-detail.jsx'
+import { LoginPage } from '../interactive/pages/account/LoginPage.jsx'
+import { AccountPracticesPage } from '../interactive/pages/account/AccountPracticesPage.jsx'
+import { AccountHistoryPage } from '../interactive/pages/account/AccountHistoryPage.jsx'
+import { AccountProfilePage } from '../interactive/pages/account/AccountProfilePage.jsx'
+import { AccountPackagePage } from '../interactive/pages/account/AccountPackagePage.jsx'
+import { PracticeDetailPage } from '../interactive/pages/account/PracticeDetailPage.jsx'
 import { ThanksBookingPage } from './pages/thanks-booking.jsx'
 import { ThanksPurchasePage } from './pages/thanks-purchase.jsx'
 import { PracticePainPage, PracticeWarmthPage, PracticeFearPage, PracticeAngerPage, PracticeIndignationPage, PracticePridePage, PracticeConfusionPage } from '../interactive/pages/practice/CodePage.jsx'
@@ -40,6 +41,7 @@ export const ROUTES = {
   '/account-practices.html': AccountPracticesPage,
   '/account-history.html': AccountHistoryPage,
   '/account-profile.html': AccountProfilePage,
+  '/account-package.html': AccountPackagePage,
   '/practice-anxiety.html': PracticeAnxietyPage,
   '/practice-release.html': PracticeReleasePage,
   '/practice-strength.html': PracticeStrengthPage,
