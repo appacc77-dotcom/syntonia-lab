@@ -235,6 +235,15 @@ if (existsSync(distSocial)) {
   }
 }
 
+// ---------- 3d. Записи для плееров (public/audio → audio/)
+const distAudio = join(DIST, 'audio')
+if (existsSync(distAudio)) {
+  for (const abs of walk(distAudio)) {
+    const dst = join(OUT, relative(DIST, abs))
+    if (!existsSync(dst) || !readFileSync(dst).equals(readFileSync(abs))) write(dst, readFileSync(abs))
+  }
+}
+
 // ---------- 4. Шрифты (копируем, только если отличаются)
 const distFonts = join(DIST, 'fonts')
 let copiedFonts = 0

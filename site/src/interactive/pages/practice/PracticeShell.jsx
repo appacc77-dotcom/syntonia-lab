@@ -4,9 +4,9 @@ import { useHref } from '../../links.jsx'
 import './practice-pages.css'
 
 /** Общая рамка страниц практики и пакета. Вид: practice-pages.css. */
-export function PracticeShell({ children, dark = false }) {
+export function PracticeShell({ children, dark = false, className = '' }) {
   return (
-    <main id="main" className={`practice-page${dark ? ' pp-dark' : ''} relative w-full flex flex-col items-start`}>
+    <main id="main" className={`practice-page${dark ? ' pp-dark' : ''} ${className} relative w-full flex flex-col items-start`}>
       <SiteHeader />
       {children}
       <SiteFooter />

@@ -215,6 +215,10 @@
   "d": "img-b8a047c203-d.webp",
   "m": "img-b8a047c203-m.webp"
  },
+ "img-book-cover.jpg": {
+  "d": "img-book-cover-d.webp",
+  "m": "img-book-cover-m.webp"
+ },
  "img-c3921d2608.webp": {
   "d": "img-c3921d2608-d.webp",
   "m": "img-c3921d2608-m.webp"
@@ -330,5 +334,9 @@
  "img-f915dfae46.webp": {
   "d": "img-f915dfae46-d.webp",
   "m": "img-f915dfae46-m.webp"
+ },
+ "img-login-door.jpg": {
+  "d": "img-login-door-d.webp",
+  "m": "img-login-door-m.webp"
  }
 }

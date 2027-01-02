@@ -105,6 +105,12 @@
    "ogType": "website",
    "ogImage": "social/og-account-profile.jpg"
   },
+  "/account-package.html": {
+   "title": "Моя коллекция — Syntonia",
+   "description": "Личный кабинет Syntonia: практики купленной коллекции и то, сколько уже пройдено.",
+   "ogType": "website",
+   "ogImage": "social/og-account-practices.jpg"
+  },
   "/practice-detail.html": {
    "title": "Практика — Syntonia",
    "description": "Страница практики Syntonia: описание, доступ и материалы.",

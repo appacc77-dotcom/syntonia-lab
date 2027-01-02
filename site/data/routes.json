@@ -110,6 +110,11 @@
       "frame": "thanks-purchase"
     },
     {
+      "route": "/account-package.html",
+      "page": "Practice",
+      "frame": "account-package"
+    },
+    {
       "route": "/gift.html",
       "page": "Technical",
       "frame": "gift"

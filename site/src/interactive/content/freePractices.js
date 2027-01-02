@@ -1,12 +1,14 @@
 // Страницы бесплатных практик. Одна запись = одна страница, вид общий: pages/practice/FreePracticePage.jsx.
 // Новая практика: запись здесь, строка в generated/router.jsx, адрес в data/routes.json и data/seo.json, оболочка site/<адрес>.html.
 // audio: файл в site/public/audio/, путь вида audio/evening.mp3. null: на странице «Запись скоро появится».
+import { TEST_AUDIO } from './testAudio.js'
+
 export const FREE = {
   evening: {
     name: 'Освобождение от\u00a0чужого и\u00a0лишнего',
     subtitle: 'Практика завершения дня',
     time: '9\u00a0минут',
-    audio: null,
+    audio: TEST_AUDIO,
     art: 'bg-[url(/assets/img-cover-evening.jpg)]',
     gives: [
       ['Мягкое завершение дня', 'Отпустить события, разговоры и напряжение, которые остались с тобой после дня.'],
@@ -18,7 +20,7 @@ export const FREE = {
     name: 'Когда тревожно',
     subtitle: 'Для балансировки нервной системы',
     time: '11\u00a0минут',
-    audio: null,
+    audio: TEST_AUDIO,
     art: 'bg-[url(/assets/img-666aae85bc.webp)] pp-cover-right',
     gives: [
       ['Дыхание становится ровнее', 'Замедлиться и дать телу понять, что сейчас можно не спешить.'],
@@ -30,7 +32,7 @@ export const FREE = {
     name: 'Отпустить напряжение',
     subtitle: 'Телесное расслабление',
     time: '8\u00a0минут',
-    audio: null,
+    audio: TEST_AUDIO,
     art: 'bg-[url(/assets/img-72e7b0b1b6.webp)]',
     gives: [
       ['Заметить зажимы', 'Мягко пройти вниманием по телу и увидеть, где держится напряжение.'],
@@ -42,7 +44,7 @@ export const FREE = {
     name: 'Вернуть себе силы',
     subtitle: 'При усталости, выгорании и\u00a0пустоте',
     time: '14\u00a0минут',
-    audio: null,
+    audio: TEST_AUDIO,
     art: 'bg-[url(/assets/img-ae60a7f14c.webp)] pp-cover-right',
     gives: [
       ['Разрешить себе паузу', 'Остановиться без чувства вины и признать, что ты устала.'],
