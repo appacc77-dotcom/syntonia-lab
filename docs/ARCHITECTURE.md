@@ -112,13 +112,13 @@ body
 
 ## Страницы
 
-26 адресов, список в `site/data/routes.json`. Заголовки и описания в `site/data/seo.json`.
+42 адреса, список в `site/data/routes.json`. Заголовки и описания в `site/data/seo.json`.
 
 | Группа | Страницы |
 |---|---|
 | Основные | `index`, `method`, `masters`, `practice`, `library`, `booking`, `quiz`, `gift` |
 | Книга | `library/book` (читалка), `library/book-chapter-intro`, `library/book-chapter`, `library/book-chapter-story`, `library/book-chapter-technique` |
-| Кабинет и покупка | `login`, `account-profile`, `account-practices`, `account-history`, `checkout-confirm`, `thanks-booking`, `thanks-purchase`, `practice-detail` |
+| Кабинет и покупка | `login`, `account-profile`, `account-practices`, `account-history`, `account-package`, `checkout-confirm`, `thanks-booking`, `thanks-purchase`, `practice-detail` |
 | Правовые | `legal-terms`, `legal-privacy`, `legal-consent`, `legal-refund` |
 | Служебные | `not-found`, `404` |
 

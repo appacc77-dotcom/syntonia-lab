@@ -12,11 +12,11 @@
 | [Библиотека](library/) | [library.html](https://syntonia.ru/library.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
 | [Запись](booking/) | [booking.html](https://syntonia.ru/booking.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
 | [Тест состояния](quiz/) | [quiz.html](https://syntonia.ru/quiz.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
-| [Вход](login/) | [login.html](https://syntonia.ru/login.html) | — | ждём макет |
-| [Кабинет: профиль](account-profile/) | [account-profile.html](https://syntonia.ru/account-profile.html) | — | ждём макет |
-| [Кабинет: мои практики](account-practices/) | [account-practices.html](https://syntonia.ru/account-practices.html) | — | ждём макет |
-| [Кабинет: история](account-history/) | [account-history.html](https://syntonia.ru/account-history.html) | — | ждём макет |
-| [Карточка практики](practice-detail/) | [practice-detail.html](https://syntonia.ru/practice-detail.html) | — | ждём макет |
+| [Вход](login/) | [login.html](https://syntonia.ru/login.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
+| [Кабинет: профиль](account-profile/) | [account-profile.html](https://syntonia.ru/account-profile.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
+| [Кабинет: мои практики](account-practices/) | [account-practices.html](https://syntonia.ru/account-practices.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
+| [Кабинет: история](account-history/) | [account-history.html](https://syntonia.ru/account-history.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
+| [Карточка практики](practice-detail/) | [practice-detail.html](https://syntonia.ru/practice-detail.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
 | [Оформление покупки](checkout-confirm/) | [checkout-confirm.html](https://syntonia.ru/checkout-confirm.html) | — | ждём макет |
 | [Спасибо за заявку](thanks-booking/) | [thanks-booking.html](https://syntonia.ru/thanks-booking.html) | — | ждём макет |
 | [Спасибо за покупку](thanks-purchase/) | [thanks-purchase.html](https://syntonia.ru/thanks-purchase.html) | — | ждём макет |
@@ -25,6 +25,7 @@
 | [Политика конфиденциальности](legal-privacy/) | [legal-privacy.html](https://syntonia.ru/legal-privacy.html) | — | ждём макет |
 | [Политика возвратов](legal-refund/) | [legal-refund.html](https://syntonia.ru/legal-refund.html) | — | ждём макет |
 | [Согласие на обработку данных](legal-consent/) | [legal-consent.html](https://syntonia.ru/legal-consent.html) | — | ждём макет |
+| [Кабинет: коллекция](account-package/) | [account-package.html](https://syntonia.ru/account-package.html) | 1440, 820, 1024, 1080, 1920, 390 | на сайте |
 <!-- design:index конец -->
 
 «На сайте» означает, что макет и сайт совпадают на всех шести ширинах. Первый экран на 1920 растянут на высоту окна, в макете это окно 1000 px.
